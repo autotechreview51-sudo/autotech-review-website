@@ -478,5 +478,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "a6d0f7bda56a0e6d8af683819c5cabb5168856bf5c84149ba7929f6398d2afe3"
+  },
+  {
+    "id": "A0PZlQKUEno",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/A0PZlQKUEno/maxresdefault.jpg",
+    "title": "How Does a Gas Pump Know Your Tank Is Full?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "f89bdef6f0c3ed7ac7d543ede1e4ea30f235ec20580ebfcf41fd009890841a1e"
   }
 ]

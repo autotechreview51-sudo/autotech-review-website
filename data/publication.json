@@ -1160,6 +1160,31 @@
         "2027"
       ],
       "types": []
+    },
+    {
+      "id": "A0PZlQKUEno",
+      "slug": "channel-a0pzlqkueno",
+      "title": "How Does a Gas Pump Know Your Tank Is Full?",
+      "originalTitle": "How Does a Gas Pump Know Your Tank Is Full?",
+      "published": "2026-11-28T22:00:34+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: How Does a Gas Pump Know Your Tank Is Full?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [],
+      "years": [],
+      "types": []
     }
   ]
 }

@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-11-28T20:58:31.020Z",
+  "updatedAt": "2026-11-29T02:09:52.574Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "A0PZlQKUEno",
+      "title": "How Does a Gas Pump Know Your Tank Is Full?",
+      "published": "2026-11-28T22:00:34+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "ZXUInNGeAkY",
       "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
@@ -182,22 +191,18 @@
         "2026"
       ],
       "types": []
-    },
-    {
-      "id": "qm4alJ0_rT0",
-      "title": "2026 BMW X3 30 xDrive Review: Interior, Tech & Canadian Pricing",
-      "published": "2026-10-21T22:00:13+00:00",
-      "isShort": false,
-      "makes": [
-        "BMW"
-      ],
-      "years": [
-        "2026"
-      ],
-      "types": []
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "A0PZlQKUEno",
+      "title": "How Does a Gas Pump Know Your Tank Is Full?",
+      "published": "2026-11-28T22:00:34+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "_KC5xcPCF7Q",
       "title": "2026 BMW X3 vs 2027 Mercedes GLC 300: The Newer One Loses",
@@ -257,19 +262,6 @@
       ],
       "years": [
         "2027"
-      ],
-      "types": []
-    },
-    {
-      "id": "qm4alJ0_rT0",
-      "title": "2026 BMW X3 30 xDrive Review: Interior, Tech & Canadian Pricing",
-      "published": "2026-10-21T22:00:13+00:00",
-      "isShort": false,
-      "makes": [
-        "BMW"
-      ],
-      "years": [
-        "2026"
       ],
       "types": []
     }
@@ -355,6 +347,15 @@
     }
   ],
   "archive": [
+    {
+      "id": "A0PZlQKUEno",
+      "title": "How Does a Gas Pump Know Your Tank Is Full?",
+      "published": "2026-11-28T22:00:34+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "ZXUInNGeAkY",
       "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
