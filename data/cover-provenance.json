@@ -488,5 +488,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "f89bdef6f0c3ed7ac7d543ede1e4ea30f235ec20580ebfcf41fd009890841a1e"
+  },
+  {
+    "id": "dIA0OdSxme0",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/dIA0OdSxme0/maxresdefault.jpg",
+    "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "1a8cdc6c5f3c314d88a7eaa17ac0722c42f45b721f56dae2a0c7cfc478f311a3"
   }
 ]

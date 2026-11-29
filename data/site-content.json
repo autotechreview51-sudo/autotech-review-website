@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-11-29T02:09:52.574Z",
+  "updatedAt": "2026-11-29T10:31:12.553Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "dIA0OdSxme0",
+      "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
+      "published": "2026-11-29T03:40:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "A0PZlQKUEno",
       "title": "How Does a Gas Pump Know Your Tank Is Full?",
@@ -178,19 +189,6 @@
         "2026"
       ],
       "types": []
-    },
-    {
-      "id": "FbGLc1TLY1I",
-      "title": "POV: Getting the keys to the new 2026 BMW X3 #bmw #newcar #shorts",
-      "published": "2026-10-22T20:29:29+00:00",
-      "isShort": true,
-      "makes": [
-        "BMW"
-      ],
-      "years": [
-        "2026"
-      ],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -268,6 +266,17 @@
   ],
   "latestShorts": [
     {
+      "id": "dIA0OdSxme0",
+      "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
+      "published": "2026-11-29T03:40:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
       "id": "ZXUInNGeAkY",
       "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
       "published": "2026-11-28T02:53:04+00:00",
@@ -331,22 +340,20 @@
         "2027"
       ],
       "types": []
-    },
-    {
-      "id": "6LIYSKEOvvM",
-      "title": "2027 Mercedes GLE450 - What's new? #mercedes #gle450 #brampton #toronto",
-      "published": "2026-11-01T20:34:36+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": []
     }
   ],
   "archive": [
+    {
+      "id": "dIA0OdSxme0",
+      "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
+      "published": "2026-11-29T03:40:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "A0PZlQKUEno",
       "title": "How Does a Gas Pump Know Your Tank Is Full?",

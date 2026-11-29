@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-11-28",
+  "contentChecked": "2026-11-29",
   "subscribers": "22.1K",
   "vehicles": [
     {
@@ -1183,6 +1183,23 @@
         "Watch the video for the complete context."
       ],
       "makes": [],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "dIA0OdSxme0",
+      "slug": "channel-dia0odsxme0",
+      "title": "Picking up my first Tesla Model Y - Media Fleet Car",
+      "originalTitle": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
+      "published": "2026-11-29T03:40:23+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Picking up my first Tesla Model Y - Media Fleet Car.",
+      "makes": [
+        "Tesla"
+      ],
       "years": [],
       "types": []
     }
