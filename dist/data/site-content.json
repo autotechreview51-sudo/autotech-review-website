@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-11-29T10:31:12.553Z",
+  "updatedAt": "2026-12-01T21:16:56.841Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "Kqlr8C5joPA",
+      "title": "The easiest way to park a car ever #tesla #innovation #toronto",
+      "published": "2026-12-01T02:44:58+00:00",
+      "isShort": null,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "dIA0OdSxme0",
       "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
@@ -176,19 +187,6 @@
         "2026"
       ],
       "types": []
-    },
-    {
-      "id": "AUvB1Qcv4e8",
-      "title": "Would you drive this 2026 BMW X3? 😍 #bmw #x3m #dreamcar",
-      "published": "2026-10-24T20:09:10+00:00",
-      "isShort": true,
-      "makes": [
-        "BMW"
-      ],
-      "years": [
-        "2026"
-      ],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -343,6 +341,17 @@
     }
   ],
   "archive": [
+    {
+      "id": "Kqlr8C5joPA",
+      "title": "The easiest way to park a car ever #tesla #innovation #toronto",
+      "published": "2026-12-01T02:44:58+00:00",
+      "isShort": null,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "dIA0OdSxme0",
       "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",

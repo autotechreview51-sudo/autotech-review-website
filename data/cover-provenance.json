@@ -498,5 +498,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "1a8cdc6c5f3c314d88a7eaa17ac0722c42f45b721f56dae2a0c7cfc478f311a3"
+  },
+  {
+    "id": "Kqlr8C5joPA",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/Kqlr8C5joPA/maxresdefault.jpg",
+    "title": "The easiest way to park a car ever #tesla #innovation #toronto",
+    "format": "unclassified",
+    "width": 1280,
+    "height": 720,
+    "sha256": "813ebc37146d458d6bdec3880bd0753f56e45b0f08616d4277a52a990f41f625"
   }
 ]
