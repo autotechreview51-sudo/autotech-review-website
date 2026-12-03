@@ -504,9 +504,19 @@
     "kind": "YouTube video thumbnail",
     "source": "https://img.youtube.com/vi/Kqlr8C5joPA/maxresdefault.jpg",
     "title": "The easiest way to park a car ever #tesla #innovation #toronto",
-    "format": "unclassified",
+    "format": "short",
     "width": 1280,
     "height": 720,
     "sha256": "813ebc37146d458d6bdec3880bd0753f56e45b0f08616d4277a52a990f41f625"
+  },
+  {
+    "id": "c_Ili6KjRTo",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/c_Ili6KjRTo/maxresdefault.jpg",
+    "title": "2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "78bb89744806429c84d1eb6a598f8a4b2ff5952e7b4e2d844ce180094f4dd923"
   }
 ]

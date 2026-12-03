@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-01",
+  "contentChecked": "2026-12-03",
   "subscribers": "22.1K",
   "vehicles": [
     {
@@ -1209,11 +1209,11 @@
       "title": "The easiest way to park a car ever",
       "originalTitle": "The easiest way to park a car ever #tesla #innovation #toronto",
       "published": "2026-12-01T02:44:58+00:00",
-      "format": "unclassified",
-      "kind": "Channel video",
+      "format": "short",
+      "kind": "Quick look",
       "vehicles": [],
       "automatic": true,
-      "description": "Watch this video from AutoTech Review: The easiest way to park a car ever.",
+      "description": "Watch this Short from AutoTech Review: The easiest way to park a car ever.",
       "question": "Watch the complete discussion.",
       "topics": [
         "Published channel coverage",
@@ -1228,6 +1228,35 @@
         "Tesla"
       ],
       "years": [],
+      "types": []
+    },
+    {
+      "id": "c_Ili6KjRTo",
+      "slug": "channel-c_ili6kjrto",
+      "title": "2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One",
+      "originalTitle": "2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One",
+      "published": "2026-12-02T23:30:25+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: 2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [
+        "Toyota"
+      ],
+      "years": [
+        "2027"
+      ],
       "types": []
     }
   ]
