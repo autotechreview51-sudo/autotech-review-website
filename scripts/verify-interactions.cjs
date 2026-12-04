@@ -50,7 +50,7 @@ assert.deepEqual(t.cards.filter(c=>!c.hidden).map(c=>c.dataset.video),['1tx4EhDB
 t.controls.make.value='BMW';t.form.dispatch('change');assert.equal(t.count.textContent,'0 videos');assert.equal(t.empty.hidden,false);
 t.clear.dispatch('click');assert.equal(t.count.textContent,allCount+' videos');assert.equal(t.empty.hidden,true);assert.equal(t.controls.make.focused,true);
 t.controls.format.value='short';t.form.dispatch('change');assert.equal(t.count.textContent,shortCount+' videos');assert(t.cards.filter(c=>!c.hidden).every(c=>c.dataset.format==='short'));
-t=runtime('/long-videos/','?make=BMW');assert.equal(t.count.textContent,'1 video');assert.equal(t.cards.find(c=>!c.hidden).dataset.video,'GmdUmrDhZSg');
+t=runtime('/long-videos/','?make=BMW');assert.deepEqual(t.cards.filter(c=>!c.hidden).map(c=>c.dataset.video),['_KC5xcPCF7Q','qm4alJ0_rT0','GmdUmrDhZSg']);
 t=runtime('/shorts/','?format=long');assert.equal(t.count.textContent,shortCount+' videos');assert(t.cards.every(c=>c.dataset.format==='short'));
 t=runtime('/','?make=NotARealMake');assert.equal(t.count.textContent,allCount+' videos');
 // Search, sorting and suggestions use the current filtered collection.
@@ -64,9 +64,9 @@ t.menu.dispatch('click');assert.equal(t.menu.attributes['aria-expanded'],'true')
 t.document.dispatch('keydown',{key:'Escape'});assert.equal(t.menu.attributes['aria-expanded'],'false');assert.equal(t.menu.focused,true);
 // Run the production brief handler against entered values; nothing is sent.
 const brief=new Node();brief.reportValidity=()=>true;brief.values={name:'Example Client',email:'client@example.test',company:'Brand & Co\nInjected',website:'https://example.test',campaign:'YouTube integration',market:'Canada',budget:'CAD 3,000',timing:'November 2026',details:'A product demo & two Shorts',rights:'30-day paid usage'};
-const result=new Node(),prepared=new Node(),open=new Node(),copy=new Node(),status=new Node();
+const prepareEmail=new Node(),result=new Node(),prepared=new Node(),open=new Node(),copy=new Node(),status=new Node();
 result.hidden=true;
-t=runtime();Object.assign(t.nodes,{'#partner-form':brief,'.draft-result':result,'#prepared-brief':prepared,'#open-brief':open,'#copy-brief':copy,'.copy-status':status});t.context.window.matchMedia=()=>({matches:true});t.rerun();brief.dispatch('submit');
+t=runtime();Object.assign(t.nodes,{'#prepare-email':prepareEmail,'#partner-form':brief,'.draft-result':result,'#prepared-brief':prepared,'#open-brief':open,'#copy-brief':copy,'.copy-status':status});t.context.window.matchMedia=()=>({matches:true});t.rerun();prepareEmail.dispatch('click');
 assert.equal(result.hidden,false);assert.match(prepared.value,/50% before production/);assert.match(open.href,/^mailto:autotechreview51@gmail.com\?subject=/);assert.match(open.href,/%26/);assert(!decodeURIComponent(open.href.split('&body=')[0]).includes('\n'));assert.equal(t.context.location.href,'https://example.test/');
 // The player stays local until the visitor chooses to load YouTube.
 t=runtime();const playButton=new Node(),player=new Node();player.dataset.id='Zl3P77Mk39o';player.replaceChildren=element=>{player.child=element;};playButton.closest=()=>player;t.context.document.querySelectorAll=s=>s==='[data-load-video]'?[playButton]:[];t.context.document.createElement=()=>new Node();t.rerun();assert.equal(player.child,undefined);playButton.dispatch('click');assert.match(player.child.src,/^https:\/\/www.youtube-nocookie.com\/embed\/Zl3P77Mk39o/);

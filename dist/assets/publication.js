@@ -161,7 +161,7 @@
             if(!/^[\w-]{11}$/.test(v.id)||typeof v.title!=='string'||!Number.isFinite(Date.parse(v.published)))continue;
             const old=merged.get(v.id);
             const contentFormat=v.isShort===true?'short':v.isShort===false?'long':old?.format||'unclassified';
-            merged.set(v.id,{...old,...v,format:contentFormat,originalTitle:v.title,title:old&&!old.automatic?old.title:v.title,makes:old&&!old.automatic?old.makes:v.makes||old?.makes||[],years:old&&!old.automatic?old.years:v.years||old?.years||[],types:old&&!old.automatic?old.types:v.types||old?.types||[]});
+            merged.set(v.id,{...old,...v,description:old?.editorial?old.description:v.description||old?.description,format:contentFormat,originalTitle:v.title,title:old&&(!old.automatic||old.editorial)?old.title:v.title,makes:old&&(!old.automatic||old.editorial)?old.makes:v.makes||old?.makes||[],years:old&&(!old.automatic||old.editorial)?old.years:v.years||old?.years||[],types:old&&(!old.automatic||old.editorial)?old.types:v.types||old?.types||[]});
           }
           const current=[...merged.values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
           for(const v of current) {
@@ -290,8 +290,13 @@
 
   const brief = document.querySelector('#partner-form');
   if (brief) {
-    brief.addEventListener('submit', event => {
-      event.preventDefault();
+    // Netlify removes this attribute after detecting the form at deploy time.
+    // Until then, keep the usable email flow and do not offer an unregistered submission.
+    if (brief.getAttribute('data-netlify') === 'true') {
+      document.querySelector('#send-brief').hidden = true;
+      document.querySelector('#submission-status').textContent = 'Use the email option below to send your brief directly to Rishi.';
+    }
+    function prepareBrief() {
       if (!brief.reportValidity()) return;
       const fd = new FormData(brief);
       const read = key => String(fd.get(key) || '').trim();
@@ -301,6 +306,27 @@
       document.querySelector('#open-brief').href = `mailto:autotechreview51@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       document.querySelector('.draft-result').hidden = false;
       document.querySelector('.draft-result').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    }
+    document.querySelector('#prepare-email')?.addEventListener('click',prepareBrief);
+    brief.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (!brief.reportValidity() || brief.dataset.sending === 'true') return;
+      const status=document.querySelector('#submission-status');
+      const button=document.querySelector('#send-brief');
+      const fd=new FormData(brief);
+      if (String(fd.get('bot-field')||'').trim()) return;
+      brief.dataset.sending='true';button.disabled=true;
+      status.textContent='Sending your brief…';
+      try {
+        const response=await fetch('/', {method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:AbortSignal.timeout(20000)});
+        if(!response.ok)throw new Error('Submission not accepted');
+        status.textContent='Your campaign brief has been submitted. Thank you — keep a copy for your records.';
+        button.textContent='Brief submitted';
+        status.focus();
+      } catch {
+        status.textContent='We could not confirm delivery. Your details are still here. Please use “Prepare email instead” and send the brief directly to autotechreview51@gmail.com.';
+        button.disabled=false;brief.dataset.sending='false';status.focus();
+      }
     });
     document.querySelector('#copy-brief')?.addEventListener('click', async () => {
       const text = document.querySelector('#prepared-brief');

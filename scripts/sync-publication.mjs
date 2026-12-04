@@ -1,3 +1,4 @@
+import { reviewNotes } from './review-content.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -30,6 +31,10 @@ export function syncPublication(data, feed, provenance, now = new Date()) {
     if (entry.format !== 'short' && !entry.topics) Object.assign(entry,{question:'Watch the complete discussion.',topics:['Published channel coverage','Related coverage'],checks:['Confirm the exact model year and local-market trim.','Check current pricing and availability with the manufacturer or retailer.','Watch the video for the complete context.']});
   }
   for (const entry of data.videos) Object.assign(entry,videoMetadata(entry.originalTitle,data.vehicles.filter(v=>entry.vehicles.includes(v.slug))));
+  for (const entry of data.videos) {
+    const notes=reviewNotes[entry.id];
+    if(notes) Object.assign(entry,{editorial:true,kind:notes.kind,description:notes.description,question:notes.question,topics:notes.sections.map(s=>s[0]),checks:notes.checks});
+  }
   if (feed.metrics?.subscribers) data.subscribers = feed.metrics.subscribers;
   const changed = JSON.stringify(data) !== before;
   if (changed) data.contentChecked = new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto'}).format(now);

@@ -1,0 +1,32 @@
+{
+  "asOf": "2026-12-04",
+  "start": "2026-09-05",
+  "end": "2026-12-03",
+  "source": "Connected YouTube Analytics, retrieved through vidIQ",
+  "subscribers": 22100,
+  "lifetimeViews": 71181833,
+  "shortsViews": 6642929,
+  "longViews": 50730,
+  "geography": [
+    [
+      "United States",
+      1096196
+    ],
+    [
+      "India",
+      1010426
+    ],
+    [
+      "Turkey",
+      282545
+    ],
+    [
+      "Indonesia",
+      270024
+    ],
+    [
+      "Canada",
+      251862
+    ]
+  ]
+}

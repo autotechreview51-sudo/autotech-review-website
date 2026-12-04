@@ -49,6 +49,33 @@
       "year": 2027,
       "type": "SUV",
       "intro": "A Canadian buyer preview of BMW’s next iX3. Use the video as a starting point for questions about availability, charging, winter use and local specifications."
+    },
+    {
+      "slug": "2027-honda-cr-v",
+      "name": "2027 Honda CR-V",
+      "make": "Honda",
+      "model": "CR-V",
+      "year": 2027,
+      "type": "SUV",
+      "intro": "Explore the CR-V review and RAV4 comparison, then test the seating, controls and luggage space that matter to your family."
+    },
+    {
+      "slug": "2026-bmw-x3",
+      "name": "2026 BMW X3",
+      "make": "BMW",
+      "model": "X3",
+      "year": 2026,
+      "type": "SUV",
+      "intro": "BMW X3 reviews and comparisons, with buying questions about the cabin, running costs and everyday practicality."
+    },
+    {
+      "slug": "2027-mercedes-benz-c300",
+      "name": "2027 Mercedes-Benz C300",
+      "make": "Mercedes-Benz",
+      "model": "C300",
+      "year": 2027,
+      "type": "Sedan",
+      "intro": "Explore the C300 walkaround, option costs and practical checks before choosing the exact car."
     }
   ],
   "videos": [
@@ -63,27 +90,30 @@
       "vehicles": [
         "2027-mercedes-benz-glc-300"
       ],
-      "description": "Rishi considers the model-year buying question for the Mercedes-Benz GLC 300, with an Ontario focus.",
-      "question": "Which model year makes sense for you?",
+      "description": "Buy a new GLC 300, look for previous-year stock or wait? Rishi’s verdict focuses on the cabin, equipment and the deal on the actual car.",
+      "question": "Buy this GLC, shop the previous year or wait?",
       "topics": [
-        "Model-year choice",
-        "Ontario buyer context",
-        "New versus remaining inventory"
+        "Shop the specification, not just the year",
+        "The cabin needs a real-life check",
+        "Budget beyond the payment"
       ],
       "checks": [
-        "Compare written quotes for the exact trim and options.",
-        "Ask what changes between the model years on offer.",
-        "Confirm delivery timing, warranty start date and finance terms."
+        "Get written quotes for equivalent previous-year and current-year cars.",
+        "Set the driver’s seat, then test the seat behind it.",
+        "Lift your normal luggage into the boot.",
+        "Book a test drive on roads you use regularly."
       ],
       "makes": [
         "Mercedes-Benz"
       ],
       "years": [
+        "2026",
         "2027"
       ],
       "types": [
         "SUV"
-      ]
+      ],
+      "editorial": true
     },
     {
       "id": "1tx4EhDBoxY",
@@ -96,17 +126,18 @@
       "vehicles": [
         "2026-toyota-camry-xse-awd"
       ],
-      "description": "Watch AutoTech Review’s 2026 Toyota Camry XSE AWD video with Canadian pricing context.",
-      "question": "Is the XSE AWD the Camry to choose?",
+      "description": "Camry XSE or XLE AWD? Rishi explains why the sportier trim is a style choice, and what to test before choosing your Canadian Camry.",
+      "question": "Do you want the sporty Camry or the better fit?",
       "topics": [
-        "Canadian trim choice",
-        "Cabin details",
-        "Buyer considerations"
+        "Compare XSE and XLE on the same day",
+        "Check the car against your winter routine",
+        "Make the drive and luggage test count"
       ],
       "checks": [
-        "Confirm the current Canadian price and itemized dealer quote.",
-        "Check the equipment included with the specific XSE AWD on sale.",
-        "Try the seating position and rear-seat space yourself."
+        "Compare the XSE and XLE equipment lists and current written quotes.",
+        "Bring your regular luggage and check the boot opening.",
+        "Check wheel and tire costs, clearance and puncture equipment.",
+        "Ask the retailer to check the vehicle’s VIN for recall completion."
       ],
       "makes": [
         "Toyota"
@@ -116,7 +147,8 @@
       ],
       "types": [
         "Sedan"
-      ]
+      ],
+      "editorial": true
     },
     {
       "id": "QqwMlNI5iQQ",
@@ -386,9 +418,7 @@
       "published": "2026-09-18T20:30:52+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [
-        "2026-toyota-rav4"
-      ],
+      "vehicles": [],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Which Toyota SUV wins on value? Corolla Cross vs RAV4.",
       "question": "Watch the complete discussion.",
@@ -436,7 +466,9 @@
         "Toyota"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "211JlZYRqug",
@@ -465,7 +497,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "KtimZCnQJhI",
@@ -509,7 +543,9 @@
         "Mercedes-Benz"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "igvc6hjl8AA",
@@ -565,16 +601,21 @@
       "published": "2026-10-06T18:48:06+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2027-mercedes-benz-glc-300"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: 2026 vs 2027 Mercedes GLC 300: Save your money.",
       "makes": [
         "Mercedes-Benz"
       ],
       "years": [
-        "2026"
+        "2026",
+        "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "zQtK-QAd2sc",
@@ -653,7 +694,9 @@
       "published": "2026-10-16T01:40:39+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2027-honda-cr-v"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Why I’d skip the 2027 Honda CR-V Touring.",
       "makes": [
@@ -674,7 +717,9 @@
       "published": "2026-10-14T23:00:30+00:00",
       "format": "long",
       "kind": "Channel video",
-      "vehicles": [],
+      "vehicles": [
+        "2027-honda-cr-v"
+      ],
       "automatic": true,
       "description": "Watch the full video from AutoTech Review: 2027 Honda CR-V Hybrid Review: Is Touring Worth the Extra? (ON).",
       "question": "Watch the complete discussion.",
@@ -693,7 +738,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "7vhQmTFDIp0",
@@ -774,9 +821,13 @@
       "vehicles": [],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Don't Buy the CR-V Hybrid Touring Until You Watch This.",
-      "makes": [],
+      "makes": [
+        "Honda"
+      ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "yaI8D9qvjZ0",
@@ -805,7 +856,9 @@
       "published": "2026-10-21T22:00:13+00:00",
       "format": "long",
       "kind": "Channel video",
-      "vehicles": [],
+      "vehicles": [
+        "2026-bmw-x3"
+      ],
       "automatic": true,
       "description": "Watch the full video from AutoTech Review: 2026 BMW X3 30 xDrive Review: Interior, Tech & Canadian Pricing.",
       "question": "Watch the complete discussion.",
@@ -824,7 +877,9 @@
       "years": [
         "2026"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "ii8E4OK7Acs",
@@ -834,7 +889,10 @@
       "published": "2026-10-20T23:00:04+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2026-toyota-rav4",
+        "2027-honda-cr-v"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: What's the Best SUV for You: 2027 Honda CR-V or 2026 Toyota RAV4?.",
       "makes": [
@@ -842,6 +900,7 @@
         "Toyota"
       ],
       "years": [
+        "2026",
         "2027"
       ],
       "types": [
@@ -856,7 +915,9 @@
       "published": "2026-10-22T20:29:29+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2026-bmw-x3"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: POV: Getting the keys to the new 2026 BMW X3.",
       "makes": [
@@ -865,7 +926,9 @@
       "years": [
         "2026"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "AUvB1Qcv4e8",
@@ -875,7 +938,9 @@
       "published": "2026-10-24T20:09:10+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2026-bmw-x3"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Would you drive this 2026 BMW X3? 😍.",
       "makes": [
@@ -884,7 +949,9 @@
       "years": [
         "2026"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "myxGvVX3hvM",
@@ -894,7 +961,9 @@
       "published": "2026-10-27T21:57:11+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2026-bmw-x3"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Would You Buy the 2026 BMW X3 for This Interior?.",
       "makes": [
@@ -903,7 +972,9 @@
       "years": [
         "2026"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "TvjjvS8xRzI",
@@ -932,7 +1003,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "6LIYSKEOvvM",
@@ -951,7 +1024,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "MGh_CCdr0Ss",
@@ -970,7 +1045,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Ixo4YOdL4ko",
@@ -999,7 +1076,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "J-Odh-PujNs",
@@ -1018,7 +1097,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "NI7BWEpB5J4",
@@ -1027,19 +1108,24 @@
       "originalTitle": "2027 Mercedes C300: Buy This One or Wait for the New C-Class?",
       "published": "2026-11-18T23:30:10+00:00",
       "format": "long",
-      "kind": "Channel video",
-      "vehicles": [],
+      "kind": "Buyer review",
+      "vehicles": [
+        "2027-mercedes-benz-c300"
+      ],
       "automatic": true,
-      "description": "Watch the full video from AutoTech Review: 2027 Mercedes C300: Buy This One or Wait for the New C-Class?.",
-      "question": "Watch the complete discussion.",
+      "description": "The C300’s options can change its value dramatically. Read Rishi’s buying verdict, cabin checks and questions to ask before ordering.",
+      "question": "Does the C300’s option list fit your life?",
       "topics": [
-        "Published channel coverage",
-        "Related coverage"
+        "Separate the car from the options",
+        "Check the boot and rear seat yourself",
+        "Try the controls and price the tires",
+        "Confirm which version you are ordering"
       ],
       "checks": [
-        "Confirm the exact model year and local-market trim.",
-        "Check current pricing and availability with the manufacturer or retailer.",
-        "Watch the video for the complete context."
+        "Request an itemized build sheet for the exact car.",
+        "Try the fan speed, temperature and navigation controls.",
+        "Fit your actual luggage and rear-seat passengers.",
+        "Confirm tire sizes, replacement costs and VIN-specific recall status."
       ],
       "makes": [
         "Mercedes-Benz"
@@ -1047,7 +1133,10 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ],
+      "editorial": true
     },
     {
       "id": "_4XQZCb7LLg",
@@ -1057,7 +1146,9 @@
       "published": "2026-11-21T19:21:12+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2027-mercedes-benz-c300"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: 2027 Mercedes C300 - Does it have a spare tire?.",
       "makes": [
@@ -1066,7 +1157,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "HOxUz6nbPq4",
@@ -1101,7 +1194,9 @@
       "published": "2026-11-23T20:29:00+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2027-mercedes-benz-c300"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: 2027 Mercedes Benz C300 quick 30 seconds look.",
       "makes": [
@@ -1110,7 +1205,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "_KC5xcPCF7Q",
@@ -1119,28 +1216,37 @@
       "originalTitle": "2026 BMW X3 vs 2027 Mercedes GLC 300: The Newer One Loses",
       "published": "2026-11-25T23:30:21+00:00",
       "format": "long",
-      "kind": "Channel video",
-      "vehicles": [],
+      "kind": "Comparison",
+      "vehicles": [
+        "2027-mercedes-benz-glc-300",
+        "2026-bmw-x3"
+      ],
       "automatic": true,
-      "description": "Watch the full video from AutoTech Review: 2026 BMW X3 vs 2027 Mercedes GLC 300: The Newer One Loses.",
-      "question": "Watch the complete discussion.",
+      "description": "BMW X3 or Mercedes GLC 300? Rishi’s comparison weighs everyday costs, rear-seat fit, cargo measurements and cabin controls.",
+      "question": "X3 or GLC: what are you paying extra for?",
       "topics": [
-        "Published channel coverage",
-        "Related coverage"
+        "Make the boot comparison fair",
+        "Use the controls before buying",
+        "Compare the cars you can actually buy"
       ],
       "checks": [
-        "Confirm the exact model year and local-market trim.",
-        "Check current pricing and availability with the manufacturer or retailer.",
-        "Watch the video for the complete context."
+        "Fit the child seat behind your normal driving position.",
+        "Use the same cargo measurement method for both cars.",
+        "Compare current equipment, servicing and final written quotes.",
+        "Ask the retailer to check the exact VIN for outstanding recalls."
       ],
       "makes": [
         "BMW",
         "Mercedes-Benz"
       ],
       "years": [
-        "2026"
+        "2026",
+        "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ],
+      "editorial": true
     },
     {
       "id": "ZXUInNGeAkY",
@@ -1159,7 +1265,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "A0PZlQKUEno",
@@ -1201,7 +1309,9 @@
         "Tesla"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Kqlr8C5joPA",
@@ -1237,27 +1347,37 @@
       "originalTitle": "2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One",
       "published": "2026-12-02T23:30:25+00:00",
       "format": "long",
-      "kind": "Channel video",
-      "vehicles": [],
+      "kind": "Comparison",
+      "vehicles": [
+        "2026-toyota-rav4",
+        "2027-honda-cr-v"
+      ],
       "automatic": true,
-      "description": "Watch the full video from AutoTech Review: 2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One.",
-      "question": "Watch the complete discussion.",
+      "description": "CR-V or RAV4? Compare Rishi’s verdict, everyday controls, family practicality and the running-cost questions that change the choice.",
+      "question": "Which hybrid SUV fits your day?",
       "topics": [
-        "Published channel coverage",
-        "Related coverage"
+        "Start with your daily routine",
+        "Bring the family equipment",
+        "Compare the complete cost"
       ],
       "checks": [
-        "Confirm the exact model year and local-market trim.",
-        "Check current pricing and availability with the manufacturer or retailer.",
-        "Watch the video for the complete context."
+        "Try the heater controls while parked, wearing your winter gloves.",
+        "Fit your own child seat and stroller in both cars.",
+        "Ask for the complete quote, including selected packages and fees.",
+        "Confirm towing equipment and ratings for the exact vehicle."
       ],
       "makes": [
+        "Honda",
         "Toyota"
       ],
       "years": [
+        "2026",
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ],
+      "editorial": true
     },
     {
       "id": "AjxYPSWXPlo",
@@ -1267,7 +1387,9 @@
       "published": "2026-12-04T01:56:12+00:00",
       "format": "short",
       "kind": "Quick look",
-      "vehicles": [],
+      "vehicles": [
+        "2027-honda-cr-v"
+      ],
       "automatic": true,
       "description": "Watch this Short from AutoTech Review: Why the 2027 Honda CR-V Touring feels exactly the same.",
       "makes": [
@@ -1276,7 +1398,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     }
   ]
 }

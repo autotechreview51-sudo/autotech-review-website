@@ -44,7 +44,7 @@ for file in sorted(dist.rglob('*.html')):
             for obj in graph:
                 if obj.get('@type')=='VideoObject':
                     check(bool(obj.get('uploadDate') and obj.get('thumbnailUrl') and obj.get('embedUrl')),f'{relative}: incomplete video schema')
-        for input_element in doc.xpath('//form//input | //form//select | //form//textarea'):
+        for input_element in doc.xpath("//form//input[not(@type='hidden')] | //form//select | //form//textarea"):
             check(bool(input_element.xpath('ancestor::label')),f'{relative}: unlabeled field')
     for image in doc.xpath('//img'):
         check('alt' in image.attrib,f'{relative}: image missing alt')

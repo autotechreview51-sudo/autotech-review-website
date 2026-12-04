@@ -54,3 +54,17 @@ entry.automatic=false;entry.title='Curated editorial title';
 syncPublication(data,{latestVideos:[{...renamed,title:'New source title'}]},provenance);
 assert.equal(entry.title,'Curated editorial title');assert.equal(entry.originalTitle,'New source title');
 console.log('Automatic refresh checks passed: full feed, archive retention, format probes, unknown formats, title updates, safe vehicle matching, new filter values and idempotent publication.');
+
+// Regressions: both makes and years survive comparisons, without attaching a wrong-year vehicle.
+assert.deepEqual(videoMetadata('2027 CR-V vs 2026 RAV4 Hybrid'), {makes:['Honda','Toyota'],years:['2026','2027'],types:['SUV']});
+const comparisonVehicles=[{slug:'honda',model:'CR-V',year:2027,make:'Honda',type:'SUV'},{slug:'toyota',model:'RAV4',year:2026,make:'Toyota',type:'SUV'},{slug:'wrong-year',model:'RAV4',year:2027,make:'Toyota',type:'SUV'}];
+assert.deepEqual(matchingVehicles('2027 CR-V vs 2026 RAV4 Hybrid',comparisonVehicles).map(v=>v.slug),['honda','toyota']);
+const curated={vehicles:comparisonVehicles,videos:[],contentChecked:'2026-12-04'};
+const curatedFeed={latestVideos:[{id:'c_Ili6KjRTo',title:'2027 CR-V vs 2026 RAV4 Hybrid',published:'2026-12-02T23:30:25Z',isShort:false}]};
+syncPublication(curated,curatedFeed,[]);
+const description=curated.videos[0].description;
+assert(curated.videos[0].editorial);
+syncPublication(curated,curatedFeed,[]);
+assert.equal(curated.videos[0].description,description);
+assert.equal(curated.videos[0].kind,'Comparison');
+console.log('Comparison classification and curated-summary refresh checks passed.');
