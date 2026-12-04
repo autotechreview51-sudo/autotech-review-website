@@ -518,5 +518,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "78bb89744806429c84d1eb6a598f8a4b2ff5952e7b4e2d844ce180094f4dd923"
+  },
+  {
+    "id": "AjxYPSWXPlo",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/AjxYPSWXPlo/maxresdefault.jpg",
+    "title": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "bffddd191edf0c2cbcb0d4a0466e73955e6eb31bbc55ca03fd63897af56aa602"
   }
 ]

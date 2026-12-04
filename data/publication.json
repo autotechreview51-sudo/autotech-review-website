@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-03",
+  "contentChecked": "2026-12-04",
   "subscribers": "22.1K",
   "vehicles": [
     {
@@ -1253,6 +1253,25 @@
       ],
       "makes": [
         "Toyota"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
+    {
+      "id": "AjxYPSWXPlo",
+      "slug": "channel-ajxypswxplo",
+      "title": "Why the 2027 Honda CR-V Touring feels exactly the same",
+      "originalTitle": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
+      "published": "2026-12-04T01:56:12+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Why the 2027 Honda CR-V Touring feels exactly the same.",
+      "makes": [
+        "Honda"
       ],
       "years": [
         "2027"
