@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:57:05.226Z",
+  "updatedAt": "2026-12-04T21:00:40.413Z",
   "metrics": {
     "subscribers": "22.1K"
   },
@@ -15,7 +15,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "c_Ili6KjRTo",
@@ -23,12 +25,16 @@
       "published": "2026-12-02T23:30:25+00:00",
       "isShort": false,
       "makes": [
+        "Honda",
         "Toyota"
       ],
       "years": [
+        "2026",
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Kqlr8C5joPA",
@@ -50,7 +56,9 @@
         "Tesla"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "A0PZlQKUEno",
@@ -72,7 +80,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "_KC5xcPCF7Q",
@@ -84,9 +94,12 @@
         "Mercedes-Benz"
       ],
       "years": [
-        "2026"
+        "2026",
+        "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "r6rmjCFAxM4",
@@ -99,7 +112,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "HOxUz6nbPq4",
@@ -121,7 +136,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "NI7BWEpB5J4",
@@ -134,7 +151,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "J-Odh-PujNs",
@@ -147,7 +166,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Ixo4YOdL4ko",
@@ -160,7 +181,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "MGh_CCdr0Ss",
@@ -173,7 +196,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "6LIYSKEOvvM",
@@ -186,7 +211,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     }
   ],
   "latestLongVideos": [
@@ -196,12 +223,16 @@
       "published": "2026-12-02T23:30:25+00:00",
       "isShort": false,
       "makes": [
+        "Honda",
         "Toyota"
       ],
       "years": [
+        "2026",
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "A0PZlQKUEno",
@@ -222,9 +253,12 @@
         "Mercedes-Benz"
       ],
       "years": [
-        "2026"
+        "2026",
+        "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "HOxUz6nbPq4",
@@ -246,7 +280,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "Ixo4YOdL4ko",
@@ -259,7 +295,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     }
   ],
   "latestShorts": [
@@ -274,7 +312,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Kqlr8C5joPA",
@@ -296,7 +336,9 @@
         "Tesla"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "ZXUInNGeAkY",
@@ -309,7 +351,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "r6rmjCFAxM4",
@@ -322,7 +366,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "_4XQZCb7LLg",
@@ -335,7 +381,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     }
   ],
   "archive": [
@@ -350,7 +398,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "c_Ili6KjRTo",
@@ -358,12 +408,16 @@
       "published": "2026-12-02T23:30:25+00:00",
       "isShort": false,
       "makes": [
+        "Honda",
         "Toyota"
       ],
       "years": [
+        "2026",
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Kqlr8C5joPA",
@@ -385,7 +439,9 @@
         "Tesla"
       ],
       "years": [],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "A0PZlQKUEno",
@@ -407,7 +463,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "_KC5xcPCF7Q",
@@ -419,9 +477,12 @@
         "Mercedes-Benz"
       ],
       "years": [
-        "2026"
+        "2026",
+        "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "r6rmjCFAxM4",
@@ -434,7 +495,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "HOxUz6nbPq4",
@@ -456,7 +519,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "NI7BWEpB5J4",
@@ -469,7 +534,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "Sedan"
+      ]
     },
     {
       "id": "J-Odh-PujNs",
@@ -482,7 +549,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "Ixo4YOdL4ko",
@@ -495,7 +564,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "MGh_CCdr0Ss",
@@ -508,7 +579,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "6LIYSKEOvvM",
@@ -521,7 +594,9 @@
       "years": [
         "2027"
       ],
-      "types": []
+      "types": [
+        "SUV"
+      ]
     },
     {
       "id": "TvjjvS8xRzI",
