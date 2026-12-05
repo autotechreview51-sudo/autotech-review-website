@@ -15,6 +15,11 @@ on:
       - 'scripts/build-publication.mjs'
       - 'scripts/search-content.mjs'
       - 'scripts/search-discovery.mjs'
+      - 'scripts/vehicle-research.mjs'
+      - 'scripts/advertising.mjs'
+      - 'data/vehicle-research.json'
+      - 'data/advertising.json'
+      - 'dist/assets/research.*'
 
 permissions:
   contents: write
@@ -49,6 +54,8 @@ jobs:
           fi
       - name: Build publication, RSS and sitemaps
         run: node scripts/build-publication.mjs
+      - name: Verify research and advertising safeguards
+        run: node scripts/verify-research.mjs
       - name: Commit only actual content changes
         id: content
         run: |
