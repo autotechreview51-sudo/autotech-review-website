@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-04",
+  "contentChecked": "2026-12-05",
   "subscribers": "22.1K",
   "vehicles": [
     {
@@ -1398,6 +1398,25 @@
       "years": [
         "2027"
       ],
+      "types": [
+        "SUV"
+      ]
+    },
+    {
+      "id": "CWx4secv-Oo",
+      "slug": "channel-cwx4secv-oo",
+      "title": "Audi is trying to win you over with this Q6 e-tron price cut",
+      "originalTitle": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
+      "published": "2026-12-05T02:56:28+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Audi is trying to win you over with this Q6 e-tron price cut.",
+      "makes": [
+        "Audi"
+      ],
+      "years": [],
       "types": [
         "SUV"
       ]

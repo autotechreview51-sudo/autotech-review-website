@@ -528,5 +528,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "bffddd191edf0c2cbcb0d4a0466e73955e6eb31bbc55ca03fd63897af56aa602"
+  },
+  {
+    "id": "CWx4secv-Oo",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/CWx4secv-Oo/maxresdefault.jpg",
+    "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "8cea498377405b4e9688711533d6b541c0adc0efb82be52710530fa258235b8c"
   }
 ]

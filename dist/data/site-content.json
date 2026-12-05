@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2026-12-04T21:00:40.413Z",
+  "updatedAt": "2026-12-05T10:48:59.461Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "CWx4secv-Oo",
+      "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
+      "published": "2026-12-05T02:56:28+00:00",
+      "isShort": true,
+      "makes": [
+        "Audi"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "AjxYPSWXPlo",
       "title": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
@@ -199,21 +212,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "6LIYSKEOvvM",
-      "title": "2027 Mercedes GLE450 - What's new? #mercedes #gle450 #brampton #toronto",
-      "published": "2026-11-01T20:34:36+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
@@ -302,6 +300,19 @@
   ],
   "latestShorts": [
     {
+      "id": "CWx4secv-Oo",
+      "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
+      "published": "2026-12-05T02:56:28+00:00",
+      "isShort": true,
+      "makes": [
+        "Audi"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
+    {
       "id": "AjxYPSWXPlo",
       "title": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
       "published": "2026-12-04T01:56:12+00:00",
@@ -369,24 +380,22 @@
       "types": [
         "Sedan"
       ]
-    },
-    {
-      "id": "_4XQZCb7LLg",
-      "title": "2027 Mercedes C300 - Does it have a spare tire? #mercedes #c300 #toronto",
-      "published": "2026-11-21T19:21:12+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "Sedan"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "CWx4secv-Oo",
+      "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
+      "published": "2026-12-05T02:56:28+00:00",
+      "isShort": true,
+      "makes": [
+        "Audi"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "AjxYPSWXPlo",
       "title": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
