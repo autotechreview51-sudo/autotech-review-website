@@ -19,6 +19,11 @@ on:
       - 'scripts/advertising.mjs'
       - 'data/vehicle-research.json'
       - 'data/advertising.json'
+      - 'data/research-scores.json'
+      - 'data/research-directory.json'
+      - 'scripts/research-scores.mjs'
+      - 'dist/assets/research-scores.*'
+      - 'dist/assets/score-engine.mjs'
       - 'dist/assets/research.*'
 
 permissions:
@@ -55,7 +60,7 @@ jobs:
       - name: Build publication, RSS and sitemaps
         run: node scripts/build-publication.mjs
       - name: Verify research and advertising safeguards
-        run: node scripts/verify-research.mjs
+        run: node scripts/verify-research.mjs && node scripts/verify-research-scores.mjs
       - name: Commit only actual content changes
         id: content
         run: |

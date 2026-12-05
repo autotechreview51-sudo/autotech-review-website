@@ -1,0 +1,448 @@
+{
+  "version": 1,
+  "checked": "2026-12-05",
+  "profiles": [
+    {
+      "id": "2026-honda-cr-v",
+      "year": 2026,
+      "make": "Honda",
+      "model": "CR-V",
+      "kind": "Gasoline SUV",
+      "scope": "Gasoline CR-V only; excludes Hybrid and e:FCEV.",
+      "context": "A useful shortlist choice for a family SUV. Read both reviews: their scores differ, and the gasoline model must not be confused with the hybrid.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/honda/cr-v-2026",
+          "score": 10,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-honda-cr-v",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/honda/cr-v/2026/",
+          "score": 7.4,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-honda-cr-v",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-toyota-camry",
+      "year": 2026,
+      "make": "Toyota",
+      "model": "Camry",
+      "kind": "Hybrid sedan",
+      "scope": "Camry hybrid model range; not an exact Canadian trim rating.",
+      "context": "Use this as a model-level reference. Compare the equipment, seat comfort and current quote for the specific XLE or XSE you are considering.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/toyota/camry-2026",
+          "score": 9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-toyota-camry",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/toyota/camry/2026/",
+          "score": 8.4,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-toyota-camry",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-bmw-x3",
+      "year": 2026,
+      "make": "BMW",
+      "model": "X3",
+      "kind": "Luxury SUV",
+      "scope": "X3 model range; reviewers may test different engines and equipment.",
+      "context": "The average helps you start a luxury-SUV shortlist. The separate source scores are worth reading before deciding how much weight to give performance or cabin controls.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/bmw/x3-2026",
+          "score": 9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-bmw-x3",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/bmw/x3/2026/",
+          "score": 7.5,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-bmw-x3",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-hyundai-tucson",
+      "year": 2026,
+      "make": "Hyundai",
+      "model": "Tucson",
+      "kind": "Gasoline SUV",
+      "scope": "Gasoline Tucson only; excludes Hybrid and Plug-in Hybrid.",
+      "context": "These scores are close, but neither selects the right trim for you. Use the sources to prepare questions about equipment and your everyday driving needs.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/hyundai/tucson-2026",
+          "score": 8,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-hyundai-tucson",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/hyundai/tucson/2026/",
+          "score": 7.9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-hyundai-tucson",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2027-kia-telluride",
+      "year": 2027,
+      "make": "Kia",
+      "model": "Telluride",
+      "kind": "Gasoline three-row SUV",
+      "scope": "2027 gasoline Telluride; excludes Telluride Hybrid.",
+      "context": "This is a 2027 reference, not a carried-over 2025 score. The two publishers differ by two points, so read their reasoning before relying on the average.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/kia/telluride-2027",
+          "score": 9.5,
+          "outOf": 10,
+          "year": 2027,
+          "profileId": "2027-kia-telluride",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/kia/telluride/2027/",
+          "score": 7.5,
+          "outOf": 10,
+          "year": 2027,
+          "profileId": "2027-kia-telluride",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-mazda-cx-50",
+      "year": 2026,
+      "make": "Mazda",
+      "model": "CX-50",
+      "kind": "Gasoline SUV",
+      "scope": "Gasoline CX-50 model range; excludes CX-50 Hybrid.",
+      "context": "The large gap between these reviews matters more than a decimal place. Check which reviewer’s priorities and tested version best match the car you want.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/mazda/cx-50-2026",
+          "score": 9.5,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-mazda-cx-50",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/mazda/cx-50/2026/",
+          "score": 6.8,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-mazda-cx-50",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-tesla-model-y",
+      "year": 2026,
+      "make": "Tesla",
+      "model": "Model Y",
+      "kind": "Electric SUV",
+      "scope": "Model Y model range; not a trim-specific range or driving-assistance rating.",
+      "context": "Treat the score as a starting point for the model range. Check the exact version, controls and charging routine rather than assuming every configuration is equivalent.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/tesla/model-y-2026",
+          "score": 9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-tesla-model-y",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/tesla/model-y/2026/",
+          "score": 8.4,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-tesla-model-y",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-ford-maverick",
+      "year": 2026,
+      "make": "Ford",
+      "model": "Maverick",
+      "kind": "Compact pickup",
+      "scope": "Maverick model range, including gas and hybrid; excludes a specific Lobo assessment.",
+      "context": "A model-range score cannot settle a towing or payload decision. Confirm the exact powertrain and equipment, then read why the source ratings differ.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/ford/maverick-2026",
+          "score": 10,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-ford-maverick",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/ford/maverick/2026/",
+          "score": 7.7,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-ford-maverick",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-volkswagen-tiguan",
+      "year": 2026,
+      "make": "Volkswagen",
+      "model": "Tiguan",
+      "kind": "Gasoline SUV",
+      "scope": "North American Tiguan model range; not the European model.",
+      "context": "Use the North American review context. Compare the particular trim and controls you would buy rather than treating the score as a rating of every Tiguan sold worldwide.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/volkswagen/tiguan-2026",
+          "score": 9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-volkswagen-tiguan",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/volkswagen/tiguan/2026/",
+          "score": 7.5,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-volkswagen-tiguan",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-nissan-rogue",
+      "year": 2026,
+      "make": "Nissan",
+      "model": "Rogue",
+      "kind": "Gasoline SUV",
+      "scope": "Gasoline Rogue only; excludes Rogue Plug-in Hybrid.",
+      "context": "A lower average does not decide personal fit. Read each source and try the exact vehicle against your passengers, luggage and driving routine.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/nissan/rogue-2026",
+          "score": 7.5,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-nissan-rogue",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/nissan/rogue/2026/",
+          "score": 6.4,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-nissan-rogue",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-subaru-forester",
+      "year": 2026,
+      "make": "Subaru",
+      "model": "Forester",
+      "kind": "Gasoline SUV",
+      "scope": "Gasoline Forester only; excludes Forester Hybrid.",
+      "context": "The source scores differ noticeably. Use their detailed assessments to decide whether the strengths they discuss matter more to you than the limitations.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/subaru/forester-2026",
+          "score": 7.5,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-subaru-forester",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/subaru/forester/2026/",
+          "score": 5.7,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-subaru-forester",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-mercedes-benz-glc-300",
+      "year": 2026,
+      "make": "Mercedes-Benz",
+      "model": "GLC 300",
+      "kind": "Luxury SUV",
+      "scope": "GLC 300 SUV reference. C/D also covers Coupe; Edmunds tests the GLC 300. Excludes AMG and plug-in variants.",
+      "context": "This reference focuses on the GLC 300 SUV. Read the scope notes because the source pages cover different parts of the wider GLC family.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/mercedes-benz/glc-class-2026",
+          "score": 9,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-mercedes-benz-glc-300",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/mercedes-benz/glc/2026/",
+          "score": 7.3,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-mercedes-benz-glc-300",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    },
+    {
+      "id": "2026-audi-q5",
+      "year": 2026,
+      "make": "Audi",
+      "model": "Q5",
+      "kind": "Luxury SUV",
+      "scope": "Q5 SUV reference. C/D also covers Sportback; excludes SQ5 and an exact Sportback assessment.",
+      "context": "Use this reference for the Q5 SUV. The source coverage is broader on one page, so do not carry this score over to the SQ5 or assume every body style is identical.",
+      "market": "US",
+      "sources": [
+        {
+          "publisher": "Car and Driver",
+          "url": "https://www.caranddriver.com/audi/q5-2026",
+          "score": 8,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-audi-q5",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        },
+        {
+          "publisher": "Edmunds",
+          "url": "https://www.edmunds.com/audi/q5/2026/",
+          "score": 7.1,
+          "outOf": 10,
+          "year": 2026,
+          "profileId": "2026-audi-q5",
+          "market": "US",
+          "checked": "2026-12-05",
+          "type": "editorial"
+        }
+      ]
+    }
+  ]
+}
