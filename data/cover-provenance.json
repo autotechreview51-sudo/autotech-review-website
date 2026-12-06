@@ -538,5 +538,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "8cea498377405b4e9688711533d6b541c0adc0efb82be52710530fa258235b8c"
+  },
+  {
+    "id": "C1no0uAZQKw",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/C1no0uAZQKw/maxresdefault.jpg",
+    "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "02dbd5edad31d347df08ce2a4714d24fef7901bbe0f7a7332f6b09a51963d093"
   }
 ]

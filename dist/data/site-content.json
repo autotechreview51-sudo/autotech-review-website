@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-05T10:48:59.461Z",
+  "updatedAt": "2026-12-06T01:44:14.487Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "C1no0uAZQKw",
+      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+      "published": "2026-12-06T00:30:39+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "CWx4secv-Oo",
       "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
@@ -197,24 +206,18 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "MGh_CCdr0Ss",
-      "title": "This 2027 GLE 450 interior is a whole new level #mercedes #toronto",
-      "published": "2026-11-03T22:28:38+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "C1no0uAZQKw",
+      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+      "published": "2026-12-06T00:30:39+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "c_Ili6KjRTo",
       "title": "2027 CR-V vs 2026 RAV4 Hybrid: Don’t Buy the Wrong One",
@@ -280,21 +283,6 @@
       ],
       "types": [
         "Sedan"
-      ]
-    },
-    {
-      "id": "Ixo4YOdL4ko",
-      "title": "2027 Audi Q6 e-tron quattro: What to Know Before You Buy?",
-      "published": "2026-11-04T23:30:30+00:00",
-      "isShort": false,
-      "makes": [
-        "Audi"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
       ]
     }
   ],
@@ -383,6 +371,15 @@
     }
   ],
   "archive": [
+    {
+      "id": "C1no0uAZQKw",
+      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+      "published": "2026-12-06T00:30:39+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "CWx4secv-Oo",
       "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",

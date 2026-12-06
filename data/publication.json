@@ -1420,6 +1420,31 @@
       "types": [
         "SUV"
       ]
+    },
+    {
+      "id": "C1no0uAZQKw",
+      "slug": "channel-c1no0uazqkw",
+      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+      "originalTitle": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
+      "published": "2026-12-06T00:30:39+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [],
+      "years": [],
+      "types": []
     }
   ]
 }
