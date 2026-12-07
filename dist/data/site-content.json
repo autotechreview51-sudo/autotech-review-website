@@ -1,9 +1,24 @@
 {
-  "updatedAt": "2026-12-06T19:20:08.424Z",
+  "updatedAt": "2026-12-07T11:40:16.280Z",
   "metrics": {
     "subscribers": "22.1K"
   },
   "latestVideos": [
+    {
+      "id": "3zp-y8yeXmA",
+      "title": "2027 GLC 400 Electric - do you like it?",
+      "published": "2026-12-07T04:29:44+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "C1no0uAZQKw",
       "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
@@ -191,21 +206,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "Ixo4YOdL4ko",
-      "title": "2027 Audi Q6 e-tron quattro: What to Know Before You Buy?",
-      "published": "2026-11-04T23:30:30+00:00",
-      "isShort": false,
-      "makes": [
-        "Audi"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
@@ -288,6 +288,21 @@
   ],
   "latestShorts": [
     {
+      "id": "3zp-y8yeXmA",
+      "title": "2027 GLC 400 Electric - do you like it?",
+      "published": "2026-12-07T04:29:44+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
+    {
       "id": "CWx4secv-Oo",
       "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
       "published": "2026-12-05T02:56:28+00:00",
@@ -353,11 +368,13 @@
       "types": [
         "SUV"
       ]
-    },
+    }
+  ],
+  "archive": [
     {
-      "id": "r6rmjCFAxM4",
-      "title": "2027 Mercedes Benz C300 quick 30 seconds look #toronto #brampton",
-      "published": "2026-11-23T20:29:00+00:00",
+      "id": "3zp-y8yeXmA",
+      "title": "2027 GLC 400 Electric - do you like it?",
+      "published": "2026-12-07T04:29:44+00:00",
       "isShort": true,
       "makes": [
         "Mercedes-Benz"
@@ -366,11 +383,9 @@
         "2027"
       ],
       "types": [
-        "Sedan"
+        "SUV"
       ]
-    }
-  ],
-  "archive": [
+    },
     {
       "id": "C1no0uAZQKw",
       "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",

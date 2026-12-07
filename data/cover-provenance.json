@@ -548,5 +548,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "02dbd5edad31d347df08ce2a4714d24fef7901bbe0f7a7332f6b09a51963d093"
+  },
+  {
+    "id": "3zp-y8yeXmA",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/3zp-y8yeXmA/maxresdefault.jpg",
+    "title": "2027 GLC 400 Electric - do you like it?",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "b20e143aa9d3ab000bdeb141e1f0731f93bdbdd64a2a34e90776dcb998d72402"
   }
 ]
