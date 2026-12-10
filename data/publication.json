@@ -1466,6 +1466,31 @@
       "types": [
         "SUV"
       ]
+    },
+    {
+      "id": "-Ki8OwN9Eb4",
+      "slug": "channel--ki8own9eb4",
+      "title": "Lease vs Buy in Canada: Which Is Right for You?",
+      "originalTitle": "Lease vs Buy in Canada: Which Is Right for You?",
+      "published": "2026-12-09T14:00:10+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Lease vs Buy in Canada: Which Is Right for You?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [],
+      "years": [],
+      "types": []
     }
   ]
 }

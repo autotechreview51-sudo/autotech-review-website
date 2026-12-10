@@ -558,5 +558,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "b20e143aa9d3ab000bdeb141e1f0731f93bdbdd64a2a34e90776dcb998d72402"
+  },
+  {
+    "id": "-Ki8OwN9Eb4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/-Ki8OwN9Eb4/maxresdefault.jpg",
+    "title": "Lease vs Buy in Canada: Which Is Right for You?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "e895c3a702607aa8ff310d6c390a6c1ab77f2197c01b7fd575a80a657d3f8e96"
   }
 ]

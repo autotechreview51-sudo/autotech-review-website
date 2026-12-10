@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-09T12:51:35.674Z",
+  "updatedAt": "2026-12-10T04:14:08.273Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "-Ki8OwN9Eb4",
+      "title": "Lease vs Buy in Canada: Which Is Right for You?",
+      "published": "2026-12-09T14:00:10+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "3zp-y8yeXmA",
       "title": "2027 GLC 400 Electric - do you like it?",
@@ -191,24 +200,18 @@
       "types": [
         "Sedan"
       ]
-    },
-    {
-      "id": "J-Odh-PujNs",
-      "title": "2027 Audi Q6 Etron do you like it? #Audi #EV #toronto",
-      "published": "2026-11-17T02:41:47+00:00",
-      "isShort": true,
-      "makes": [
-        "Audi"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "-Ki8OwN9Eb4",
+      "title": "Lease vs Buy in Canada: Which Is Right for You?",
+      "published": "2026-12-09T14:00:10+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "C1no0uAZQKw",
       "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
@@ -269,21 +272,6 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "NI7BWEpB5J4",
-      "title": "2027 Mercedes C300 in Canada: Buy This One or Wait for the New C-Class?",
-      "published": "2026-11-18T23:30:10+00:00",
-      "isShort": false,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "Sedan"
-      ]
     }
   ],
   "latestShorts": [
@@ -371,6 +359,15 @@
     }
   ],
   "archive": [
+    {
+      "id": "-Ki8OwN9Eb4",
+      "title": "Lease vs Buy in Canada: Which Is Right for You?",
+      "published": "2026-12-09T14:00:10+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "3zp-y8yeXmA",
       "title": "2027 GLC 400 Electric - do you like it?",
