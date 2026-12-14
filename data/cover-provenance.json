@@ -578,5 +578,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "6448ad99d1f72a534d36cb17ed59b3f147279d738254ba256a8bb34db9072341"
+  },
+  {
+    "id": "fGUy8Rc_-A4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/fGUy8Rc_-A4/maxresdefault.jpg",
+    "title": "See how the hood lights up and then turned off #toronto #brampton",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "a8a1f0f9fd7f166561b8d27707e089d37a762847953bcd1565f88a235e2c28a6"
   }
 ]

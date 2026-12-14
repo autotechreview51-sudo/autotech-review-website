@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-13",
+  "contentChecked": "2026-12-14",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1506,6 +1506,21 @@
       "makes": [
         "Porsche"
       ],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "fGUy8Rc_-A4",
+      "slug": "channel-fguy8rc_-a4",
+      "title": "See how the hood lights up and then turned off",
+      "originalTitle": "See how the hood lights up and then turned off #toronto #brampton",
+      "published": "2026-12-14T01:51:34+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: See how the hood lights up and then turned off.",
+      "makes": [],
       "years": [],
       "types": []
     }

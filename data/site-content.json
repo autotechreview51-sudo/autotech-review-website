@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-13T08:40:06.417Z",
+  "updatedAt": "2026-12-14T15:44:48.054Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "fGUy8Rc_-A4",
+      "title": "See how the hood lights up and then turned off #toronto #brampton",
+      "published": "2026-12-14T01:51:34+00:00",
+      "isShort": true,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "_46oC7YQA4M",
       "title": "Why everyone is talking about the new Porsche Macan 4 #porsche #trending #toronto",
@@ -181,21 +190,6 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "_4XQZCb7LLg",
-      "title": "2027 Mercedes C300 - Does it have a spare tire? #mercedes #c300 #toronto",
-      "published": "2026-11-21T19:21:12+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "Sedan"
-      ]
     }
   ],
   "latestLongVideos": [
@@ -272,6 +266,15 @@
   ],
   "latestShorts": [
     {
+      "id": "fGUy8Rc_-A4",
+      "title": "See how the hood lights up and then turned off #toronto #brampton",
+      "published": "2026-12-14T01:51:34+00:00",
+      "isShort": true,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
+    {
       "id": "_46oC7YQA4M",
       "title": "Why everyone is talking about the new Porsche Macan 4 #porsche #trending #toronto",
       "published": "2026-12-11T22:47:36+00:00",
@@ -335,22 +338,18 @@
       ],
       "years": [],
       "types": []
-    },
-    {
-      "id": "dIA0OdSxme0",
-      "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
-      "published": "2026-11-29T03:40:23+00:00",
-      "isShort": true,
-      "makes": [
-        "Tesla"
-      ],
-      "years": [],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "fGUy8Rc_-A4",
+      "title": "See how the hood lights up and then turned off #toronto #brampton",
+      "published": "2026-12-14T01:51:34+00:00",
+      "isShort": true,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "_46oC7YQA4M",
       "title": "Why everyone is talking about the new Porsche Macan 4 #porsche #trending #toronto",
