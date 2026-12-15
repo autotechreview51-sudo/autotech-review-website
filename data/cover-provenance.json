@@ -588,5 +588,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "a8a1f0f9fd7f166561b8d27707e089d37a762847953bcd1565f88a235e2c28a6"
+  },
+  {
+    "id": "suGC8NmVMRA",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/suGC8NmVMRA/maxresdefault.jpg",
+    "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "c6630643a665ced914cf237f345ea1e14f72b0d02330eeb2560e06735acd77a0"
   }
 ]

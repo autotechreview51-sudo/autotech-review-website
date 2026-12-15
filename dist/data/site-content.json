@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2026-12-14T15:44:48.054Z",
+  "updatedAt": "2026-12-15T12:44:32.877Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "suGC8NmVMRA",
+      "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
+      "published": "2026-12-14T20:05:18+00:00",
+      "isShort": true,
+      "makes": [
+        "Kia"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
     {
       "id": "fGUy8Rc_-A4",
       "title": "See how the hood lights up and then turned off #toronto #brampton",
@@ -181,15 +194,6 @@
       "types": [
         "Sedan"
       ]
-    },
-    {
-      "id": "HOxUz6nbPq4",
-      "title": "Canada's $5,000 EV Rebate: The $1 Mistake That Could Cost You",
-      "published": "2026-11-21T23:30:28+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -266,6 +270,19 @@
   ],
   "latestShorts": [
     {
+      "id": "suGC8NmVMRA",
+      "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
+      "published": "2026-12-14T20:05:18+00:00",
+      "isShort": true,
+      "makes": [
+        "Kia"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
+    {
       "id": "fGUy8Rc_-A4",
       "title": "See how the hood lights up and then turned off #toronto #brampton",
       "published": "2026-12-14T01:51:34+00:00",
@@ -327,20 +344,22 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "Kqlr8C5joPA",
-      "title": "The easiest way to park a car ever #tesla #innovation #toronto",
-      "published": "2026-12-01T02:44:58+00:00",
-      "isShort": true,
-      "makes": [
-        "Tesla"
-      ],
-      "years": [],
-      "types": []
     }
   ],
   "archive": [
+    {
+      "id": "suGC8NmVMRA",
+      "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
+      "published": "2026-12-14T20:05:18+00:00",
+      "isShort": true,
+      "makes": [
+        "Kia"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
     {
       "id": "fGUy8Rc_-A4",
       "title": "See how the hood lights up and then turned off #toronto #brampton",

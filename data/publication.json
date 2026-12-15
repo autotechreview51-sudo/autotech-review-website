@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-14",
+  "contentChecked": "2026-12-15",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1522,6 +1522,25 @@
       "description": "Watch this Short from AutoTech Review: See how the hood lights up and then turned off.",
       "makes": [],
       "years": [],
+      "types": []
+    },
+    {
+      "id": "suGC8NmVMRA",
+      "slug": "channel-sugc8nmvmra",
+      "title": "POV: Driving the 2027 Kia Seltos at night",
+      "originalTitle": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
+      "published": "2026-12-14T20:05:18+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: POV: Driving the 2027 Kia Seltos at night.",
+      "makes": [
+        "Kia"
+      ],
+      "years": [
+        "2027"
+      ],
       "types": []
     }
   ]
