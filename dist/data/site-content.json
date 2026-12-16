@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-12-15T12:44:32.877Z",
+  "updatedAt": "2026-12-16T18:00:32.384Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "MfMEffQR_GU",
+      "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
+      "published": "2026-12-16T00:00:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "suGC8NmVMRA",
       "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
@@ -179,21 +190,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "r6rmjCFAxM4",
-      "title": "2027 Mercedes Benz C300 quick 30 seconds look #toronto #brampton",
-      "published": "2026-11-23T20:29:00+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "Sedan"
-      ]
     }
   ],
   "latestLongVideos": [
@@ -270,6 +266,17 @@
   ],
   "latestShorts": [
     {
+      "id": "MfMEffQR_GU",
+      "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
+      "published": "2026-12-16T00:00:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
       "id": "suGC8NmVMRA",
       "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
       "published": "2026-12-14T20:05:18+00:00",
@@ -329,24 +336,20 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "AjxYPSWXPlo",
-      "title": "Why the 2027 Honda CR-V Touring feels exactly the same #honda #suvlife #toronto",
-      "published": "2026-12-04T01:56:12+00:00",
-      "isShort": true,
-      "makes": [
-        "Honda"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "MfMEffQR_GU",
+      "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
+      "published": "2026-12-16T00:00:23+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "suGC8NmVMRA",
       "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",

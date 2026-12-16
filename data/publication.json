@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-15",
+  "contentChecked": "2026-12-16",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1541,6 +1541,23 @@
       "years": [
         "2027"
       ],
+      "types": []
+    },
+    {
+      "id": "MfMEffQR_GU",
+      "slug": "channel-mfmeffqr_gu",
+      "title": "Would you trust this at night? 🤯",
+      "originalTitle": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
+      "published": "2026-12-16T00:00:23+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Would you trust this at night? 🤯.",
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
       "types": []
     }
   ]

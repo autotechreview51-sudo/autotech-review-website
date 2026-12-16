@@ -598,5 +598,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "c6630643a665ced914cf237f345ea1e14f72b0d02330eeb2560e06735acd77a0"
+  },
+  {
+    "id": "MfMEffQR_GU",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/MfMEffQR_GU/maxresdefault.jpg",
+    "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "bbdf6b8fe5ab0f67b5d4deebea0c571d5e312ee52ead14baf15a7074051226bb"
   }
 ]
