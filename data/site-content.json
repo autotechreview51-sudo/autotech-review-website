@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:12:32.720Z",
+  "updatedAt": "2026-12-17T22:50:55.047Z",
   "metrics": {
     "subscribers": "22.2K"
   },
@@ -97,15 +97,6 @@
       ]
     },
     {
-      "id": "C1no0uAZQKw",
-      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
-      "published": "2026-12-06T00:30:39+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
-    },
-    {
       "id": "CWx4secv-Oo",
       "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
       "published": "2026-12-05T02:56:28+00:00",
@@ -182,6 +173,21 @@
       "makes": [],
       "years": [],
       "types": []
+    },
+    {
+      "id": "ZXUInNGeAkY",
+      "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
+      "published": "2026-11-28T02:53:04+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
     }
   ],
   "latestLongVideos": [
