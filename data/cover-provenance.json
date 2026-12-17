@@ -608,5 +608,25 @@
     "width": 1280,
     "height": 720,
     "sha256": "bbdf6b8fe5ab0f67b5d4deebea0c571d5e312ee52ead14baf15a7074051226bb"
+  },
+  {
+    "id": "fOGvSnvcIXU",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/fOGvSnvcIXU/maxresdefault.jpg",
+    "title": "Can You Still Buy a New Car for $30,000 in Canada?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "cccddc0cf24aaf5566f04b29cbc987c14749d645224758f588badad763012808"
+  },
+  {
+    "id": "gmAkEld_CAo",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/gmAkEld_CAo/maxresdefault.jpg",
+    "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "395effb02fc5d2af190468f71a76068b0fa79a0f22dc2598b6d73db676298c0c"
   }
 ]

@@ -1,9 +1,33 @@
 {
-  "updatedAt": "2026-12-16T18:00:32.384Z",
+  "updatedAt": "2026-12-17T00:12:32.720Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "fOGvSnvcIXU",
+      "title": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "published": "2026-12-16T23:00:06+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "gmAkEld_CAo",
+      "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
+      "published": "2026-12-16T20:57:57+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "MfMEffQR_GU",
       "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
@@ -158,41 +182,18 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "ZXUInNGeAkY",
-      "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
-      "published": "2026-11-28T02:53:04+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
-    },
-    {
-      "id": "_KC5xcPCF7Q",
-      "title": "2026 BMW X3 vs 2027 Mercedes GLC 300 – Why the Newer One Loses",
-      "published": "2026-11-25T23:30:21+00:00",
-      "isShort": false,
-      "makes": [
-        "BMW",
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2026",
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "fOGvSnvcIXU",
+      "title": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "published": "2026-12-16T23:00:06+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "-Ki8OwN9Eb4",
       "title": "Lease vs Buy in Canada: Why a Lower Payment Can Cost You More",
@@ -253,18 +254,24 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "HOxUz6nbPq4",
-      "title": "Canada's $5,000 EV Rebate: The $1 Mistake That Could Cost You",
-      "published": "2026-11-21T23:30:28+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestShorts": [
+    {
+      "id": "gmAkEld_CAo",
+      "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
+      "published": "2026-12-16T20:57:57+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "MfMEffQR_GU",
       "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",
@@ -323,22 +330,33 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "CWx4secv-Oo",
-      "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
-      "published": "2026-12-05T02:56:28+00:00",
-      "isShort": true,
-      "makes": [
-        "Audi"
-      ],
-      "years": [],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "fOGvSnvcIXU",
+      "title": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "published": "2026-12-16T23:00:06+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "gmAkEld_CAo",
+      "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
+      "published": "2026-12-16T20:57:57+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "MfMEffQR_GU",
       "title": "Would you trust this at night? 🤯 #tesla #fsd #toronto #brampton",

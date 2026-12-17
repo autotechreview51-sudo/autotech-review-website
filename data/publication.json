@@ -1559,6 +1559,52 @@
       ],
       "years": [],
       "types": []
+    },
+    {
+      "id": "fOGvSnvcIXU",
+      "slug": "channel-fogvsnvcixu",
+      "title": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "originalTitle": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "published": "2026-12-16T23:00:06+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Can You Still Buy a New Car for $30,000 in Canada?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "gmAkEld_CAo",
+      "slug": "channel-gmakeld_cao",
+      "title": "Living room on wheels: 2027 Mercedes GLE 450",
+      "originalTitle": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
+      "published": "2026-12-16T20:57:57+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Living room on wheels: 2027 Mercedes GLE 450.",
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
     }
   ]
 }
