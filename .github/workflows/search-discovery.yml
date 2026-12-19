@@ -1,26 +1,87 @@
 name: Notify search engines after publication
 on:
+  schedule:
+    # Retry independently of uploads and bot pushes (which may not trigger Actions).
+    - cron: '7,37 * * * *'
   push:
     branches: [main]
     paths:
       - 'dist/data/search-manifest.json'
       - 'data/search-discovery.json'
+      - 'data/publication.json'
       - 'scripts/notify-search.mjs'
+      - 'scripts/verify-notify-search.mjs'
       - '.github/workflows/search-discovery.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/notify-search.mjs'
+      - 'scripts/verify-notify-search.mjs'
+      - '.github/workflows/search-discovery.yml'
+      - '.github/workflows/refresh-youtube.yml'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview URLs only, without submitting or changing the receipt'
+        type: boolean
+        default: true
+      full_recovery:
+        description: 'Include all current public canonical pages'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: search-discovery
+  group: search-discovery-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: false
 jobs:
-  notify:
+  test-pr:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Regression tests (no network)
+        run: node --test scripts/verify-notify-search.mjs && node scripts/verify-search-discovery.mjs
+  notify:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regression tests (no network)
+        run: node --test scripts/verify-notify-search.mjs && node scripts/verify-search-discovery.mjs
+      - name: Restore last acknowledged publication
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/search-notify/receipt.json
+          key: search-notify-receipt-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            search-notify-receipt-v1-
       - name: Wait for the public version and notify IndexNow
-        run: node scripts/notify-search.mjs --wait
+        id: notify
+        env:
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          FULL_RECOVERY: ${{ github.event_name == 'workflow_dispatch' && inputs.full_recovery }}
+        run: |
+          args=(--wait --receipt "$RUNNER_TEMP/search-notify/receipt.json")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          if [ "$FULL_RECOVERY" = "true" ]; then args+=(--all); fi
+          node scripts/notify-search.mjs "${args[@]}"
+      - name: Save last acknowledged publication
+        if: steps.notify.outputs.receipt_updated == 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/search-notify/receipt.json
+          key: search-notify-receipt-v1-${{ github.run_id }}-${{ github.run_attempt }}
