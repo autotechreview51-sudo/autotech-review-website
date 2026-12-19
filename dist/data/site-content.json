@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2026-12-19T13:17:45.431Z",
+  "updatedAt": "2026-12-19T22:13:50.150Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "iYHfr_kmJgk",
+      "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
+      "published": "2026-12-19T19:57:45+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [],
+      "types": [
+        "Sedan"
+      ]
+    },
     {
       "id": "PcmoJSo_cpE",
       "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
@@ -179,15 +192,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "A0PZlQKUEno",
-      "title": "How Does a Gas Pump Know Your Tank Is Full?",
-      "published": "2026-11-28T22:00:34+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -264,6 +268,19 @@
   ],
   "latestShorts": [
     {
+      "id": "iYHfr_kmJgk",
+      "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
+      "published": "2026-12-19T19:57:45+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [],
+      "types": [
+        "Sedan"
+      ]
+    },
+    {
       "id": "PcmoJSo_cpE",
       "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
       "published": "2026-12-19T05:20:58+00:00",
@@ -325,20 +342,22 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "_46oC7YQA4M",
-      "title": "Why everyone is talking about the new Porsche Macan 4 #porsche #trending #toronto",
-      "published": "2026-12-11T22:47:36+00:00",
-      "isShort": true,
-      "makes": [
-        "Porsche"
-      ],
-      "years": [],
-      "types": []
     }
   ],
   "archive": [
+    {
+      "id": "iYHfr_kmJgk",
+      "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
+      "published": "2026-12-19T19:57:45+00:00",
+      "isShort": true,
+      "makes": [
+        "Mercedes-Benz"
+      ],
+      "years": [],
+      "types": [
+        "Sedan"
+      ]
+    },
     {
       "id": "PcmoJSo_cpE",
       "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",

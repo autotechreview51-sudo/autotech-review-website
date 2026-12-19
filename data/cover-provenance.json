@@ -638,5 +638,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "32faea7ba5dbba9a7b630444952b8f41df9de121e85153f97be5600c8bd6221f"
+  },
+  {
+    "id": "iYHfr_kmJgk",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/iYHfr_kmJgk/maxresdefault.jpg",
+    "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "c1139d8dd8923c4fcc57ba21fe84e7ca3f1155765c9b913aeecc9e1b29a8c6d8"
   }
 ]
