@@ -1,0 +1,26 @@
+# Search notification recovery and operations
+
+## How the two workflows cooperate
+
+- `Refresh YouTube publication` still imports uploads, preserves the archive, verifies thumbnails, builds pages/RSS/sitemaps, checks research and advertising safeguards, and commits only actual content changes. Concurrent editor changes still abort the bot's commit. It does not wait on external search services.
+- `Notify search engines after publication` is the sole automatic notifier. It checks the latest checked-in main manifest on relevant main pushes and approximately every 30 minutes (GitHub schedules can be delayed); it does not rely on a bot push starting another workflow. Pull requests run offline regression tests only. Manually dispatched runs default to dry-run.
+- The notifier restores a small Actions cache receipt containing the most recent acknowledged public manifest version and canonical URL/digest pairs (no verification key). It calculates changes against that receipt, not just against the previous build. This catches intervening changes and deleted routes even if several runs failed. If no valid receipt exists, it selects all current canonical pages plus any removed URLs in the latest manifest delta. Full recovery is also a manual option.
+- On a timeout, stale/malformed live manifest, invalid live proof, transient network failure, 408, 429 or 5xx, it backs off and retries within an eight-minute budget (at most 12 attempts). Each POST requires a fresh exact canonical public version and page-digest match, and valid host verification. Redirects are rejected. Retry-After is respected within the run; a longer delay ends the attempt rather than retrying early in the same job. Other IndexNow rejection statuses fail immediately. Failure leaves the previous receipt intact; the next scheduled run retries against whatever main is then current.
+- HTTP 200 or 202 acknowledges receipt for processing (202 means key validation is pending). Neither guarantees crawling, indexing, ranking or traffic. Only those statuses advance the saved receipt. A subsequent unchanged run skips network calls. If POST succeeds but the runner dies or the cache save fails, the next run may resend a batch. Cache eviction or a corrupt/missing receipt causes a conservative full current-site recovery. This is at-least-once submission, not exactly-once delivery; historical deletions absent from both the latest manifest delta and any surviving receipt cannot be reconstructed from the cache alone. Review Git history for those if needed.
+- No key, deployment configuration, YouTube import, generated pages, sitemap or research/advertising settings are changed by this notification patch. The cache remains outside the checkout and the notifier uses read-only repository permissions.
+
+## Safe operator sequence
+
+1. Inspect the latest main commit's `dist/data/search-manifest.json` and `data/publication.json`. Check the production site's **https://www.autotechreview.ca/data/search-manifest.json** directly. Both must be public with the same origin, version and URL/digest map; the public key proof file must be available.
+2. If the public manifest is stale, diagnose the actual production hosting project (its connected repository, production branch, latest successful deploy, build log, domain and cache). A successful GitHub Pages deployment to the project's github.io URL does not establish that the canonical custom domain is updated. In particular, the current Netlify build command refreshes YouTube independently, so even a successful deploy could produce a different manifest. Consider deploying a deterministic committed publication snapshot, or otherwise coordinating the builder and notifier, only after confirming the actual hosting setup. Do not disable the live guard or submit the stale/foreign manifest to work around deployment.
+3. To review the planned batch without any requests or receipt changes, run locally:
+   ```sh
+   node --test scripts/verify-notify-search.mjs
+   node scripts/verify-search-discovery.mjs
+   node scripts/notify-search.mjs --wait --dry-run --receipt /tmp/autotech-search-review/receipt.json
+   ```
+   Or manually dispatch the new workflow with `dry_run: true` and optionally `full_recovery: true`. With a valid receipt, a normal preview lists only pending URLs.
+4. Once the operator has authorized real notification, a production run on main can submit the exact live batch; after the initial accepted recovery, verify the saved cache receipt step succeeded. Confirm the next unchanged scheduled run reports no unacknowledged URL changes. If it still reports expected/observed version mismatch, the hosting issue is not yet fixed. If the cache is missing, the next matching run plans the complete current inventory.
+5. Review the IndexNow response separately from any indexing reports. If 403/422 occurs, inspect host proof and canonical URL generation; do not rotate the verification key or try another host blindly. On repeated 429 failures, review the retry interval and service's requested cooldown before triggering more manual runs.
+
+Existing direct CLI options `--wait`, `--dry-run` and `--all` remain usable. The production workflow always supplies `--receipt`; direct legacy invocation without it uses the existing build delta and does not record acknowledgement.
