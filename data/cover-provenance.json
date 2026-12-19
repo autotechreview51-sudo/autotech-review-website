@@ -628,5 +628,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "395effb02fc5d2af190468f71a76068b0fa79a0f22dc2598b6d73db676298c0c"
+  },
+  {
+    "id": "PcmoJSo_cpE",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/PcmoJSo_cpE/maxresdefault.jpg",
+    "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "32faea7ba5dbba9a7b630444952b8f41df9de121e85153f97be5600c8bd6221f"
   }
 ]

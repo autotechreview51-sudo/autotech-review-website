@@ -1,9 +1,24 @@
 {
-  "updatedAt": "2026-12-17T22:50:55.047Z",
+  "updatedAt": "2026-12-19T13:17:45.431Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "PcmoJSo_cpE",
+      "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
+      "published": "2026-12-19T05:20:58+00:00",
+      "isShort": true,
+      "makes": [
+        "Audi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "fOGvSnvcIXU",
       "title": "Can You Still Buy a New Car for $30,000 in Canada?",
@@ -173,21 +188,6 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "ZXUInNGeAkY",
-      "title": "First look at the 2027 GLC 400 Electric #mercedes #toronto  #trending",
-      "published": "2026-11-28T02:53:04+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
@@ -264,6 +264,21 @@
   ],
   "latestShorts": [
     {
+      "id": "PcmoJSo_cpE",
+      "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
+      "published": "2026-12-19T05:20:58+00:00",
+      "isShort": true,
+      "makes": [
+        "Audi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
+    {
       "id": "gmAkEld_CAo",
       "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
       "published": "2026-12-16T20:57:57+00:00",
@@ -321,14 +336,16 @@
       ],
       "years": [],
       "types": []
-    },
+    }
+  ],
+  "archive": [
     {
-      "id": "3zp-y8yeXmA",
-      "title": "2027 GLC 400 Electric - do you like it?",
-      "published": "2026-12-07T04:29:44+00:00",
+      "id": "PcmoJSo_cpE",
+      "title": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
+      "published": "2026-12-19T05:20:58+00:00",
       "isShort": true,
       "makes": [
-        "Mercedes-Benz"
+        "Audi"
       ],
       "years": [
         "2027"
@@ -336,9 +353,7 @@
       "types": [
         "SUV"
       ]
-    }
-  ],
-  "archive": [
+    },
     {
       "id": "fOGvSnvcIXU",
       "title": "Can You Still Buy a New Car for $30,000 in Canada?",

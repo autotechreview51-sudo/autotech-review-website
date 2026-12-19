@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-16",
+  "contentChecked": "2026-12-19",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1598,6 +1598,27 @@
       "description": "Watch this Short from AutoTech Review: Living room on wheels: 2027 Mercedes GLE 450.",
       "makes": [
         "Mercedes-Benz"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": [
+        "SUV"
+      ]
+    },
+    {
+      "id": "PcmoJSo_cpE",
+      "slug": "channel-pcmojso_cpe",
+      "title": "They dropped the price of the 2027 Audi Q6 e-tron!",
+      "originalTitle": "They dropped the price of the 2027 Audi Q6 e-tron! #audi #newcar #toronto",
+      "published": "2026-12-19T05:20:58+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: They dropped the price of the 2027 Audi Q6 e-tron!.",
+      "makes": [
+        "Audi"
       ],
       "years": [
         "2027"
