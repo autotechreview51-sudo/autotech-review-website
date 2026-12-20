@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2026-12-19T22:13:50.150Z",
+  "updatedAt": "2026-12-20T01:04:40.214Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "Z99FT0wWxdY",
+      "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+      "published": "2026-12-20T01:00:06+00:00",
+      "isShort": false,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "iYHfr_kmJgk",
       "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
@@ -179,12 +192,14 @@
       ],
       "years": [],
       "types": []
-    },
+    }
+  ],
+  "latestLongVideos": [
     {
-      "id": "dIA0OdSxme0",
-      "title": "Picking up my first Tesla Model Y - Media Fleet Car #tesla #toronto",
-      "published": "2026-11-29T03:40:23+00:00",
-      "isShort": true,
+      "id": "Z99FT0wWxdY",
+      "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+      "published": "2026-12-20T01:00:06+00:00",
+      "isShort": false,
       "makes": [
         "Tesla"
       ],
@@ -192,9 +207,7 @@
       "types": [
         "SUV"
       ]
-    }
-  ],
-  "latestLongVideos": [
+    },
     {
       "id": "fOGvSnvcIXU",
       "title": "Can You Still Buy a New Car for $30,000 in Canada?",
@@ -247,23 +260,6 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "_KC5xcPCF7Q",
-      "title": "2026 BMW X3 vs 2027 Mercedes GLC 300 – Why the Newer One Loses",
-      "published": "2026-11-25T23:30:21+00:00",
-      "isShort": false,
-      "makes": [
-        "BMW",
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2026",
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestShorts": [
@@ -345,6 +341,19 @@
     }
   ],
   "archive": [
+    {
+      "id": "Z99FT0wWxdY",
+      "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+      "published": "2026-12-20T01:00:06+00:00",
+      "isShort": false,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "iYHfr_kmJgk",
       "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",

@@ -1645,6 +1645,35 @@
       "types": [
         "Sedan"
       ]
+    },
+    {
+      "id": "Z99FT0wWxdY",
+      "slug": "channel-z99ft0wwxdy",
+      "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+      "originalTitle": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+      "published": "2026-12-20T01:00:06+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Tesla Model Y Review: Is It Really Worth $50K in Canada?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
     }
   ]
 }

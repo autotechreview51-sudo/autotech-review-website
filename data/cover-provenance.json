@@ -648,5 +648,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "c1139d8dd8923c4fcc57ba21fe84e7ca3f1155765c9b913aeecc9e1b29a8c6d8"
+  },
+  {
+    "id": "Z99FT0wWxdY",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/Z99FT0wWxdY/maxresdefault.jpg",
+    "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "de5611d01568eb4341816ce2810b03d29f4cd2a21bae10b837fcd41d232f30be"
   }
 ]
