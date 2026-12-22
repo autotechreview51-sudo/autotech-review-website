@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-12-20T01:04:40.214Z",
+  "updatedAt": "2026-12-22T22:03:07.191Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "3F6szWWxqfY",
+      "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",
+      "published": "2026-12-22T20:11:40+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "Z99FT0wWxdY",
       "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
@@ -181,17 +192,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "Kqlr8C5joPA",
-      "title": "The easiest way to park a car ever #tesla #innovation #toronto",
-      "published": "2026-12-01T02:44:58+00:00",
-      "isShort": true,
-      "makes": [
-        "Tesla"
-      ],
-      "years": [],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -264,6 +264,17 @@
   ],
   "latestShorts": [
     {
+      "id": "3F6szWWxqfY",
+      "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",
+      "published": "2026-12-22T20:11:40+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
       "id": "iYHfr_kmJgk",
       "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
       "published": "2026-12-19T19:57:45+00:00",
@@ -329,18 +340,20 @@
         "2027"
       ],
       "types": []
-    },
-    {
-      "id": "fGUy8Rc_-A4",
-      "title": "See how the hood lights up and then turned off #toronto #brampton",
-      "published": "2026-12-14T01:51:34+00:00",
-      "isShort": true,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "archive": [
+    {
+      "id": "3F6szWWxqfY",
+      "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",
+      "published": "2026-12-22T20:11:40+00:00",
+      "isShort": true,
+      "makes": [
+        "Tesla"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "Z99FT0wWxdY",
       "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",

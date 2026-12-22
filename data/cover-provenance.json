@@ -658,5 +658,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "de5611d01568eb4341816ce2810b03d29f4cd2a21bae10b837fcd41d232f30be"
+  },
+  {
+    "id": "3F6szWWxqfY",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/3F6szWWxqfY/maxresdefault.jpg",
+    "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "18ac644c8313011c4c391106e705c5e939a7f7eabf9ba43bc6ce1614b3b1ea04"
   }
 ]
