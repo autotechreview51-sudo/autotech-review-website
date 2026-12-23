@@ -10,3 +10,4 @@
 .model-search input{min-width:0;width:0;flex:1;border:0;background:white;color:#171719;font:inherit;font-size:16px;padding:0 8px}
 .model-search button{min-height:44px;padding:0 16px;background:#1b1d20;color:white;font:inherit;font-weight:700;border:0;border-radius:6px;cursor:pointer}
 .model-search :focus-visible{outline:3px solid #1260bc;outline-offset:1px}
+.model-field{display:flex;min-width:0;flex:1}
