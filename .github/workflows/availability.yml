@@ -1,0 +1,37 @@
+name: Website availability
+on:
+  schedule:
+    - cron: '8,23,38,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/availability.yml']
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Check both public homepages and the newsroom
+        shell: bash
+        run: |
+          set -eu
+          check_page() {
+            local url="$1" marker="$2" attempt body
+            body=$(mktemp)
+            for attempt in 1 2 3; do
+              if curl -fsSL --proto '=https' --max-redirs 4 --max-time 15 "$url" -o "$body" &&
+                 grep -Fqi 'AutoTech Review' "$body" && grep -Fqi "$marker" "$body"; then
+                echo "OK $url"
+                return 0
+              fi
+              if [ "$attempt" != 3 ]; then sleep 10; fi
+            done
+            echo "::error::$url failed HTTPS or content checks three times"
+            return 1
+          }
+          failed=0
+          check_page https://autotechreview.ca/ '/reviews/' || failed=1
+          check_page https://www.autotechreview.ca/ '/reviews/' || failed=1
+          check_page https://www.autotechreview.ca/news/ '/news/feed.xml' || failed=1
+          exit "$failed"

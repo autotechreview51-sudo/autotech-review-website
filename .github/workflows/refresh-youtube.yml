@@ -71,29 +71,16 @@ jobs:
         run: node scripts/build-publication.mjs
       - name: Verify research and advertising safeguards
         run: node scripts/verify-research.mjs && node scripts/verify-research-scores.mjs
-      - name: Save hourly changes and batch production releases
+      - name: Save changed pages for Cloudflare
         id: content
-        env:
-          EVENT_NAME: ${{ github.event_name }}
         run: |
-          git add data/site-content.json data/publication.json data/cover-provenance.json dist
           set -euo pipefail
-          release='Refresh channel videos and publication pages'
-          queued='Save channel changes [skip netlify]'
-          last=$(git log -1 --first-parent --format=%ct --grep="^${release}$")
-          previous=$(git log -1 --format=%s)
-          message="$release"
-          # News desk pushes stay within the same 72-hour Netlify allowance.
-          if { [ "$EVENT_NAME" = schedule ] || { [ "$EVENT_NAME" = push ] && [[ "$previous" == "News: "* ]]; }; } && [ -n "$last" ] && [ "$(( $(date +%s) - last ))" -lt 259200 ]; then
-            message="$queued"
-          fi
+          git add data/site-content.json data/publication.json data/cover-provenance.json dist
           if git diff --cached --quiet; then
-            if [ "$previous" != "$queued" ] || [ "$message" = "$queued" ]; then
-              echo "No changes due for release"
-              exit 0
-            fi
-            echo "Releasing saved changes without another upload"
+            echo "No content changes"
+            exit 0
           fi
+          message="Refresh channel videos and publication pages [skip netlify]"
           # If an editor changed main, let the next hourly run regenerate from it.
           git fetch origin main
           if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
@@ -103,7 +90,7 @@ jobs:
           fi
           git config user.name "AutoTech content bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --allow-empty -m "$message"
+          git commit -m "$message"
           git push origin HEAD:main
           echo "$message" >> "$GITHUB_STEP_SUMMARY"
       - name: Reconcile search notifications even without new videos
