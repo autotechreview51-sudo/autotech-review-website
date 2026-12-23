@@ -14,6 +14,9 @@ on:
       - 'scripts/update-thumbnails.mjs'
       - 'scripts/build-publication.mjs'
       - 'scripts/experience.mjs'
+      - 'scripts/newsroom.mjs'
+      - 'scripts/showroom.mjs'
+      - 'data/news/**'
       - 'scripts/notify-search.mjs'
       - 'dist/data/search-manifest.json'
       - 'data/search-discovery.json'
@@ -52,7 +55,7 @@ jobs:
         with:
           node-version: '22'
       - name: Test refresh and outage recovery
-        run: node scripts/verify-auto-refresh.mjs && node scripts/verify-feed-fallback.mjs && node scripts/verify-search-discovery.mjs && node scripts/verify-notifications.mjs
+        run: node scripts/verify-auto-refresh.mjs && node scripts/verify-feed-fallback.mjs && node scripts/verify-search-discovery.mjs && node scripts/verify-notifications.mjs && node scripts/verify-newsroom.mjs
       - name: Refresh channel uploads
         run: node scripts/update-youtube.mjs && node scripts/sync-publication.mjs
       - name: Update exact video thumbnails
@@ -80,7 +83,8 @@ jobs:
           last=$(git log -1 --first-parent --format=%ct --grep="^${release}$")
           previous=$(git log -1 --format=%s)
           message="$release"
-          if [ "$EVENT_NAME" = schedule ] && [ -n "$last" ] && [ "$(( $(date +%s) - last ))" -lt 259200 ]; then
+          # News desk pushes stay within the same 72-hour Netlify allowance.
+          if { [ "$EVENT_NAME" = schedule ] || { [ "$EVENT_NAME" = push ] && [[ "$previous" == "News: "* ]]; }; } && [ -n "$last" ] && [ "$(( $(date +%s) - last ))" -lt 259200 ]; then
             message="$queued"
           fi
           if git diff --cached --quiet; then

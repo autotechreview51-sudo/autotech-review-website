@@ -77,3 +77,24 @@ body{background:var(--paper);color:var(--ink)}
 .photo-set a{text-decoration:none}
 .photo-set a:hover{text-decoration:underline}
 @media(min-width:960px){.photo-set>div{grid-template-columns:repeat(3,minmax(0,1fr))}.photo-set a:first-child{grid-column:span 2;grid-row:span 2}.photo-set a:first-child img{aspect-ratio:auto;height:calc(100% - 35px)}}
+.press-block,.press-story{padding-block:clamp(26px,4vw,64px)}
+.press-heading,.press-links{display:flex;gap:18px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin:0 0 22px}
+.press-heading h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.055em;margin:0}
+.press-links{margin:24px 0 34px;border-block:1px solid #c9c8c4;padding:16px 0;justify-content:flex-start}
+.press-links a,.press-heading a,.press-heading label,.press-story>a:first-child{font-weight:700;font-size:15px}
+.press-heading select,.press-heading button{color:#15171a;background:white;min-height:44px;border:1px solid #999;padding:10px;font:inherit}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.press-card:not([hidden]){display:flex;flex-direction:column;color:#191b1e;padding-block:20px;border-top:3px solid #191b1e}
+.press-card span,.press-story .kicker{color:#ad271f;letter-spacing:.085em;text-transform:uppercase;font-size:12px;font-weight:750}
+.press-card h2{font-size:clamp(22px,2vw,31px);line-height:1.14;margin:14px 0;letter-spacing:-.04em}
+.press-card:hover h2,.press-links a:hover,.press-heading a:hover{text-decoration:underline}
+.press-card p,.press-info{line-height:1.6;color:#505257;margin-bottom:20px}
+.press-card time{margin-top:auto;font-size:14px}
+.press-story{max-width:805px;font-size:18px;line-height:1.75}
+.press-story .kicker{display:block;margin-top:32px}
+.press-story h1,.press-block h1{font-size:clamp(36px,5vw,70px);line-height:1.04;margin:16px 0 24px;letter-spacing:-.054em}
+.press-story address,.press-info{font-style:normal;font-size:15px;padding:20px 0;border-block:1px solid #ccc;margin:26px 0}
+.press-story h2{font-size:clamp(25px,3vw,35px);line-height:1.2;margin:35px 0 14px}
+.press-info a{text-decoration:underline;overflow-wrap:anywhere}
+.press-story .button{white-space:normal}
+@media(max-width:850px){.press-grid{grid-template-columns:1fr;gap:6px}.press-card p{margin-bottom:8px}}

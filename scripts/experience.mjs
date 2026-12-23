@@ -1,8 +1,10 @@
+import {newsShelf} from './newsroom.mjs';
 import {links} from './showroom.mjs';
 export function experienceHome({scoreHome,researchShelf,feature,href,image,esc,date,thumbnailAttributes,grid,longs,shorts,sectionTitle,discovery,videos,buyerToolCards,guideCards}) {
 return `<div class="experience-home">
 <section class="shell atr-hero"><div><span class="kicker">CANADA &amp; U.S. &nbsp; / &nbsp; WITH RISHI</span><h1>Buy the <br>right car<span>.</span></h1><p>Know what you’re paying for. Search a model or start with how you drive.</p><form class="model-search" role="search" action="/reviews/" method="get"><label class="model-field"><span class="sr-only">Search reviews by model or feature</span><input type="search" name="q" maxlength="120" placeholder="Try RAV4, CR-V or hybrid" required></label><button type="submit">Search</button></form><a class="text-link" href="/match/">Help me choose <span aria-hidden="true" class="atr-arrow"></span></a></div>
 <a class="atr-cover" href="/vehicles/2027-mercedes-benz-gle-450/"><img src="/assets/road/gle-1651.webp" width="1500" height="844" fetchpriority="high" alt="Cognac seats and cockpit of the Mercedes-Benz GLE 450"><div><span>PHOTO ESSAY &nbsp; / &nbsp; 06 IMAGES</span><h2>Inside the GLE 450</h2>See the cabin and rear seats <span aria-hidden="true" class="atr-arrow"></span></div></a></section>
+${newsShelf(esc)}
 ${links}
 <section class="shell section research-home">${researchShelf}<a class="text-link" href="/research-scores/">Explore Research Scores <span aria-hidden="true" class="atr-arrow"></span></a></section>
 <section class="shell section review-shelf">${sectionTitle('VIDEO','Latest reviews','/long-videos/','All full reviews <span aria-hidden="true" class="atr-arrow"></span>')}<div data-latest-format="long" data-limit="3">${grid(longs.slice(0,3))}</div></section>

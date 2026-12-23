@@ -86,10 +86,15 @@ check(('Disallow: /' if config['private'] else 'Allow: /') in (dist/'robots.txt'
 check(('X-Robots-Tag: noindex' if config['private'] else 'X-Robots-Tag: index') in (dist/'_headers').read_text(),'Robots header incorrect')
 if not config['private']:
     redirects=(dist/'_redirects').read_text().splitlines()
+    pages_build='data-email-only' in (dist/'partnerships/index.html').read_text()
+    if pages_build:
+        marker='/api/youtube-feed /data/site-content.json 200'
+        check(marker in redirects and (dist/'data/site-content.json').is_file(),'Missing Pages feed')
+        redirects=[r for r in redirects if r!=marker]
     check(len(redirects)==7,'Legacy redirects missing')
     for line in redirects:
         old,new,status=line.split()
-        check(status=='301!','Legacy redirect must override pretty URL handling')
+        check(status==('301' if pages_build else '301!'),'Incorrect legacy redirect for hosting platform')
         check(not local_target(old).exists(),'Legacy HTML file can shadow a canonical route')
         check(local_target(new).is_file(),'Legacy redirect destination missing')
 css=(dist/'assets/publication.css').read_text()

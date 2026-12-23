@@ -288,6 +288,22 @@
     });
   }
 
+  const filter=document.querySelector('#press-filter');
+  if(filter)filter.addEventListener('change',()=>{
+    for(const card of document.querySelectorAll('.press-card')){
+      card.hidden=!!filter.value&&card.querySelector('span').textContent.split(' · ')[0]!==filter.value;
+    }
+  });
+  const share=document.querySelector('[data-share-story]');
+  if(share){
+    share.hidden=false;
+    share.addEventListener('click',async()=>{
+      try {
+        if(navigator.share)await navigator.share({title:document.title,url:location.href});
+        else {await navigator.clipboard.writeText(location.href);share.textContent='Link copied';}
+      } catch(error){if(error.name!=='AbortError')share.textContent='Copy the address from your browser';}
+    });
+  }
   const brief = document.querySelector('#partner-form');
   if (brief) {
     // Netlify removes this attribute after detecting the form at deploy time.
@@ -310,6 +326,7 @@
     document.querySelector('#prepare-email')?.addEventListener('click',prepareBrief);
     brief.addEventListener('submit', async event => {
       event.preventDefault();
+      if(location.hostname.endsWith('.pages.dev') || document.documentElement.hasAttribute('data-email-only')){prepareBrief();return;}
       if (!brief.reportValidity() || brief.dataset.sending === 'true') return;
       const status=document.querySelector('#submission-status');
       const button=document.querySelector('#send-brief');
