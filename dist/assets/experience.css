@@ -111,3 +111,22 @@ body{background:var(--paper);color:var(--ink)}
 .atr-filters button,.atr-follow button{background:#191b1e;color:white;cursor:pointer}
 #atr-count{font-size:15px;color:#505257}
 .press-card[hidden]{display:none}
+
+.quick-reader,.watch-tags,.watch-top,.reader-watch form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.quick-reader{margin-top:20px;font-size:15px;font-weight:700;gap:16px}
+.quick-reader a,.watch-top a{text-decoration:underline;text-underline-offset:4px}
+.reader-watch{margin:28px 0 38px;background:#eff2f3;border-radius:14px;padding:clamp(16px,3vw,36px);color:#17191c;overflow-wrap:anywhere}
+.watch-top{justify-content:space-between}
+.reader-watch h2{margin:6px 0;font-size:clamp(25px,3vw,38px);line-height:1.1;letter-spacing:-.04em}
+.reader-watch p{line-height:1.5;margin:8px 0 16px}
+.reader-watch input,.reader-watch button{min-height:46px;padding:10px 15px;border-radius:8px;font:inherit;font-size:16px;border:1px solid #bbc2c7;background:white;color:#161719}
+.reader-watch input{flex:1;min-width:110px;width:100%}
+.reader-watch button{font-weight:650;cursor:pointer}
+.reader-watch form button{background:#17191c;color:white}
+.watch-tags{margin:12px 0}
+.watch-tags button{border-radius:24px;font-size:14px}
+.watch-results a{display:block;padding:16px 0;border-top:1px solid #c3cacf;font-weight:700;font-size:19px;line-height:1.35}
+.watch-results small{display:block;color:#95281d;font-size:13px;margin-bottom:5px}
+.reader-watch a:hover{text-decoration:underline}
+#my-news{scroll-margin-top:100px}
+.reader-watch form label{flex:1;min-width:120px}.reader-watch input{box-sizing:border-box}

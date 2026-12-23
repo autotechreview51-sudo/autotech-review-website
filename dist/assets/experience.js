@@ -40,3 +40,53 @@
     const index=state.answers.length;const [question,options,answer,explanation]=questions[index];progress.textContent=`QUESTION ${index+1} / 3`;const heading=document.createElement('p');heading.className='quiz-question';heading.textContent=question;const choices=document.createElement('div');choices.className='quiz-options';const feedback=document.createElement('p');feedback.className='quiz-explanation';feedback.setAttribute('role','status');const next=document.createElement('button');next.className='button quiz-next';next.type='button';next.hidden=true;next.textContent=index===2?'See my result ↗':'Next question ↗';next.addEventListener('click',()=>{draw();quiz.querySelector('button')?.focus();});options.forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.textContent=option;b.addEventListener('click',()=>{choices.querySelectorAll('button').forEach((x,j)=>{x.disabled=true;if(j===answer)x.classList.add('correct');if(j===i&&i!==answer)x.classList.add('incorrect');});state.answers.push(i);write(keys.quiz,state);feedback.textContent=(i===answer?'Correct. ':'Not quite. Correct answer: '+options[answer]+'. ')+explanation;next.hidden=false;});choices.append(b);});quiz.append(progress,heading,choices,feedback,next);}
   draw();
 })();
+
+;(() => {
+  const box=document.querySelector('[data-watch]');
+  if(!box)return;
+  const rows=JSON.parse(box.querySelector('template').content.textContent);
+  const form=box.querySelector('form'),input=form.querySelector('input'),tags=box.querySelector('.watch-tags'),results=box.querySelector('.watch-results'),status=box.querySelector('[role=status]'),mark=box.querySelector('.watch-read');
+  const key='atr-reader-v1',norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+  let topics=[],seen=[],temporary=false;
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'{}');
+    if(Array.isArray(saved.topics))topics=saved.topics.filter(t=>typeof t==='string'&&norm(t)).slice(0,10);
+    if(Array.isArray(saved.seen))seen=saved.seen;
+  }catch{temporary=true}
+  function save(){
+    try{localStorage.setItem(key,JSON.stringify({topics,seen:seen.slice(-100)}))}catch{temporary=true}
+    render();
+  }
+  function follow(term){
+    term=term.trim();
+    if(!norm(term)){status.textContent='Enter a brand, model or topic.';return}
+    if(!topics.some(t=>norm(t)===norm(term))){
+      if(topics.length>=10){status.textContent='Remove one topic to follow another.';return}
+      topics.push(term);
+    }
+    input.value='';save();
+  }
+  function render(){
+    tags.replaceChildren();results.replaceChildren();
+    for(const t of topics.length?topics:['Hybrid','Honda','RAV4','Car tech']){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=topics.length?t+' ×':'+ '+t;
+      button.setAttribute('aria-label',(topics.length?'Unfollow ':'Follow ')+t);
+      button.onclick=()=>{if(topics.length){topics=topics.filter(x=>x!==t);save()}else follow(t)};
+      tags.append(button);
+    }
+    const hits=rows.filter(r=>topics.some(t=>[r[1],r[3],r[4]].some(x=>norm(x).includes(norm(t)))));
+    const unread=hits.filter(r=>!seen.includes(r[0]));
+    status.textContent=(temporary?'Storage unavailable. Changes last for this page only. ':'')+(topics.length?(hits.length?unread.length+' unread · '+hits.length+' matching':'No matches in recent coverage. Try a broader term or check back later.'):'');
+    mark.hidden=!unread.length;
+    mark.onclick=()=>{seen=[...new Set([...seen,...hits.map(r=>r[0])])];save()};
+    for(const [url,title,market,,,date] of hits){
+      const a=document.createElement('a'),meta=document.createElement('small');
+      a.href=url;meta.textContent=(seen.includes(url)?'':'UNREAD · ')+market+' · '+date;
+      a.addEventListener('click',()=>{if(!seen.includes(url)){seen.push(url);try{localStorage.setItem(key,JSON.stringify({topics,seen:seen.slice(-100)}))}catch{}}});
+      a.append(meta,title);results.append(a);
+    }
+  }
+  form.onsubmit=event=>{event.preventDefault();follow(input.value)};
+  render();box.hidden=false;
+})();
