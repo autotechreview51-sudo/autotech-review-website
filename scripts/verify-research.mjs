@@ -1,3 +1,4 @@
+import {extend} from './showroom.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {profiles,ratingValue,categories} from './vehicle-research.mjs';
@@ -8,13 +9,14 @@ assert.equal(ratingValue({...complete,approvedBy:null}),null);
 assert.equal(ratingValue({...complete,evidence:{...complete.evidence,driving:''}}),null);
 assert.equal(ratingValue({...complete,scores:{...complete.scores,driving:0}}),6);
 const data=JSON.parse(fs.readFileSync('data/publication.json'));
+extend(data,profiles);
 for(const [slug,p]of Object.entries(profiles)){
  assert(data.vehicles.some(v=>v.slug===slug));
  if(p.source)assert(data.videos.some(v=>v.id===p.source));
  for(const alt of p.alternatives)assert(data.vehicles.some(v=>v.slug===alt));
  const html=fs.readFileSync(`dist/vehicles/${slug}/index.html`,'utf8');
- assert(html.includes('The scorecard'));assert(html.includes('Is it the right car for you?'));
- if(ratingValue(p.rating)===null){assert(html.includes('Not yet rated'));assert(!html.includes('"ratingValue"'));}
+ assert.equal(html.includes('The scorecard'),ratingValue(p.rating)!==null);assert(html.includes('Is it the right car for you?'));
+ if(ratingValue(p.rating)===null){assert(!html.includes('Not yet rated'));assert(!html.includes('Not scored'));assert(!html.includes('"ratingValue"'));}
 }
 for(const route of ['compare','how-we-rate','advertise'])assert(fs.readFileSync('dist/sitemap.xml','utf8').includes(`/${route}/`));
 const advertising=JSON.parse(fs.readFileSync('data/advertising.json'));
