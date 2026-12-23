@@ -11,27 +11,39 @@ if(publication.private || manifest.private) { console.log('Private publication: 
 if(manifest.origin!==expectedOrigin || publication.origin.replace(/\/$/,'')!==expectedOrigin) throw new Error('Origin is outside the authorized website.');
 if(!/^[a-f0-9]{32}$/.test(config.indexNowKey)) throw new Error('Invalid verification key.');
 const all = process.argv.includes('--all');
-const urls = all ? manifest.pages.map(page=>page.url) : manifest.changed;
+const since = process.argv.indexOf('--since');
+let urls = all ? manifest.pages.map(page=>page.url) : manifest.changed;
+if (since !== -1) {
+  const prior = JSON.parse(fs.readFileSync(process.argv[since+1], 'utf8'));
+  const old = new Map(prior.pages.map(p=>[p.url,p.digest]));
+  const current = new Map(manifest.pages.map(p=>[p.url,p.digest]));
+  urls = [...new Set([...old.keys(), ...current.keys()])]
+    .filter(url=>old.get(url)!==current.get(url));
+}
 if(!urls.length) { console.log('No changed URLs.'); process.exit(0); }
 for(const address of urls) {
   const url = new URL(address);
-  if(url.origin!==expectedOrigin || url.search || url.hash || !url.pathname.endsWith('/')) throw new Error('Invalid canonical URL.');
+  if(url.username || url.password || url.href!==address || url.origin!==expectedOrigin || url.search || url.hash || !url.pathname.endsWith('/')) throw new Error('Invalid canonical URL.');
 }
 const body = {host:new URL(expectedOrigin).host,key:config.indexNowKey,keyLocation:expectedOrigin+'/'+config.indexNowKey+'.txt',urlList:[...new Set(urls)]};
 if(process.argv.includes('--dry-run')) { console.log(JSON.stringify({dryRun:true,host:body.host,urlCount:body.urlList.length,version:manifest.version})); process.exit(0); }
 const retries = process.argv.includes('--wait') ? 24 : 1;
-let ready=false;
+let ready=false, reason='unknown';
 for(let attempt=0;attempt<retries;attempt++) {
   try {
-    const response=await fetch(expectedOrigin+'/data/search-manifest.json',{signal:AbortSignal.timeout(15000),cache:'no-store'});
+    const response=await fetch(expectedOrigin+'/data/search-manifest.json?v='+encodeURIComponent(manifest.version),{redirect:'error',signal:AbortSignal.timeout(15000),cache:'no-store'});
+    if (!response.ok) throw new Error('HTTP '+response.status);
     const live=await response.json();
+    if (live.private!==false || live.origin!==expectedOrigin) throw new Error('Unexpected publication or privacy setting');
+    reason='expected '+manifest.version+', received '+String(live.version).slice(0,32);
     if(response.ok && live.version===manifest.version && live.private===false) {ready=true;break;}
-  } catch {}
+  } catch (error) { reason=error.message; }
   if(attempt+1<retries) await new Promise(resolve=>setTimeout(resolve,10000));
 }
-if(!ready) throw new Error('The matching public version is not live yet; no URLs submitted.');
+if(!ready) throw new Error('The matching public version is not live yet; no URLs submitted. '+reason);
 const keyResponse = await fetch(body.keyLocation,{signal:AbortSignal.timeout(15000),redirect:'error'});
 if(!keyResponse.ok || (await keyResponse.text()).trim()!==config.indexNowKey) throw new Error('Live host verification failed.');
-const response = await fetch('https://api.indexnow.org/indexnow',{method:'POST',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
+const response = await fetch('https://api.indexnow.org/indexnow',{method:'POST',redirect:'error',headers:{'Content-Type':'application/json; charset=utf-8'},body:JSON.stringify(body),signal:AbortSignal.timeout(20000)});
 console.log(JSON.stringify({engine:'IndexNow',status:response.status,urlCount:body.urlList.length,version:manifest.version,meaning:'Received for processing; does not guarantee indexing or ranking.'}));
 if(![200,202].includes(response.status)) throw new Error('Search notification rejected: '+response.status+' '+(await response.text()).slice(0,300));
+if (since !== -1) fs.writeFileSync(path.join(process.env.RUNNER_TEMP,'search-accepted'),manifest.version);

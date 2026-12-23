@@ -1,6 +1,6 @@
 [build]
   publish = "dist"
-  command = "node scripts/update-youtube.mjs && node scripts/sync-publication.mjs && node scripts/update-thumbnails.mjs && node scripts/build-publication.mjs"
+  command = "node scripts/build-publication.mjs"
 
 [build.environment]
   NODE_VERSION = "22"
