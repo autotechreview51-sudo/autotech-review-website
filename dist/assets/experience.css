@@ -130,3 +130,33 @@ body{background:var(--paper);color:var(--ink)}
 .reader-watch a:hover{text-decoration:underline}
 #my-news{scroll-margin-top:100px}
 .reader-watch form label{flex:1;min-width:120px}.reader-watch input{box-sizing:border-box}
+
+
+.timing{padding-block:36px 64px}
+.clock-heading,.clock-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,5vw,72px);align-items:start;margin-bottom:36px}
+.clock-heading{align-items:center}
+.clock-heading h1{font-size:clamp(48px,6vw,90px);line-height:.98;letter-spacing:-.065em;margin:16px 0}
+.timing p,.timing label{line-height:1.5;font-size:17px}
+.clock-heading figure,.press-photo{margin:0}
+.clock-heading img,.press-photo img,.news-art{width:100%;height:auto;display:block;border-radius:10px}
+.clock-heading figcaption,.press-photo figcaption{font-size:14px;color:#52565a;line-height:1.45;margin:7px 0 14px}
+.news-art{aspect-ratio:16/9;object-fit:cover;margin-bottom:14px}
+.clock-inputs,.clock-example,.clock-result{background:#f2f4f5;border-radius:16px;padding:clamp(18px,3vw,36px)}
+.clock-layout>*{min-width:0}
+.timing h2{font-size:clamp(24px,2.3vw,35px);line-height:1.12;letter-spacing:-.04em;margin:18px 0}
+.clock-inputs label{display:block;font-weight:650;margin-bottom:16px}
+.clock-inputs input,.clock-inputs select{display:block;font:inherit;font-weight:400;width:100%;box-sizing:border-box;border:1px solid #a2a8ae;border-radius:7px;margin-top:5px;padding:11px;background:white;color:#181b1e}
+.clock-actions,.clock-links,.clock-shortcuts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.clock-actions button{min-height:46px;cursor:pointer}
+.clock-actions button[type=reset]{border:0;background:transparent;color:#24282c;text-decoration:underline}
+.clock-result{background:#131b24;color:white;overflow-wrap:anywhere;scroll-margin-top:100px}
+.clock-result h2,.clock-result p{color:white}
+.clock-result span{font-size:13px;color:#f9ce74;font-weight:750;letter-spacing:.08em}
+.clock-links,.clock-shortcuts{padding-block:18px}
+.clock-links a,#timing-news a,.press-story p a:not(.button){text-decoration:underline;text-underline-offset:3px;color:#922219}
+#timing-news a{display:block;margin-bottom:16px;line-height:1.4}
+.clock-shortcuts a{padding:13px 18px;background:#151b23;color:white;border-radius:7px;font-weight:700}
+.clock-shortcuts a:first-child{background:#a6251e}
+@media(max-width:740px){.clock-layout,.clock-heading{grid-template-columns:minmax(0,1fr);gap:18px}.timing{padding-top:18px}.clock-heading img{height:140px;object-fit:cover}.clock-shortcuts{gap:8px}.clock-shortcuts a{font-size:15px}}
+
+.quick-reader{flex-wrap:wrap}.press-story address a{text-decoration:underline}.press-card .press-photo{width:100%}

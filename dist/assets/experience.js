@@ -90,3 +90,61 @@
   form.onsubmit=event=>{event.preventDefault();follow(input.value)};
   render();box.hidden=false;
 })();
+
+
+;(()=>{
+  const form=document.getElementById('timing');
+  if(!form)return;
+  const fields=form.elements, output=form.querySelector('.clock-result'), feed=document.getElementById('timing-news');
+  const stories=JSON.parse(document.getElementById('timing-data').content.textContent);
+  const initial=output.innerHTML;
+  const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+  let rows=[];
+  function choices(){
+    const options=document.getElementById('car-options');
+    options.replaceChildren();
+    const values=new Set(rows.filter(r=>r[0]===fields.country.value).map(r=>r[2]+' '+r[3]));
+    for(const value of values)options.append(new Option(value,value));
+  }
+  fetch('/data/research-directory.json').then(r=>r.json()).then(d=>{rows=d.rows;choices()}).catch(()=>{});
+  function suggestions(){
+    const term=clean(fields.vehicle.value),market=fields.country.value==='CA'?'Canada':'US';
+    feed.replaceChildren();
+    const model=rows.find(r=>r[0]===fields.country.value&&clean(r[2]+r[3])===term);
+    const base=model&&clean(model[3].split(' ')[0]);
+    const matches=stories.filter(([title,region])=>region.includes(market)&&(!term||clean(title).includes(term)||(base&&base.length>=3&&clean(title).includes(base))));
+    const heading=document.createElement('h3');
+    heading.textContent=!term?'Latest market coverage':matches.length?'Matching headlines':'No matching headline yet';
+    feed.append(heading);
+    for(const [title,,href] of matches.slice(0,3)){
+      const link=document.createElement('a'); link.href=href;link.textContent=title; feed.append(link);
+    }
+  }
+  suggestions();
+  form.oninput=()=>{output.innerHTML=initial;suggestions()};
+  fields.country.onchange=()=>{choices();for(const key of ['today','later','cost','nowRebate','futureRebate'])fields[key].value=fields[key].defaultValue;output.innerHTML=initial;suggestions()};
+  form.onreset=()=>setTimeout(()=>{choices();suggestions();output.innerHTML=initial},0);
+  function calculate(today,nowRebate,months,cost,later,futureRebate){
+    if(nowRebate>today||later!==null&&futureRebate>later)return null;
+    const net=today-nowRebate,extra=months*cost;
+    return {net,extra,target:net-extra+futureRebate,difference:later===null?null:later-futureRebate+extra-net};
+  }
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const cents=k=>Math.round(Number(fields[k].value)*100);
+    const result=calculate(cents('today'),cents('nowRebate'),Number(fields.months.value),cents('cost'),fields.later.value?cents('later'):null,cents('futureRebate'));
+    const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:fields.country.value==='CA'?'CAD':'USD',currencyDisplay:'code'}).format(n/100);
+    const show=(tag,txt)=>{const el=document.createElement(tag);el.textContent=txt;output.append(el)};
+    output.replaceChildren();
+    if(!result){show('h2','Check your rebates');show('p','A rebate cannot exceed the quoted price.');output.focus();return}
+    const {net,extra,target,difference}=result;
+    show('span','PURCHASE COST COMPARISON');
+    show('h2',difference===null?(net<=extra?'Waiting cannot save money on these figures':'Aim below '+money(target)):difference===0?'Both options cost the same':(difference>0?'Buying now':'Waiting')+' saves '+money(Math.abs(difference)));
+    show('p','Net cost today: '+money(net)+'. Extra cost over '+fields.months.value+' month(s): '+money(extra)+'.');
+    if(difference!==null)show('p','Later cost with rebate and waiting expenses: '+money(net+difference)+'.');
+    if(net>=extra)show('p','Break-even later quote before rebates: '+money(target)+'. A lower quote favours waiting.');
+    else show('p','Waiting expenses alone exceed today’s net cost.');
+    show('p','Use these figures as a negotiating target. Ask for a written quote with the rebate expiry date.');
+    output.focus();
+  };
+})();
