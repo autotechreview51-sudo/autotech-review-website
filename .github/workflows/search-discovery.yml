@@ -1,26 +1,17 @@
-name: Notify search engines after publication
+name: Preview search notifications
+# Actual submissions run in refresh-youtube.yml so they share one checkpoint.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'dist/data/search-manifest.json'
-      - 'data/search-discovery.json'
-      - 'scripts/notify-search.mjs'
-      - '.github/workflows/search-discovery.yml'
   workflow_dispatch:
 permissions:
   contents: read
-concurrency:
-  group: search-discovery
-  cancel-in-progress: false
 jobs:
-  notify:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Wait for the public version and notify IndexNow
-        run: node scripts/notify-search.mjs --wait
+      - name: Validate all public URLs without sending
+        run: node scripts/notify-search.mjs --all --dry-run
