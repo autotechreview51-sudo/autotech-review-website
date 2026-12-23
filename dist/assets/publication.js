@@ -289,11 +289,31 @@
   }
 
   const filter=document.querySelector('#press-filter');
-  if(filter)filter.addEventListener('change',()=>{
-    for(const card of document.querySelectorAll('.press-card')){
-      card.hidden=!!filter.value&&card.querySelector('span').textContent.split(' · ')[0]!==filter.value;
+  const market=document.querySelector('#atr-market'), search=document.querySelector('#atr-search');
+  if(filter && market && search){
+    const cards=[...document.querySelectorAll('.press-card[data-market]')];
+    try{market.value=localStorage.getItem('atr-market')||''}catch{}
+    function update(){
+      let count=0;
+      const words=search.value.toLowerCase().trim().split(/\s+/);
+      for(const card of cards){
+        card.hidden=!(card.dataset.market.includes(market.value)&&(!filter.value||card.dataset.topic===filter.value)&&words.every(w=>card.textContent.toLowerCase().includes(w)));
+        if(!card.hidden)count++;
+      }
+      document.querySelector('#atr-count').textContent=count?count+(count===1?' story':' stories'):'No matches. Try another search or reset the filters.';
     }
-  });
+    function save(){try{localStorage.setItem('atr-market',market.value)}catch{} update()}
+    market.onchange=save;filter.onchange=update;search.oninput=update;
+    document.querySelector('#atr-clear').onclick=()=>{market.value=filter.value=search.value='';save()};
+    update();
+  }
+  if(navigator.clipboard)for(const b of document.querySelectorAll('[data-feed-copy]')){
+    b.hidden=false;
+    b.onclick=async()=>{
+      const url=b.previousElementSibling.href,status=b.closest('details').querySelector('small');
+      try{await navigator.clipboard.writeText(url);status.textContent='Copied. Paste into your RSS reader.'}catch{status.textContent=url}
+    };
+  }
   const share=document.querySelector('[data-share-story]');
   if(share){
     share.hidden=false;
