@@ -68,13 +68,27 @@ jobs:
         run: node scripts/build-publication.mjs
       - name: Verify research and advertising safeguards
         run: node scripts/verify-research.mjs && node scripts/verify-research-scores.mjs
-      - name: Commit only actual content changes
+      - name: Save hourly changes and batch production releases
         id: content
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           git add data/site-content.json data/publication.json data/cover-provenance.json dist
+          set -euo pipefail
+          release='Refresh channel videos and publication pages'
+          queued='Save channel changes [skip netlify]'
+          last=$(git log -1 --first-parent --format=%ct --grep="^${release}$")
+          previous=$(git log -1 --format=%s)
+          message="$release"
+          if [ "$EVENT_NAME" = schedule ] && [ -n "$last" ] && [ "$(( $(date +%s) - last ))" -lt 259200 ]; then
+            message="$queued"
+          fi
           if git diff --cached --quiet; then
-            echo "No content changes"
-            exit 0
+            if [ "$previous" != "$queued" ] || [ "$message" = "$queued" ]; then
+              echo "No changes due for release"
+              exit 0
+            fi
+            echo "Releasing saved changes without another upload"
           fi
           # If an editor changed main, let the next hourly run regenerate from it.
           git fetch origin main
@@ -85,10 +99,12 @@ jobs:
           fi
           git config user.name "AutoTech content bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh channel videos and publication pages"
+          git commit --allow-empty -m "$message"
           git push origin HEAD:main
-          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
       - name: Reconcile search notifications even without new videos
+        env:
+          EVENT_NAME: ${{ github.event_name }}
         if: steps.content.outputs.stale != 'true'
         run: |
           set -euo pipefail
@@ -100,7 +116,10 @@ jobs:
           else
             echo '{"pages":[]}' > "$RUNNER_TEMP/last.json"
           fi
-          node scripts/notify-search.mjs --wait --since "$RUNNER_TEMP/last.json"
+          # Scheduled checks retry next hour. Avoid four minutes of idle time per check.
+          wait_flags=()
+          if [ "$EVENT_NAME" != schedule ]; then wait_flags+=(--wait); fi
+          node scripts/notify-search.mjs "${wait_flags[@]}" --since "$RUNNER_TEMP/last.json"
           if [ -f "$RUNNER_TEMP/search-accepted" ]; then
             git push origin "HEAD:$marker"
           fi
