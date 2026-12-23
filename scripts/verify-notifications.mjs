@@ -24,7 +24,7 @@ try {
         return new Response('',{status:test==='reject'?429:202});
       }
       if(url.endsWith('.txt'))return new Response(test==='key'?'wrong':'a'.repeat(32));
-      return Response.json({origin:'https://www.autotechreview.ca',private:test==='private',version:test==='stale'?'old':'new'});
+      return Response.json({origin:'https://www.autotechreview.ca',private:test==='private',version:test==='stale'?'0123456789abcdef01234567':test==='invalid'?'broken':'new'});
     };
   `);
   function check(test,status,post,accepted){
@@ -35,12 +35,13 @@ try {
     assert.equal(fs.existsSync(path.join(root,'search-accepted')),accepted,test);
     if(post)assert.deepEqual(JSON.parse(fs.readFileSync(path.join(root,'sent'))).urlList,[pages[0].url]);
   }
-  for(const test of ['stale','private','key'])check(test,1,false,false);
+  check('stale',0,false,false);
+  for(const test of ['invalid','private','key'])check(test,1,false,false);
   check('reject',1,true,false);
   check('recovered',0,true,true);
   save('prior.json',{pages});
   check('duplicate',0,false,false);
   save('prior.json',{pages:[{url:'https://example.org/',digest:'old'}]});
   check('foreign',1,false,false);
-  console.log('7 notification cases passed');
+  console.log('8 notification cases passed');
 } finally {fs.rmSync(root,{recursive:true,force:true});}
