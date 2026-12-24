@@ -1,9 +1,18 @@
 {
-  "updatedAt": "2026-12-22T22:03:07.191Z",
+  "updatedAt": "2026-12-24T11:35:29.689Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "I-PpPEa7mB4",
+      "title": "Buying a Car in December? Watch This Before You Sign Canada",
+      "published": "2026-12-23T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "3F6szWWxqfY",
       "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",
@@ -175,26 +184,18 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "c_Ili6KjRTo",
-      "title": "2027 Honda CR-V vs 2026 Toyota RAV4 Hybrid: Which Should You Buy?",
-      "published": "2026-12-02T23:30:25+00:00",
-      "isShort": false,
-      "makes": [
-        "Honda",
-        "Toyota"
-      ],
-      "years": [
-        "2026",
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "I-PpPEa7mB4",
+      "title": "Buying a Car in December? Watch This Before You Sign Canada",
+      "published": "2026-12-23T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "Z99FT0wWxdY",
       "title": "Tesla Model Y Review: Is It Really Worth $50K in Canada?",
@@ -251,15 +252,6 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "A0PZlQKUEno",
-      "title": "How Does a Gas Pump Know Your Tank Is Full?",
-      "published": "2026-11-28T22:00:34+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestShorts": [
@@ -343,6 +335,15 @@
     }
   ],
   "archive": [
+    {
+      "id": "I-PpPEa7mB4",
+      "title": "Buying a Car in December? Watch This Before You Sign Canada",
+      "published": "2026-12-23T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": []
+    },
     {
       "id": "3F6szWWxqfY",
       "title": "Tesla Roadster at a Fast Charger in -10°C Toronto ⚡🥶 #shorts",

@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-22",
+  "contentChecked": "2026-12-24",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1689,6 +1689,31 @@
       "makes": [
         "Tesla"
       ],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "I-PpPEa7mB4",
+      "slug": "channel-i-pppea7mb4",
+      "title": "Buying a Car in December? Watch This Before You Sign Canada",
+      "originalTitle": "Buying a Car in December? Watch This Before You Sign Canada",
+      "published": "2026-12-23T23:00:02+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Buying a Car in December? Watch This Before You Sign Canada.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [],
       "years": [],
       "types": []
     }

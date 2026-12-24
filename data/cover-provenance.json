@@ -668,5 +668,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "18ac644c8313011c4c391106e705c5e939a7f7eabf9ba43bc6ce1614b3b1ea04"
+  },
+  {
+    "id": "I-PpPEa7mB4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/I-PpPEa7mB4/maxresdefault.jpg",
+    "title": "Buying a Car in December? Watch This Before You Sign Canada",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "2afb590fc3302e3a0cc29c630995d486b4f44184ede15e2e3e2599eb2dc0f661"
   }
 ]
