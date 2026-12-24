@@ -1,0 +1,31 @@
+{
+  "slug": "us-gas-prices-vs-public-ev-charging-december-2026",
+  "category": "Ownership",
+  "title": "U.S. gas is up 50¢ a gallon in a year. Is public EV charging cheaper for a 500-mile trip?",
+  "summary": "At AAA’s December 24 averages, the EV saves just US$2.58 in our example. Check the price at your planned charging stops before choosing which car to take.",
+  "market": "US",
+  "published": "2026-12-24T20:00:30Z",
+  "announced": "2026-12-24",
+  "source": "AAA",
+  "url": "https://gasprices.aaa.com/holiday-gas-prices-50-cents-higher-than-last-year/",
+  "related": "/tools/ownership/",
+  "cta": "Estimate your longer-term gas or EV ownership costs",
+  "sections": [
+    [
+      "What changed at the pump",
+      "If you’re driving 500 miles over the holidays in a car that gets 25 mpg, budget about US$10 more for regular gas than last Christmas Eve. AAA’s December 24 report puts the U.S. average at US$3.3541 per gallon, up from US$2.8543 a year ago. Gas is still about 26 cents a gallon cheaper than a month ago."
+    ],
+    [
+      "What the same trip costs in an EV",
+      "At 25 miles per U.S. gallon, the gas car uses 20 gallons, or US$67.08. Suppose an EV needs 30 kWh from the charger for every 100 miles, including charging losses. Replacing all 150 kWh at AAA’s U.S. public charging average of US$0.43 per kWh costs US$64.50. That leaves the EV ahead by US$2.58 on energy alone."
+    ],
+    [
+      "When the cheaper choice flips",
+      "Divide US$67.08 by 150 kWh and the break-even charging price is about 44.7 cents per kWh. At 50 cents, the EV costs US$75 for the trip, or US$7.92 more than the gas car. Both examples assume you finish with the same fuel or battery level you started with. They exclude separate session fees, parking and tolls."
+    ],
+    [
+      "Check your stops before you leave",
+      "Look up the rate for your planned departure time in the charging network’s app. If you’ll do some charging at home, price those kWh at your home rate. Then compare that total with the price of regular along your route using your car’s actual highway mpg. Winter driving can change how much energy either car uses."
+    ]
+  ]
+}
