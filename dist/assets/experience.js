@@ -194,3 +194,90 @@
     setInterval(refresh,60000);
   }
 })();
+
+;(() => {
+  const hero=document.querySelector('.experience-home .atr-hero');
+  if(!hero || document.getElementById('snow-start')) return;
+  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto'});
+  const today=()=>date.format(new Date());
+  if(today()<'2026-12-25'||today()>'2027-01-03')return;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const read=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+  const card=document.createElement('section');
+  card.id='snow-start';
+  card.className='shell';
+  card.setAttribute('aria-label','Holiday reaction challenge');
+  card.innerHTML='<div class="ss-track"><div class="ss-copy"><div class="ss-tag">❄ &nbsp; AutoTech Review &nbsp; / &nbsp; Holiday challenge</div><h2>Beat the lights<span>.</span></h2><p>Tap as soon as the lights turn green. Can you beat 300 ms?</p><div class="ss-board"><div class="ss-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><output aria-live="polite">Ready?</output></div><div class="ss-row"><button class="ss-play">Start challenge</button><button class="ss-share">Challenge a friend ↗</button></div><div class="ss-row ss-foot"><span></span><button class="ss-snow"></button></div></div></div>';
+  hero.before(card);
+  const find=s=>card.querySelector(s);
+  const play=find('.ss-play'),share=find('.ss-share'),out=find('output'),bestLabel=find('.ss-foot span'),toggle=find('.ss-snow');
+  const bestKey='atr-sprint-2026';
+  let best=Number(read(bestKey))||0,score=0,state='idle',timer,start;
+  function record(){bestLabel.textContent=best?'Personal best · '+best+' ms':'Best time saved on this device'}
+  record();
+  function reset(message){
+    clearTimeout(timer);
+    state='idle';card.dataset.phase=state;
+    play.textContent='Play again';share.disabled=false;out.textContent=message;
+  }
+  play.onclick=()=>{
+    const now=performance.now();
+    if(state==='wait'){reset('Too soon!');return}
+    if(state==='go'){
+      score=Math.max(1,Math.round(now-start));
+      if(!best||score<best){best=score;save(bestKey,String(best));record()}
+      reset(score+' ms');play.textContent='Race again';
+      share.textContent='Share '+score+' ms ↗';return;
+    }
+    share.disabled=true;state='wait';card.dataset.phase=state;
+    play.textContent='Wait for green';out.textContent='Hold…';
+    timer=setTimeout(()=>{
+      if(document.hidden){reset('Paused');return}
+      state='go';card.dataset.phase=state;out.textContent='GO!';play.textContent='TAP!';
+      start=performance.now();timer=setTimeout(()=>reset('Try again'),5000);
+    },1400+Math.random()*3100);
+  };
+  play.onkeydown=e=>{if(e.repeat)e.preventDefault()};
+  share.onclick=async()=>{
+    const url='https://www.autotechreview.ca/#snow-start';
+    const text=score?'I clocked '+score+' ms in the AutoTech Review holiday challenge. Can you beat me?':'Can you beat 300 ms? Try the AutoTech Review holiday challenge!';
+    try{
+      if(navigator.share)return await navigator.share({title:'Beat the lights',text,url});
+      await navigator.clipboard.writeText(text+' '+url);
+      share.textContent='Copied!';
+    }catch(e){if(e.name!=='AbortError')window.prompt('Copy your challenge',text+' '+url)}
+  };
+  const layer=document.createElement('div');
+  layer.className='atr-flurries';layer.setAttribute('aria-hidden','true');
+  document.body.append(layer);
+  let snow=read('atr-snow')!=='off'&&!reduced.matches;
+  function render(){
+    toggle.textContent=snow?'❄ Turn snow off':'❄ Turn snow on';
+    layer.replaceChildren();
+    if(!snow)return;
+    for(let i=0;i<(innerWidth<720?45:90);i++){
+      const flake=document.createElement('b'),depth=Math.random();
+      flake.style.left=Math.random()*105-4+'%';
+      flake.style.width=flake.style.height=2+depth*4+'px';
+      flake.style.opacity=.4+.52*depth;
+      flake.style.animationDuration=18-10*depth+'s';
+      flake.style.animationDelay=-20*Math.random()+'s';
+      layer.append(flake);
+    }
+  }
+  render();
+  toggle.onclick=()=>{snow=!snow;save('atr-snow',snow?'on':'off');render()};
+  const motion=()=>{if(reduced.matches){snow=false;render()}};
+  reduced.addEventListener('change',motion);
+  function check(){
+    if(document.hidden&&state!=='idle')reset('Paused');
+    if(today()>'2027-01-03'){
+      clearInterval(clock);clearTimeout(timer);layer.remove();card.remove();
+      reduced.removeEventListener('change',motion);document.removeEventListener('visibilitychange',check);
+    }
+  }
+  const clock=setInterval(check,60000);
+  document.addEventListener('visibilitychange',check);
+  if(location.hash==='#snow-start')card.scrollIntoView({block:'center'});
+})();
