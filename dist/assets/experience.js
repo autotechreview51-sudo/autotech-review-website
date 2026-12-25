@@ -148,3 +148,49 @@
     output.focus();
   };
 })();
+
+;(() => {
+  if(location.pathname!=='/') return;
+  const news=document.querySelector('.shell.press-block');
+  if(!news) return;
+  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Toronto'});
+  const link='https://www.autotechreview.ca/tools/buy-now-or-wait/';
+  let current='', panel;
+  function refresh(){
+    const date=day.format(new Date());
+    if(date===current) return;
+    current=date;
+    panel?.remove();
+    if(date<'2026-12-25'||date>'2027-01-03') return;
+    const key='atr-holiday-'+date;
+    try{if(localStorage.getItem(key))return;}catch{}
+    const [label,title,copy]=date==='2026-12-25'
+      ? ['From Rishi & AutoTech Review','Merry Christmas!','Wherever the road takes you, may it bring you closer to the people you love. Drive safe and make memories.']
+      : date<'2027-01-01'
+      ? ['Boxing Week','Is that deal worth it?','Ask for the total with taxes and fees. Compare it with the price you’d need in January to make waiting worthwhile.']
+      : ['Happy New Year · 2027','New year, new car?','Start with a written quote. See how much the price needs to drop to cover the cost of waiting.'];
+    const box=document.createElement('aside');
+    panel=box;
+    box.className='shell atr-season';
+    box.setAttribute('aria-label',title);
+    box.innerHTML='<div><button type="button" aria-label="Dismiss for today">×</button><strong>'+label+'</strong><h2>'+title+'</h2><p>'+copy+'</p><nav aria-label="Holiday tools"><a href="/tools/buy-now-or-wait/">Buy now or wait? →</a><a href="/tools/fuel-cost-calculator/">Annual fuel costs</a><a href="/guides/winter-family/">Winter test drive</a><button type="button" aria-live="polite">Share buying tool</button></nav></div>';
+    box.querySelector('button').onclick=()=>{
+      try{localStorage.setItem(key,'1');}catch{}
+      box.remove();
+    };
+    const share=box.querySelector('nav button');
+    share.onclick=async()=>{
+      try{
+        if(navigator.share) return await navigator.share({title:'Buy now or wait?',text:'How much would the price have to drop to make waiting worth it?',url:link});
+        await navigator.clipboard.writeText(link);
+        share.textContent='Link copied';
+      }catch(e){if(e.name!=='AbortError') window.prompt('Copy the buying tool link',link);}
+    };
+    news.before(box);
+  }
+  refresh();
+  if(current<='2027-01-03'){
+    document.addEventListener('visibilitychange',refresh);
+    setInterval(refresh,60000);
+  }
+})();
