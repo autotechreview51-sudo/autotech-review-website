@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-24",
+  "contentChecked": "2026-12-25",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1715,6 +1715,25 @@
       ],
       "makes": [],
       "years": [],
+      "types": []
+    },
+    {
+      "id": "pmBnl4OiPWg",
+      "slug": "channel-pmbnl4oipwg",
+      "title": "Is this the best interior in its class? 2027 Kia Seltos",
+      "originalTitle": "Is this the best interior in its class? 2027 Kia Seltos #kiaseltos #toronto #trending",
+      "published": "2026-12-25T21:23:52+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Is this the best interior in its class? 2027 Kia Seltos.",
+      "makes": [
+        "Kia"
+      ],
+      "years": [
+        "2027"
+      ],
       "types": []
     }
   ]

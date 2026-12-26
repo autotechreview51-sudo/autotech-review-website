@@ -678,5 +678,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "2afb590fc3302e3a0cc29c630995d486b4f44184ede15e2e3e2599eb2dc0f661"
+  },
+  {
+    "id": "pmBnl4OiPWg",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/pmBnl4OiPWg/maxresdefault.jpg",
+    "title": "Is this the best interior in its class? 2027 Kia Seltos #kiaseltos #toronto #trending",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "80e6efdfa90bca7b78d3ec9e6e2ada3da348506f7d9285d6a2bdb0db4a122931"
   }
 ]
