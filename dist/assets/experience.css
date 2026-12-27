@@ -289,3 +289,30 @@ body{background:var(--paper);color:var(--ink)}
 .ed [hidden],.ed-compare [hidden]{display:none!important}
 @media(max-width:620px){.ed-feature .ed-grid{grid-template-columns:1fr 1fr;gap:9px}.ed-feature a.ed-card{padding:14px 10px}.ed-feature .ed-card strong{font-size:18px}.ed-feature .ed-card span{display:none}.ed-feature .ed-nav{font-size:14px}.drive-front .drive-links{flex-wrap:wrap}.ed.ed-story{font-size:17px}}
 .ed-privacy{padding:20px 0}.ed-privacy button,.ed-privacy summary{padding:12px;cursor:pointer}.ed-privacy output{display:block}
+
+/* Homepage trade-in challenge */
+.trade-story{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;padding-block:36px}
+.trade-story h2{font-size:clamp(26px,3vw,44px);line-height:1.08;letter-spacing:-.04em;margin:12px 0}
+.trade-story p{line-height:1.55;margin:12px 0}
+.trade-tag{font-size:12px;letter-spacing:.1em}
+.trade-story summary{display:list-item;cursor:pointer;background:#ffcf59;color:#131b25;padding:14px 18px;border-radius:10px;font-weight:750}
+.trade-story summary:focus-visible{outline:3px solid #3080dd;outline-offset:3px}
+.trade-story small{display:block;margin-top:14px;line-height:1.5}
+.trade-story a{text-decoration:underline;font-weight:bold}
+.trade-graphic{background:#152231;color:white;padding:5%;border-radius:20px;font-variant-numeric:tabular-nums;overflow:hidden}
+.trade-graphic svg{display:block;width:100%}
+.trade-graphic div{display:flex;justify-content:space-between;margin:14px 0 6px}
+.trade-graphic i{display:block;height:9px;background:#a9bece;width:97.403%;border-radius:8px}
+.trade-graphic i:last-child{background:#ffcf59;width:100%;transform-origin:left;transform:scaleX(0)}
+.trade-answer,.trade-story:has(details[open]) .trade-hidden{display:none}
+.trade-story:has(details[open]) .trade-answer{display:inline;color:#ffcf59}
+.trade-story:has(details[open]) i:last-child{transform:scaleX(1)}
+@media(max-width:740px){.trade-story{grid-template-columns:1fr;gap:20px;padding-block:24px}}
+@media(prefers-reduced-motion:no-preference){
+  .drive-stage{overflow:hidden}
+  .drive-stage>img{animation:drive-intro 1.4s ease-out}
+  .trade-graphic i:last-child{transition:transform .65s ease-out}
+  .trade-story:has(details[open]) .trade-car{animation:trade-drive .9s ease-out}
+  @keyframes drive-intro{from{transform:scale(1.045)}to{transform:scale(1)}}
+  @keyframes trade-drive{0%{transform:translateX(0)}40%{transform:translateX(345px)}41%{transform:translateX(-340px)}100%{transform:translateX(0)}}
+}
