@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-12-26T00:07:08.887Z",
+  "updatedAt": "2026-12-27T01:36:19.028Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "sh96_KgbX5c",
+      "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "published": "2026-12-26T23:00:02+00:00",
+      "isShort": false,
+      "makes": [
+        "Porsche"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "pmBnl4OiPWg",
       "title": "Is this the best interior in its class? 2027 Kia Seltos #kiaseltos #toronto #trending",
@@ -169,22 +180,20 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "CWx4secv-Oo",
-      "title": "Audi is trying to win you over with this Q6 e-tron price cut #audi #ev #toronto #brampton",
-      "published": "2026-12-05T02:56:28+00:00",
-      "isShort": true,
-      "makes": [
-        "Audi"
-      ],
-      "years": [],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "sh96_KgbX5c",
+      "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "published": "2026-12-26T23:00:02+00:00",
+      "isShort": false,
+      "makes": [
+        "Porsche"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "I-PpPEa7mB4",
       "title": "Buying a Car in December? Watch This Before You Sign Canada",
@@ -233,23 +242,6 @@
       "makes": [],
       "years": [],
       "types": []
-    },
-    {
-      "id": "c_Ili6KjRTo",
-      "title": "2027 Honda CR-V vs 2026 Toyota RAV4 Hybrid: Which Should You Buy?",
-      "published": "2026-12-02T23:30:25+00:00",
-      "isShort": false,
-      "makes": [
-        "Honda",
-        "Toyota"
-      ],
-      "years": [
-        "2026",
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "latestShorts": [
@@ -333,6 +325,17 @@
     }
   ],
   "archive": [
+    {
+      "id": "sh96_KgbX5c",
+      "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "published": "2026-12-26T23:00:02+00:00",
+      "isShort": false,
+      "makes": [
+        "Porsche"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "pmBnl4OiPWg",
       "title": "Is this the best interior in its class? 2027 Kia Seltos #kiaseltos #toronto #trending",

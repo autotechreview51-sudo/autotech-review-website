@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-25",
+  "contentChecked": "2026-12-26",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1734,6 +1734,33 @@
       "years": [
         "2027"
       ],
+      "types": []
+    },
+    {
+      "id": "sh96_KgbX5c",
+      "slug": "channel-sh96_kgbx5c",
+      "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "originalTitle": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "published": "2026-12-26T23:00:02+00:00",
+      "format": "long",
+      "kind": "Channel video",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch the full video from AutoTech Review: Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?.",
+      "question": "Watch the complete discussion.",
+      "topics": [
+        "Published channel coverage",
+        "Related coverage"
+      ],
+      "checks": [
+        "Confirm the exact model year and local-market trim.",
+        "Check current pricing and availability with the manufacturer or retailer.",
+        "Watch the video for the complete context."
+      ],
+      "makes": [
+        "Porsche"
+      ],
+      "years": [],
       "types": []
     }
   ]

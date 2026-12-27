@@ -688,5 +688,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "80e6efdfa90bca7b78d3ec9e6e2ada3da348506f7d9285d6a2bdb0db4a122931"
+  },
+  {
+    "id": "sh96_KgbX5c",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/sh96_KgbX5c/maxresdefault.jpg",
+    "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "633aa45e5f700d65de6c2bafd533b7f2ac879f910ae8ca6498ecac43968e6587"
   }
 ]
