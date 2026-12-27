@@ -302,7 +302,109 @@
    const currency=values.get('currency');
    const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency,currencyDisplay:'code'}).format(n);
    const loan=price-cash, payment=loan*factor,interest=r?payment*term-loan:0;
+   form.dispatchEvent(new CustomEvent('atr-quote',{detail:{currency,total:price+interest,term}}));
    const saved=extra+Math.min(loan,extra)*(factor*term-1);
    result.textContent=[money(payment)+' / month for '+term+' months','Amount financed  '+money(loan),'Total interest  '+money(interest),'Total including cash and trade  '+money(price+interest),extra?'If all add-ons are optional, removing them saves '+money(saved)+' including interest at the same rate and term.':'Ask for an itemized quote to check for optional fees.'].join('\n');
  });
+})();
+
+;(function enhancements(){
+ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+ const key='atr-picks-v1',cad=v=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD',currencyDisplay:'code'}).format(v);
+ let state={saved:[],watch:{}};
+ try{const s=JSON.parse(localStorage.getItem(key));if(Array.isArray(s?.saved)&&s.watch&&typeof s.watch==='object')state=s}catch{}
+ const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));return true}catch{return false}};
+ const prices=JSON.parse($('#ed-data')?.textContent||'{}');
+ for(const b of all('[data-price]'))prices[b.dataset.model]=Number(b.dataset.price);
+ const row=(box,label,remove,topic)=>{
+   const p=document.createElement('p'),b=document.createElement('button');
+   p.textContent=label+' ';b.type='button';b.textContent='Remove';b.onclick=()=>{remove();save();render()};p.append(b);
+   if(topic){
+     const follow=document.createElement('button');follow.type='button';follow.textContent='Follow '+topic;
+     follow.onclick=()=>{const f=$('[data-watch] form');if(f){f.querySelector('input').value=topic;f.requestSubmit();f.scrollIntoView({block:'center'})}};
+     p.append(' ',follow);
+   }
+   box.append(p);
+ };
+ const render=()=>{
+   const garage=$('[data-ed-garage]');
+   if(garage){
+     garage.textContent=state.saved.length?'':'Save models from the 2026 rankings to compare your shortlist here.';
+     state.saved.forEach(([n,t])=>row(garage,n,()=>state.saved=state.saved.filter(([x])=>x!==n),t));
+   }
+   const alerts=$('[data-ed-alerts]');
+   if(alerts){
+     alerts.textContent=Object.keys(state.watch).length?'':'No prices saved yet. Choose a trim in Price alerts.';
+     for(const [name,v] of Object.entries(state.watch)){
+       const now=prices[name],change=now-v;
+       row(alerts,name+' · '+(!Number.isFinite(now)?'Price unavailable':change===0?'Unchanged at '+cad(v):(change<0?'Down ':'Up ')+cad(Math.abs(change))+' since saved · now '+cad(now)),()=>delete state.watch[name]);
+     }
+   }
+   for(const b of all('[data-price],[data-ed-save]')){
+     const n=b.dataset.edSave||b.dataset.model,model=!!b.dataset.edSave;
+     const active=model?state.saved.some(([x])=>x===n):Object.hasOwn(state.watch,n);
+     b.setAttribute('aria-pressed',String(active));b.textContent=active?(model?'Saved · Remove':'Watching · Remove'):(model?'Save to My Garage':'Watch price');
+     b.onclick=()=>{
+       if(model){if(active)state.saved=state.saved.filter(([x])=>x!==n);else state.saved.push([n,b.dataset.topic])}
+       else if(active)delete state.watch[n];else state.watch[n]=Number(b.dataset.price);
+       const ok=save();render();if(!ok)b.textContent='Storage unavailable · this page only';
+       if(ok&&!active)document.dispatchEvent(new CustomEvent('atr-action',{detail:model?'save_vehicle':'watch_price'}));
+     }
+   }
+ };
+ render();
+ const region=$('#ed-region');
+ if(region)region.onchange=()=>all('[data-region]').forEach(p=>p.hidden=!!region.value&&region.value!==p.dataset.region);
+ const pay=$('#ed-pay');
+ if(pay)pay.onsubmit=e=>{
+   e.preventDefault();const [premium,km,gas,hybrid,price]=Array.from(new FormData(pay).values(),Number),perKm=(gas-hybrid)*price/100;
+   pay.querySelector('output').textContent=perKm>0?`${cad(km*perKm)} saved per year · ${Math.ceil(premium/perKm).toLocaleString('en-CA')} km to break even · ${(premium/(km*perKm)).toFixed(1)} years`:'No fuel savings at these consumption figures.';
+ };
+ const bench=$('#ed-bench'),base=$('#ed-base');
+ if(bench){
+   const update=()=>{
+     const a=$('#ed-source');a.hidden=!bench.value;if(bench.value)a.href=bench.selectedOptions[0].dataset.url;
+     const gap=base.valueAsNumber-Number(bench.value);
+     $('#ed-gap').textContent=bench.value&&base.valueAsNumber>0?(gap===0?'Matches MSRP':cad(Math.abs(gap))+(gap>0?' above':' below')+' the published MSRP'):'';
+   };
+   bench.onchange=base.oninput=update;
+   const f=$('#quote-check'),diff=$('#ed-diff'),keep=$('#ed-keep');
+   let first,current;
+   function show(){
+     diff.textContent=!first?'Calculate your first quote above.':`First total ${first.currency} ${first.total.toFixed(2)} · ${first.term} months. `+(!current?'Enter the next quote above.':first.currency!==current.currency?'Choose the same currency.':`Current total ${current.currency} ${current.total.toFixed(2)} · ${current.term} months. `+(first.total===current.total?'Equal totals.':`Current costs ${current.currency} ${Math.abs(first.total-current.total).toFixed(2)} ${current.total>first.total?'more':'less'}.`));
+   }
+   f.addEventListener('input',()=>{current=null;show()});
+   f.addEventListener('atr-quote',e=>{current=e.detail;show();if(!first)diff.textContent='Select Keep first loan to compare.'});
+   keep.onclick=()=>{if(current){first=current;current=null;show()}else diff.textContent='Calculate a valid loan above first.'};
+ }
+})();
+;(function metrics(){
+ const panel=document.querySelector('[data-ed-metrics]');
+ if(!panel)return;
+ const {ga,cf}=panel.dataset,key='atr-stats-choice-v1';
+ let choice='';try{choice=localStorage.getItem(key)}catch{}
+ const status=panel.querySelector('output');
+ status.textContent=choice==='yes'?'Optional analytics on':'Optional analytics off';
+ panel.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+   try{localStorage.setItem(key,btn.value);location.reload()}catch{status.textContent='Unable to save this choice.'}
+ });
+ if(choice!=='yes')return;
+ if(cf&&!location.search){
+   const tag=document.createElement('script');
+   tag.src='https://static.cloudflareinsights.com/beacon.min.js';
+   tag.dataset.cfBeacon=JSON.stringify({token:cf,spa:false});document.head.append(tag);
+ }
+ if(!ga)return;
+ const tag=document.createElement('script');tag.src='https://www.googletagmanager.com/gtag/js?id='+ga;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+ gtag('js',new Date());
+ let ref='';try{ref=new URL(document.referrer).origin}catch{}
+ gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:ref});
+ document.head.append(tag);
+ document.addEventListener('atr-action',e=>{if(['save_vehicle','watch_price'].includes(e.detail))gtag('event',e.detail)});
+ document.querySelector('#quote-check')?.addEventListener('atr-quote',()=>gtag('event','calculate_loan'));
+ document.querySelector('#ed-pay')?.addEventListener('submit',()=>gtag('event','calculate_hybrid'));
+ document.querySelector('#ed-region')?.addEventListener('change',()=>gtag('event','filter_rebates'));
 })();

@@ -1,0 +1,828 @@
+{
+  "checked": "2026-12-27",
+  "sources": {
+    "0": "https://www.toyota.ca/en/discover/news/2025/what-s-new--the-2026-toyota-corolla-cross/",
+    "1": "https://open.canada.ca/data/en/dataset/98f1a129-f628-4ce4-b24d-6f16bf24dd64",
+    "2": "https://en.media.mazda.ca/2025-12-02-2026-Mazda-CX-30-Pricing-and-Packaging",
+    "3": "https://en.media.mazda.ca/2026-10-28-2027-Mazda-CX-5-Pricing-and-Packaging",
+    "5": "https://en.media.mazda.ca/2026-01-13-Mazda-Announces-Pricing-and-Packaging-for-All-New-2026-CX-5",
+    "6": "https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program/overview",
+    "7": "https://www.canada.ca/en/services/transport/electric-vehicles/electric-vehicle-incentives.html",
+    "8": "https://www.omvic.ca/buying/shopping-tips/shopping-options/",
+    "9": "https://www.canada.ca/en/financial-consumer-agency/services/loans/financing-car/shop-around.html",
+    "11": "https://media.toyota.ca/en/releases/2026/the-canadian-built-rav4-is-all-new-for-2026--and-offered-at-sugg.html",
+    "12": "https://regulatorrateranger.fsrao.ca/",
+    "13": "https://goelectricbc.gov.bc.ca/find-rebates/",
+    "14": "https://www.gov.mb.ca/evrebate/index.html",
+    "15": "https://www.princeedwardisland.ca/",
+    "16": "https://news.novascotia.ca/en/2026/09/25/new-levy-electric-vehicles-plug-hybrids-effective-october-1",
+    "17": "https://www.gnb.ca/en/news/n-b.2025.03.electric-vehicle-incentive-will-end-july-1.html",
+    "19": "https://aea.nt.ca/",
+    "20": "https://takechargenl.ca/evs/choosing-an-ev/available-incentives/",
+    "21": "https://www.hydroone.com/rates-and-billing/rates-and-charges/electricity-pricing-and-costs",
+    "22": "https://www.kia.ca/en/about-kia/news/kia-announces-pricing-for-the-first-ever-2027-seltos-hybrid-in-canada",
+    "23": "https://www.toyota.ca/en/shopping-tools/offers-promotions/",
+    "24": "https://www.honda.ca/special-offers",
+    "25": "https://www.kia.ca/en/about-kia/news/Kia-Canada-announces-pricing-for-the-completely-redesigned-next-generation-2027-Seltos",
+    "26": "https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program/vehicle-list",
+    "27": "https://en.media.mazda.ca/2026-12-15-2027-Mazda-CX-30-Pricing-and-Packaging",
+    "28": "https://media.toyota.ca/en/releases/2026/2027-toyota-rav4-builds-on-a-fully-electrified-formula-with-new-.html",
+    "29": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle/amount-financial-assistance",
+    "30": "https://yukon.ca/en/driving-and-transportation/clean-energy-rebates/apply-rebate-new-zero-emission-vehicle"
+  },
+  "prices": [
+    [
+      "Toyota Corolla Cross L FWD",
+      2026,
+      28580,
+      0
+    ],
+    [
+      "Mazda CX-30 GX",
+      2026,
+      29300,
+      2
+    ],
+    [
+      "Mazda CX-5 GX AWD",
+      2026,
+      36300,
+      5
+    ],
+    [
+      "Toyota RAV4 LE AWD",
+      2026,
+      37500,
+      11
+    ],
+    [
+      "Mazda CX-5 GX AWD",
+      2027,
+      36300,
+      3
+    ],
+    [
+      "Toyota RAV4 LE",
+      2027,
+      38880,
+      28
+    ],
+    [
+      "Kia Seltos Hybrid LX FWD",
+      2027,
+      30395,
+      22
+    ]
+  ],
+  "regional": [
+    [
+      "Alberta",
+      7,
+      "Check the federal directory and your municipality. Ask your utility about charger installation separately."
+    ],
+    [
+      "British Columbia",
+      13,
+      "Use the Go Electric filter. Check whether the program covers the vehicle or just charging equipment."
+    ],
+    [
+      "Manitoba",
+      14,
+      "Check the purchase window and registration requirements. Confirm the application deadline with Manitoba Public Insurance."
+    ],
+    [
+      "New Brunswick",
+      17,
+      "The province announced an end to the former rebate on July 1, 2025. Do not rely on an older dealer listing."
+    ],
+    [
+      "Newfoundland and Labrador",
+      20,
+      "Check the utility’s incentive page for funding, dates and eligible vehicle types."
+    ],
+    [
+      "Northwest Territories",
+      19,
+      "Ask the Arctic Energy Alliance about your community and the application window before committing."
+    ],
+    [
+      "Nova Scotia",
+      16,
+      "Check the provincial registration levy as a separate cost and confirm any purchase assistance independently."
+    ],
+    [
+      "Nunavut",
+      7,
+      "Check federal eligibility and ask about shipping separately. No local amount is assumed."
+    ],
+    [
+      "Ontario",
+      21,
+      "Check your electricity plan and delivery charges separately. Use the federal list for vehicle assistance."
+    ],
+    [
+      "Prince Edward Island",
+      15,
+      "Search the provincial site for the current EV incentive form and confirm the purchase date it covers."
+    ],
+    [
+      "Québec",
+      29,
+      "Check Roulez vert for the registration year, exact version, price ceiling and application process."
+    ],
+    [
+      "Saskatchewan",
+      7,
+      "Check the federal list first and ask your utility about any separate charger programs."
+    ],
+    [
+      "Yukon",
+      30,
+      "The territorial transportation rebate ended March 31, 2026. Check the deadline for earlier purchases."
+    ]
+  ],
+  "ranks": [
+    [
+      "suvs",
+      "SUVs",
+      "Which family SUV makes the easiest everyday car?",
+      "Start with rear-seat access, a usable cargo floor and powertrain choice. A larger SUV earns its place only if you use the space. Take your biggest stroller and close the hatch with the front seat set for the taller driver.",
+      [
+        [
+          "Honda CR-V Hybrid AWD",
+          "Our first stop for a family running school and grocery trips. The hybrid suits stop-and-go use. Compare the extra cost with the gas CR-V if most of your kilometres are on the highway."
+        ],
+        [
+          "Toyota RAV4 AWD LE",
+          "Start here if you want an entry trim with AWD. Put the LE quote beside the CR-V Hybrid before paying more for equipment on the XLE."
+        ],
+        [
+          "Subaru Forester AWD",
+          "A strong alternative when seeing out and getting in matter more than styling. Park beside a tall vehicle and check the view around the front pillars."
+        ],
+        [
+          "Mazda CX-5",
+          "A good two-adult choice that can double as a family car. Test rear knee room with the driver in position before choosing it over the Honda."
+        ],
+        [
+          "Hyundai Tucson Hybrid",
+          "Worth a second quote for city drivers. Compare winter wheel costs and the exact equipment you would give up by moving down a trim."
+        ]
+      ]
+    ],
+    [
+      "crossovers",
+      "small crossovers",
+      "What fits a city parking spot and a weekend away?",
+      "We favoured easy parking and useful luggage space over a tall silhouette. Measure between the wheel wells and check whether the cargo cover still closes over your bags.",
+      [
+        [
+          "Toyota Corolla Cross Hybrid AWD",
+          "Our pick for regular urban driving with occasional winter trips. The cheaper gas version deserves a quote if you drive very little."
+        ],
+        [
+          "Subaru Crosstrek AWD",
+          "Move this to first for rough cottage approaches. Try loading a bulky box through the hatch before assuming it replaces a larger SUV."
+        ],
+        [
+          "Honda HR-V",
+          "A straightforward place to start for two adults who sometimes carry passengers. Check how much extra garage length it needs beside the Mazda."
+        ],
+        [
+          "Mazda CX-30",
+          "Shortlist it for a two-person commute. Fit the rear-facing child seat before signing if family plans could change."
+        ],
+        [
+          "Nissan Kicks",
+          "Useful for a tight budget because you can compare front-drive and AWD quotes. Include a winter tire package in both totals."
+        ]
+      ]
+    ],
+    [
+      "sedans",
+      "sedans",
+      "How much car does a daily commute need?",
+      "We gave priority to fuel-conscious powertrains and enough space for an occasional back-seat passenger. If your commute is mostly highway, compare highway ratings separately.",
+      [
+        [
+          "Toyota Camry",
+          "A good starting point for a one-car household carrying adults. Compare the regular car with AWD before spending more on winter capability."
+        ],
+        [
+          "Honda Civic Sedan Hybrid",
+          "Our city pick when a larger sedan feels unnecessary. Check the difference from a gas Civic against your actual yearly mileage."
+        ],
+        [
+          "Honda Accord Hybrid",
+          "Move it up when adults routinely ride in back. Try parking it at home with room left to walk around the trunk."
+        ],
+        [
+          "Toyota Corolla Hybrid",
+          "Consider it first for solo commuting. Smaller rear doors can matter more than the monthly savings when loading a child seat."
+        ],
+        [
+          "Hyundai Elantra Hybrid",
+          "A useful third quote alongside the Civic and Corolla. Compare road noise on the same stretch of coarse pavement before paying extra for larger wheels."
+        ]
+      ]
+    ],
+    [
+      "evs",
+      "electric vehicles",
+      "Which EV works on a cold weekday and a long weekend?",
+      "Our order favours everyday utility and different charging routines. Confirm the exact battery, connector and winter route with the seller. A charger on a map is useful only if your car can use it.",
+      [
+        [
+          "Hyundai IONIQ 5 Long Range",
+          "Our starting point for mixed commuting and longer trips. Check whether the fast chargers on your usual route can deliver the speed you are paying for."
+        ],
+        [
+          "Chevrolet Equinox EV",
+          "A practical second quote for a family replacing a gas SUV. Price home charger installation alongside the car before comparing payments."
+        ],
+        [
+          "Nissan LEAF SV PLUS",
+          "Our compact choice for a predictable commute. Check the longest winter round trip you need without a charging stop."
+        ],
+        [
+          "Toyota bZ AWD",
+          "Worth considering when winter traction is high on your list. Compare its range label with the front-drive version on the same wheel size where possible."
+        ],
+        [
+          "Kia EV9 Land AWD",
+          "Make this your first stop if a third row is essential. Otherwise check whether the extra space justifies the larger parking footprint and tire bill."
+        ]
+      ]
+    ],
+    [
+      "pickups",
+      "pickup trucks",
+      "How much truck do you need on a normal Tuesday?",
+      "We ranked these for people who use the bed on weekends and commute during the week. For towing, start over with the actual loaded trailer weight, tongue weight and truck payload label.",
+      [
+        [
+          "Ford Maverick Hybrid",
+          "First pick for bikes, garden runs and daily driving. Measure the longest item you carry with the tailgate closed before choosing the smaller truck."
+        ],
+        [
+          "Honda Ridgeline AWD",
+          "A good compromise for a household that needs a comfortable second row and an open bed. Check bed width with your actual gear."
+        ],
+        [
+          "Toyota Tacoma 4WD",
+          "Move it up for regular trail access. Compare cab and bed combinations with the seats adjusted for real passengers."
+        ],
+        [
+          "Ford Ranger 4WD",
+          "Our alternative when the compact truck feels a size short. Include the exact tow package in the written price if you need one."
+        ],
+        [
+          "Ford F-150 Hybrid",
+          "First choice here for someone who genuinely needs full-size capacity. Check garage clearance and the specific truck’s payload sticker before paying for that capability."
+        ]
+      ]
+    ],
+    [
+      "minivans",
+      "minivans",
+      "Which van makes three rows easier to use?",
+      "We prioritized sliding-door practicality, fuel choices and flexibility. Install two child seats, then ask a third passenger to reach the back without removing either seat.",
+      [
+        [
+          "Toyota Sienna AWD",
+          "Our pick for long family trips through changing weather. Compare the front-drive Sienna if most travel is local and your budget is tight."
+        ],
+        [
+          "Kia Carnival Hybrid",
+          "A strong city alternative for families spending long stretches in traffic. Test how easily the middle seats move with boosters installed."
+        ],
+        [
+          "Honda Odyssey",
+          "Move it up if the seating layout solves your school-run routine. Get an annual fuel estimate against the hybrids before committing."
+        ],
+        [
+          "Chrysler Pacifica",
+          "Start here for frequent switches between people and bulky cargo. Have the dealer demonstrate seat storage on the exact powertrain you want."
+        ],
+        [
+          "Chrysler Grand Caravan",
+          "A useful baseline for anyone tempted by a heavily optioned van. List the features your family actually uses and price only those differences."
+        ]
+      ]
+    ],
+    [
+      "hatchbacks",
+      "hatchbacks",
+      "Can a hatchback save you the cost of an SUV?",
+      "We favoured flexible cargo space and city practicality. Try your bike with one rear seat still occupied. That test reveals more than a maximum cargo figure.",
+      [
+        [
+          "Honda Civic Hatchback Hybrid",
+          "The strongest all-round choice for commuting and weekend cargo. Compare the price with the sedan if you rarely fold the seats."
+        ],
+        [
+          "Subaru Impreza AWD",
+          "A good alternative for a snowy driveway. Measure ground clearance needs before moving up to a Crosstrek."
+        ],
+        [
+          "Toyota Corolla Hatchback",
+          "A city-first pick for narrow parking spaces. Bring a suitcase to see how much space remains behind occupied rear seats."
+        ],
+        [
+          "Mazda Mazda3 5-Door",
+          "Worth considering for drivers who want a compact cabin. Check over-the-shoulder visibility when reversing from a busy parking space."
+        ],
+        [
+          "Volkswagen Golf GTI",
+          "The enthusiast choice with usable rear doors. Get an insurance quote and replacement tire prices before treating it like a basic commuter."
+        ]
+      ]
+    ],
+    [
+      "hybrids",
+      "conventional hybrids",
+      "Which hybrids make sense without plugging in?",
+      "We picked five different ways to cut fuel stops without arranging home charging. Rank them again using the price gap to your own gas alternative and the distance you actually drive.",
+      [
+        [
+          "Toyota Corolla Hybrid",
+          "Our first quote for a solo commuter. Ask for both drivetrains and calculate how many kilometres it takes to recover any premium."
+        ],
+        [
+          "Honda Civic Sedan Hybrid",
+          "A good fit when you want more everyday flexibility from a compact sedan. Compare its installed winter tire cost with the Corolla."
+        ],
+        [
+          "Toyota Camry",
+          "Move it to the top for regular back-seat passengers. The key question is whether you use the extra cabin space often enough."
+        ],
+        [
+          "Honda CR-V Hybrid AWD",
+          "Our pick if a wide cargo opening is essential. Compare against a hybrid hatchback before assuming you need an SUV."
+        ],
+        [
+          "Ford Maverick Hybrid",
+          "The unusual choice for someone who carries dirty equipment. If most luggage needs shelter, include a locking cover in your budget."
+        ]
+      ]
+    ],
+    [
+      "plug-in-hybrids",
+      "plug-in hybrids",
+      "Can most of your weekday trips run on a charge?",
+      "We prioritized vehicles that can handle daily errands and occasional long trips. If you cannot plug in regularly, compare the fuel rating with an empty battery against a conventional hybrid.",
+      [
+        [
+          "Toyota Prius Plug-in Hybrid SE",
+          "First look for commuters with a reliable overnight outlet. Sit in the back before choosing the low roofline for frequent passengers."
+        ],
+        [
+          "Toyota RAV4 Plug-in Hybrid AWD SE",
+          "The family pick for a mix of local errands and road trips. Price the regular RAV4 alongside it to find the premium for plugging in."
+        ],
+        [
+          "Mitsubishi Outlander PHEV AWD",
+          "Worth a look when passenger flexibility matters. Check luggage room with every seat you need in use."
+        ],
+        [
+          "Hyundai Tucson Plug-in Hybrid",
+          "A second family quote if the Toyota is difficult to find. Ask for the charging time on the outlet you actually have."
+        ],
+        [
+          "Chrysler Pacifica Hybrid",
+          "Move this to first for a full school carpool. Verify how the seats fold on this plug-in version before planning a cargo conversion."
+        ]
+      ]
+    ],
+    [
+      "three-row-suvs",
+      "three-row SUVs",
+      "Will the third row work after you load the luggage?",
+      "Our order puts access and family flexibility first. Take the people who will sit in the last row and test the trip from the curb to the seat with the second row occupied.",
+      [
+        [
+          "Toyota Grand Highlander Hybrid AWD",
+          "Our starting point for full family weekends and long drives. Compare a Sienna before deciding whether conventional doors make sense in your parking space."
+        ],
+        [
+          "Honda Pilot AWD",
+          "A useful option for households that change seating arrangements often. Try accessing the last row from both sides with child seats installed."
+        ],
+        [
+          "Hyundai Palisade Hybrid AWD",
+          "Move it up for a busy school run. Price the hybrid against the gas model with the same seating layout."
+        ],
+        [
+          "Kia EV9 Land AWD",
+          "Our electric choice for owners who can charge at home. Plan one fully loaded winter trip before deciding how much range you need."
+        ],
+        [
+          "Mazda CX-90 PHEV",
+          "A specialist choice for a short commute with occasional extra passengers. Have an adult test the last row before choosing it for long journeys."
+        ]
+      ]
+    ],
+    [
+      "luxury-suvs",
+      "luxury SUVs",
+      "Which premium SUV deserves a second quote?",
+      "We put everyday usability before appearance packages. Get the cost of the first set of winter wheels and the service schedule in writing. Compare similar equipment instead of matching badges.",
+      [
+        [
+          "Lexus NX 350h AWD",
+          "Our starting point for city buyers who value a hybrid and a manageable footprint. Try the back seat before moving down from a larger SUV."
+        ],
+        [
+          "BMW X3 30 xDrive",
+          "A good first drive if steering feel matters to you. Compare the standard wheels with the appearance package on a rough road."
+        ],
+        [
+          "Mercedes-Benz GLC 300 4MATIC SUV",
+          "Choose the regular SUV for a useful cargo comparison with the BMW. Confirm which comfort features require a package in Canada."
+        ],
+        [
+          "Volvo XC60 B5 AWD",
+          "The alternative for long days in the front seats. Spend extra time adjusting the seat and checking how quickly you can reach climate controls."
+        ],
+        [
+          "Audi Q5 TFSI quattro",
+          "A sensible comparison against the GLC. Build it with the driver assistance and lighting equipment you want before comparing totals."
+        ]
+      ]
+    ],
+    [
+      "luxury-sedans",
+      "luxury sedans",
+      "Where should a premium commuter start shopping?",
+      "We gave preference to a usable rear seat and everyday driving over maximum performance. Take the same slow and fast roads in each finalist and compare tire costs on the quoted wheels.",
+      [
+        [
+          "BMW 330i xDrive Sedan",
+          "Our starting point for drivers who divide time between traffic and open roads. Try the standard suspension first to decide whether a sport package helps."
+        ],
+        [
+          "Mercedes-Benz C 300 4MATIC Sedan",
+          "A strong alternative for a comfort-focused commute. Test how many steps it takes to change the settings you use every day."
+        ],
+        [
+          "Lexus IS 350 AWD",
+          "Shortlist this if you mostly carry one passenger. Check the space behind your own driving position with an adult seated there."
+        ],
+        [
+          "Genesis G70 AWD",
+          "An interesting alternative if the equipment list matters most. Compare a written quote with the BMW after matching the options."
+        ],
+        [
+          "Lexus ES 350h",
+          "Consider the larger Lexus if a quiet commute is your first priority. Check how the longer body fits in your garage before committing."
+        ]
+      ]
+    ],
+    [
+      "sports-cars",
+      "sports cars",
+      "Which sports car makes sense outside the weekend?",
+      "Our list favours driver involvement and manageable dimensions. If you need a single car through winter, move the models with useful cargo space up and budget for another set of tires.",
+      [
+        [
+          "Mazda MX-5",
+          "Our first choice for two people who travel light. Sit with the roof closed and bring the bags you would pack for two nights."
+        ],
+        [
+          "Toyota GR86",
+          "A good alternative if a fixed roof matters. Treat the rear seats as occasional space until your own passengers have tried them."
+        ],
+        [
+          "Subaru BRZ",
+          "A close alternative to the GR86. A better written quote or shorter delivery time could easily reverse these two."
+        ],
+        [
+          "Ford Mustang",
+          "Move it up if long highway trips matter more than tight city parking. Price insurance on the exact engine before ordering."
+        ],
+        [
+          "Nissan Z",
+          "The pick for someone happy with a dedicated two-seater. Check sightlines and the cargo opening before assuming it will work as your only car."
+        ]
+      ]
+    ],
+    [
+      "convertibles",
+      "convertibles",
+      "Which open-top car fits your summer plans?",
+      "We favoured cars that make short trips special without requiring a complicated travel plan. Bring a weekend bag and test the trunk with the roof down.",
+      [
+        [
+          "Mazda MX-5",
+          "Our pick for a simple two-person escape. Check whether both passengers can sit comfortably for an hour with the roof up."
+        ],
+        [
+          "MINI Cooper Convertible",
+          "The city choice if you sometimes need extra seats. Try reaching the rear bench and loading a real suitcase through the opening."
+        ],
+        [
+          "BMW 430i xDrive Cabriolet",
+          "A touring option for longer journeys. Confirm winter storage or tire plans before paying for year-round capability."
+        ],
+        [
+          "BMW Z4 sDrive30i Roadster",
+          "Choose it over the four-seat BMW if the trip is always for two. Check available inventory before planning around a specific colour."
+        ],
+        [
+          "Lexus LC 500 Convertible",
+          "Our special-occasion pick. Get a quote for replacement tires and insurance even if the car will spend winters indoors."
+        ]
+      ]
+    ],
+    [
+      "wagons",
+      "premium wagons",
+      "Can a low cargo floor replace a luxury SUV?",
+      "These are specialist choices for buyers who want long cargo space. We favour everyday versatility over acceleration. Bring a bulky item and check the roof slope with the hatch closed.",
+      [
+        [
+          "Mercedes-Benz E 450 4MATIC All-Terrain Wagon",
+          "Our first look for family travel. Compare loading height with a similarly equipped SUV before deciding whether you want the taller body."
+        ],
+        [
+          "Audi A6 allroad 55 TFSI quattro",
+          "A close second for a long commute with weekend gear. Check local stock and the price of the exact wheel package available."
+        ],
+        [
+          "Porsche Taycan GTS Sport Turismo",
+          "The electric alternative for a household with home charging. Check the cargo opening and your regular charging route together."
+        ],
+        [
+          "BMW M5 Touring",
+          "A specialist pick for drivers who want a performance car with a useful tailgate. Include home charging and replacement tires in the decision."
+        ],
+        [
+          "Audi RS 6 Avant",
+          "Worth considering if performance has priority over running cost. Ask for brake replacement costs before accepting the payment."
+        ]
+      ]
+    ],
+    [
+      "off-road",
+      "off-road SUVs",
+      "How much trail capability belongs in a daily driver?",
+      "Our order favours a balance between regular use and rough-road access. Check the wheel and tire package on the actual vehicle. For occasional gravel roads, also quote a crossover.",
+      [
+        [
+          "Toyota Land Cruiser",
+          "Our first comparison for long road trips with rough sections. Check payload after accounting for passengers, luggage and accessories."
+        ],
+        [
+          "Toyota 4Runner 4WD Limited",
+          "A practical second quote if most trips are on pavement. Compare its drivetrain with the part-time versions before picking a trim."
+        ],
+        [
+          "Ford Bronco 4WD",
+          "Move this up if open-air weekends are part of the plan. Test highway noise with the exact roof and tires you intend to buy."
+        ],
+        [
+          "Jeep Wrangler JL Unlimited 4X4",
+          "A trail-focused alternative when rear doors matter. Check entry height for every regular passenger."
+        ],
+        [
+          "Land Rover Defender 110 P300",
+          "A premium option for mixed use. Find your nearest service location and price a replacement tire before a remote trip."
+        ]
+      ]
+    ],
+    [
+      "coupes",
+      "two-door coupes",
+      "Can a two-door coupe work as your only car?",
+      "We put manageable dimensions and a usable commute ahead of outright speed. Try opening the long driver’s door beside a parked car and climb into the back before you count on extra seats.",
+      [
+        [
+          "BMW 230i xDrive Coupe",
+          "Our daily-driver pick for a compact footprint with winter plans. Compare a set of winter wheels and insurance with the larger 4 Series."
+        ],
+        [
+          "Toyota GR86",
+          "Move it up if a low driving position and a lighter weekend car are the point. Try getting out of the seat with the door only half open."
+        ],
+        [
+          "Ford Mustang",
+          "Our choice for longer weekend journeys. Ask to drive the same engine and wheel combination you will buy before comparing highway comfort."
+        ],
+        [
+          "Mercedes-Benz CLE 300 4MATIC Coupe",
+          "Shortlist it for a two-person commute with longer trips in mind. Try fastening a child seat in back if family duty is part of the plan."
+        ],
+        [
+          "Subaru BRZ",
+          "A close alternative to the Toyota for a weekend-focused purchase. Let the out-the-door deal and the seat fit decide between these relatives."
+        ]
+      ]
+    ],
+    [
+      "compact-cars",
+      "compact cars",
+      "Which compact car would you keep after the introductory payment ends?",
+      "We looked for straightforward everyday transport. Compare the price including winter tires, the interest over the full term and an insurance quote before letting the first monthly payment decide.",
+      [
+        [
+          "Toyota Corolla Hybrid",
+          "First pick for a long daily commute with stop-and-go traffic. Try the gas alternative too if you expect to drive little over the next few years."
+        ],
+        [
+          "Honda Civic Sedan",
+          "Our starting point for a small household that sometimes carries four adults. Take a rear passenger on the test drive to check space and road noise."
+        ],
+        [
+          "Kia K4",
+          "Worth a look if the Civic quote stretches your budget. Put both equipment sheets side by side and price any missing comforts you would actually use."
+        ],
+        [
+          "Hyundai Elantra",
+          "A useful alternative to the K4 when comparing financing offers. Ask each dealer for the same down payment and repayment period."
+        ],
+        [
+          "Nissan Sentra S",
+          "An entry-trim reference to keep the comparison honest. If the base car covers your needs, compare its full cost before accepting a longer loan for an upgrade."
+        ]
+      ]
+    ]
+  ],
+  "articles": [
+    [
+      "suvs-under-40000-canada-2027",
+      "Which 2027 SUVs start under $40,000 in Canada?",
+      "A $40,000 ceiling means two different things. If that is every dollar you can spend, the RAV4 LE already misses the cut on Toyota’s own estimate.",
+      "Three quotes to request|Start with the Mazda CX-30 GX at C$29,900 MSRP if parking space matters. If the back seat is too tight, try the C$36,300 Mazda CX-5 GX AWD. That C$6,400 step should buy space you can actually use. Bring your rear-facing seat and test both with the front passenger seated.",
+      "Where the RAV4 crosses the line|Toyota lists the 2027 RAV4 LE at C$38,880 MSRP and estimates C$42,538 including delivery and specified charges, before tax, licensing, insurance and registration. That is C$2,538 over a hard C$40,000 budget even before tax. Get a local total for each Mazda too. The MSRPs exclude delivery, fees and tax.",
+      "A fourth option if you can wait|Kia announced the 2027 Seltos Hybrid LX FWD at C$30,395 MSRP on December 3. Confirm local arrival before relying on it. Compare a front-drive quote separately from AWD. For a fixed budget, take the least expensive vehicle that passes the seat and cargo test and ask for a signed total without a trade.",
+      [
+        [
+          27,
+          "Mazda CX-30"
+        ],
+        [
+          3,
+          "Mazda CX-5"
+        ],
+        [
+          28,
+          "Toyota RAV4"
+        ],
+        [
+          22,
+          "Kia Seltos Hybrid"
+        ]
+      ],
+      "/rankings/2026/crossovers/",
+      "Compare small crossovers"
+    ],
+    [
+      "rav4-vs-cr-v-canada",
+      "2026 Toyota RAV4 vs Honda CR-V Hybrid in Canada",
+      "Does a lower fuel bill justify the higher quote? Start with the RAV4 LE AWD and the CR-V Hybrid AWD trim you can actually buy. Match tires, accessories and delivery charges before comparing.",
+      "Set a reference price|Toyota published a C$37,500 starting MSRP for the 2026 LE AWD. Its C$41,158 estimated vehicle price includes delivery and other charges but excludes tax, registration, licensing and insurance. Match those line items on the Honda. A discount on leftover inventory can reverse the decision.",
+      "Put a dollar value on efficiency|Suppose either SUV saves 0.8 L/100 km on your route. At 20,000 km a year and C$1.60/L that saves 160 litres or C$256 a year. Over five years that covers C$1,280 of extra purchase cost before interest. This is a sensitivity test. Use both exact trim labels for your result.",
+      "What would change our pick?|The CR-V leads our family shortlist for everyday loading. Pick the RAV4 if both pass your cargo test and its five-year total is lower. Add five years of quoted insurance, service and fuel to the purchase total and interest, then subtract expected resale. Try a second resale estimate before treating a close result as decisive.",
+      [
+        [
+          11,
+          "Toyota Canada pricing"
+        ],
+        [
+          1,
+          "Canadian consumption ratings"
+        ]
+      ],
+      "/tools/ownership/",
+      "Estimate ownership cost"
+    ],
+    [
+      "ev-rebates-by-province",
+      "Canadian EV rebates by province and territory",
+      "Start with your registration address and the exact model year, trim and powertrain. Keep unconfirmed money out of the down payment. Use the regional finder below to check your next step.",
+      "At the dealership|Ask the dealer to verify the exact vehicle and final transaction value through Transport Canada’s EVAP process. Get the assessment date and any point-of-sale deduction in writing. A reservation date alone cannot tell you what you will receive. Shorter leases can change the amount.",
+      "At registration|Have the seller identify the provincial program, eligible registration date, application deadline and who files. Ask whether the provincial benefit can be combined with the federal amount on this transaction. If you apply later, plan to carry the full amount until approval.",
+      "At home|Keep vehicle, charger and installation offers on separate lines. Check utility preapproval before ordering hardware. A C$500 charger reimbursement does nothing to reduce the price financed at the dealership. This directory provides verification steps only. It does not certify eligibility or guarantee funding.",
+      [
+        [
+          6,
+          "Federal rules"
+        ],
+        [
+          26,
+          "Eligible vehicle list"
+        ],
+        [
+          7,
+          "Regional overview"
+        ]
+      ],
+      "/news/rebates/",
+      "Check federal and Québec timing"
+    ],
+    [
+      "ontario-car-insurance-comparison",
+      "Which cars are cheapest to insure in Ontario for you?",
+      "Start with three comparable quotes before choosing a trim. A provincial average cannot tell a Mississauga driver what their own policy will cost.",
+      "Run the same quote three times|For a compact sedan shortlist, request prices on a 2026 Toyota Corolla Hybrid, Honda Civic Sedan Hybrid and Hyundai Elantra Hybrid. Give the same insurer the exact trim or VIN, postal code, kilometres, commute and driver list each time. These are comparison candidates, with no claim about which one wins.",
+      "Check the fine print|Keep liability limits, deductibles, optional benefits and replacement coverage identical. Ask if a tracking device, bundle or driving app is required to keep the price. Separate a one-time discount from the renewal cost.",
+      "When the cheaper car loses|Suppose one quote is C$180 a month and another is C$215. At unchanged rates the difference is C$420 a year or C$2,100 over five years. That can erase a C$1,500 purchase saving. Ask for annual totals including payment charges and rerun the comparison before delivery.",
+      [
+        [
+          12,
+          "Ontario insurance regulator"
+        ]
+      ],
+      "/rankings/2026/sedans/",
+      "See the sedan picks"
+    ],
+    [
+      "zero-percent-financing-canada",
+      "0% car financing in Canada or a cash rebate?",
+      "A zero on the rate line can hide a higher purchase price. Request a cash quote and a promotional finance quote on the same vehicle before choosing a payment.",
+      "A worked example|Assume C$40,000 at 0% for 48 months, or C$37,000 after a cash discount financed at 5% annually for 48 months. With equal monthly payments, no down payment, no fees and taxes already included, the second loan totals about C$40,900. The zero-rate offer wins by roughly C$900. Paying C$37,000 outright changes the answer.",
+      "Check this month’s offers|Choose your province on the manufacturer pages below. Match the model year, trim, term and lender requirements. Confirm the delivery deadline, deposit terms and whether the cash incentive disappears if you take the rate. The example above is hypothetical and no current 0% offer is implied.",
+      "Before you sign|Write down the total due at signing, every scheduled payment and any final amount owed. Ask the dealer to remove optional coverage and calculate both offers again. If the term gets longer, compare the final repayment date as well as the cost.",
+      [
+        [
+          23,
+          "Toyota offers"
+        ],
+        [
+          24,
+          "Honda offers"
+        ],
+        [
+          9,
+          "Financial Consumer Agency of Canada"
+        ]
+      ],
+      "/#check-deal",
+      "Compare two quotes"
+    ],
+    [
+      "buy-now-or-wait-2027",
+      "Buy a 2026 car now or wait for 2027?",
+      "A year-end discount is useful only if it beats the cost of waiting and the value of anything you give up. Get a written delivery estimate before doing the math.",
+      "Two real price changes|The Canadian Toyota RAV4 LE moved from C$37,500 to C$38,880 in starting MSRP between model years, a C$1,380 increase. The Mazda CX-5 GX stayed at C$36,300. Those comparisons exclude delivery, fees and taxes. Equipment can change even when the price stays flat.",
+      "Find the number to beat|Say you have a C$39,000 all-in offer today. Three months of extra transit at C$180 a month and a necessary C$600 repair cost C$1,140. A later deal must come in below C$37,860 to save money if everything else stays equal. Count only costs you would avoid by buying now.",
+      "Get the terms on paper|If both cars fit, ask for the older vehicle’s warranty start date, mileage and financing rate. Check whether a deposit on the incoming car is refundable. Buy now when the available car wins on those terms. Wait when the current quote depends on extras you do not want.",
+      [
+        [
+          11,
+          "2026 RAV4"
+        ],
+        [
+          28,
+          "2027 RAV4"
+        ],
+        [
+          5,
+          "2026 CX-5"
+        ],
+        [
+          3,
+          "2027 CX-5"
+        ]
+      ],
+      "/tools/buy-now-or-wait/",
+      "Calculate your break-even price"
+    ],
+    [
+      "used-suvs-under-25000-canada",
+      "Used SUVs under $25,000 in Canada — five searches to start",
+      "If C$25,000 is your total budget, set a lower listing filter. In a hypothetical 13% tax scenario, reserving C$1,500 for inspection, registration and first repairs leaves about C$20,796 before tax. Local tax rules and fees vary.",
+      "For tight parking|Start with a Mazda CX-3 or Honda HR-V. Bring the largest bag you carry regularly. If it needs the back seat folded and you routinely carry passengers, move to a larger vehicle before spending on an inspection.",
+      "For family space|Compare a Mazda CX-5, Toyota RAV4 and Subaru Forester within the same local radius. Record model year, kilometres, service history and tire condition. These are search suggestions. Local listings and clean examples under budget are unconfirmed.",
+      "Decide which listing deserves an inspection|A C$19,900 SUV needing C$1,800 of immediate work costs C$21,700 before taxes and fees. A C$21,000 alternative with no immediate work wins by C$700 on that basis. Verify ownership, liens, history and open recalls by VIN. Make the purchase conditional on an independent inspection.",
+      [
+        [
+          8,
+          "Ontario buying guidance"
+        ]
+      ],
+      "/news/recalls/",
+      "Find the VIN lookup"
+    ],
+    [
+      "kia-seltos-gas-vs-hybrid-canada",
+      "2027 Kia Seltos gas vs hybrid — how long to break even?",
+      "Kia announced a C$30,395 starting MSRP for the Canadian Hybrid LX FWD. Comparing that with a turbo AWD quote mixes drivetrain, equipment and fuel savings. Ask for two comparable totals first.",
+      "Try a five-year threshold|Suppose the hybrid costs C$1,935 more after tax and saves 2 L/100 km. At C$1.60/L you save 3.2 cents per kilometre. It takes about 60,469 km to recover the difference. Both the premium and fuel gap are example inputs, independent of the advertised LX price.",
+      "Why your commute changes the result|At 12,000 km a year that is about 5.0 years. At 25,000 km it is roughly 2.4 years. If the gap shrinks to 1 L/100 km, both payback periods double. Interest, service, insurance and resale are excluded.",
+      "Before putting down money|Confirm Canadian trim, drive wheels and delivery date. Use the labels for the exact two vehicles in the calculator. If you expect to sell before break-even, compare the cost of the gas model first and price any equipment difference separately.",
+      [
+        [
+          22,
+          "Kia Canada hybrid announcement"
+        ],
+        [
+          25,
+          "Kia Canada gas announcement"
+        ]
+      ],
+      "/tools/fuel-cost-calculator/",
+      "Compare fuel bills"
+    ]
+  ]
+}

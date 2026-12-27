@@ -3,7 +3,7 @@ import {links} from './showroom.mjs';
 export function experienceHome({scoreHome,researchShelf,feature,href,image,esc,date,thumbnailAttributes,grid,longs,shorts,sectionTitle,discovery,videos,buyerToolCards,guideCards}) {
 return `<div class="experience-home">
 <section class="atr-hero drive-front">
-<div class="drive-stage"><img src="/assets/road/gle-1645.webp" alt="Mercedes-Benz GLE 450" fetchpriority="high">
+<div class="drive-stage"><img src="/assets/road/gle-1645.webp" width="1500" height="844" alt="Mercedes-Benz GLE 450" fetchpriority="high">
 <div class="shell drive-copy"><div class="drive-tag">CAR BUYING GUIDE &nbsp; / &nbsp; CANADA + U.S.</div>
 <h1>Find the right car.<br>Know the <em>real cost.</em></h1>
 <p>Compare models, check a dealer quote and see when it pays to wait.</p>
