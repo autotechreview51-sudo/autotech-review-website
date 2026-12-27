@@ -1,3 +1,4 @@
+import {cover} from './headline.mjs';
 import {edition} from './buyer-edition.mjs';
 let decorate=(route,body)=>body;
 import {newsroom} from './newsroom.mjs';
@@ -65,6 +66,13 @@ function crumbs(items) {
 }
 function page(route, title, description, body, {active=route,schema=[],breadcrumb=[],pageType='WebPage',previewImage=''}={}) {
   routes.push(route);
+  const newsItem=schema.find(x=>x['@type']==='NewsArticle');
+  const ranking=route.startsWith('/rankings/2026/');
+  if(!previewImage&&(newsItem||ranking||route==='/news/')){
+    const label=ranking?'2026 RANKINGS  /  CANADA':newsItem?'NEWS  /  '+newsItem.articleSection.toUpperCase()+'  /  '+newsItem.datePublished.slice(0,10):'NEWS  /  CANADA + US';
+    previewImage=origin+cover(out,title,label);
+    for(const item of schema)if(['Article','NewsArticle'].includes(item['@type'])&&!item.image)item.image=previewImage;
+  }
   const url=origin+route;
   const graph=[org,{'@type':'WebSite','@id':origin+'/#website',name:'AutoTech Review',url:origin+'/',publisher:{'@id':org['@id']},inLanguage:['en-CA','en-US']}, {'@type':pageType,'@id':url+'#webpage',name:title,description,url,isPartOf:{'@id':origin+'/#website'},inLanguage:'en-CA'},...schema];
   if(breadcrumb.length)graph.push({'@type':'BreadcrumbList',itemListElement:[{name:'Home',item:origin+'/'},...breadcrumb.map(([name,url])=>({name,item:origin+url}))].map((b,i)=>({'@type':'ListItem',position:i+1,...b}))});

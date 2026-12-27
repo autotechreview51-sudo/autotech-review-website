@@ -408,3 +408,16 @@
  document.querySelector('#ed-pay')?.addEventListener('submit',()=>gtag('event','calculate_hybrid'));
  document.querySelector('#ed-region')?.addEventListener('change',()=>gtag('event','filter_rebates'));
 })();
+
+;document.querySelectorAll('[data-send-pick]').forEach(button=>{
+ button.hidden=false;
+ button.addEventListener('click',async()=>{
+  const row=button.closest('li');
+  const url=document.querySelector('link[rel="canonical"]').href+'#'+row.id;
+  const text='My pick is the '+row.querySelector('h2').textContent+'. Which of these five would you choose?';
+  try{
+   if(navigator.share)return await navigator.share({title:document.title,text,url});
+   await navigator.clipboard.writeText(text+' '+url);button.textContent='Pick copied';
+  }catch(e){if(e.name!=='AbortError')window.prompt('Copy your pick',text+' '+url)}
+ });
+});
