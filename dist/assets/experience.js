@@ -209,7 +209,7 @@
   card.className='shell';
   card.setAttribute('aria-label','Holiday reaction challenge');
   card.innerHTML='<div class="ss-track"><div class="ss-copy"><div class="ss-tag">❄ &nbsp; AutoTech Review &nbsp; / &nbsp; Holiday challenge</div><h2>Beat the lights<span>.</span></h2><p>Tap as soon as the lights turn green. Can you beat 300 ms?</p><div class="ss-board"><div class="ss-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><output aria-live="polite">Ready?</output></div><div class="ss-row"><button class="ss-play">Start challenge</button><button class="ss-share">Challenge a friend ↗</button></div><div class="ss-row ss-foot"><span></span><button class="ss-snow"></button></div></div></div>';
-  hero.before(card);
+  (hero.parentElement.querySelector(".press-block") || hero).after(card);
   const find=s=>card.querySelector(s);
   const play=find('.ss-play'),share=find('.ss-share'),out=find('output'),bestLabel=find('.ss-foot span'),toggle=find('.ss-snow');
   const bestKey='atr-sprint-2026';
@@ -280,4 +280,29 @@
   const clock=setInterval(check,60000);
   document.addEventListener('visibilitychange',check);
   if(location.hash==='#snow-start')card.scrollIntoView({block:'center'});
+})();
+
+;(()=>{
+ const dialog=document.querySelector('#check-deal');
+ if(!dialog)return;
+ const form=dialog.querySelector('#quote-check'),result=dialog.querySelector('output');
+ function openDeal(){if(!dialog.open)dialog.showModal()}
+ document.querySelector('.drive-actions a[href="#check-deal"]').addEventListener('click',e=>{
+   e.preventDefault();openDeal();
+ });
+ if(location.hash==='#check-deal')openDeal();
+ window.addEventListener('hashchange',()=>{if(location.hash==='#check-deal')openDeal()});
+ form.addEventListener('input',()=>{result.textContent=''});
+ form.addEventListener('submit',e=>{
+   e.preventDefault();
+   const values=new FormData(form);
+   const [price,extra,cash,rate,term]=['price','extra','cash','rate','term'].map(k=>Number(values.get(k)));
+   if(cash>price||extra>price){result.textContent='Your down payment plus trade and your add-ons must each be within the total price.';return}
+   const r=rate/1200, factor=r?r/-Math.expm1(-term*Math.log1p(r)):1/term;
+   const currency=values.get('currency');
+   const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency,currencyDisplay:'code'}).format(n);
+   const loan=price-cash, payment=loan*factor,interest=r?payment*term-loan:0;
+   const saved=extra+Math.min(loan,extra)*(factor*term-1);
+   result.textContent=[money(payment)+' / month for '+term+' months','Amount financed  '+money(loan),'Total interest  '+money(interest),'Total including cash and trade  '+money(price+interest),extra?'If all add-ons are optional, removing them saves '+money(saved)+' including interest at the same rate and term.':'Ask for an itemized quote to check for optional fees.'].join('\n');
+ });
 })();
