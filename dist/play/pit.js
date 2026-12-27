@@ -5,7 +5,7 @@ const day=Math.floor(Date.now()/86400000)
 const date=new Date(day*86400000).toISOString().slice(0,10)
 const read=()=>{try{return JSON.parse(localStorage.getItem('atr-podium'))||{}}catch{return {}}}
 let stats=read()
-function art(i){return '<span class="art" aria-hidden="true" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%"></span>'}
+function art(i){return `<span class="art car-${i}" aria-hidden="true"></span>`}
 function awards(){
  return ['Apex purple','Alpine ice','Sunset gold'].map((name,i)=>button((stats[i]?'✓ ':'🔒 ')+name,'theme'+i,stats.theme===i?'active':'')).join('')
 }
