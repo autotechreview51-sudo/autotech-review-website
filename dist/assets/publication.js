@@ -161,7 +161,7 @@
             if(!/^[\w-]{11}$/.test(v.id)||typeof v.title!=='string'||!Number.isFinite(Date.parse(v.published)))continue;
             const old=merged.get(v.id);
             const contentFormat=v.isShort===true?'short':v.isShort===false?'long':old?.format||'unclassified';
-            merged.set(v.id,{...old,...v,description:old?.editorial?old.description:v.description||old?.description,format:contentFormat,originalTitle:v.title,title:old&&(!old.automatic||old.editorial)?old.title:v.title,makes:old&&(!old.automatic||old.editorial)?old.makes:v.makes||old?.makes||[],years:old&&(!old.automatic||old.editorial)?old.years:v.years||old?.years||[],types:old&&(!old.automatic||old.editorial)?old.types:v.types||old?.types||[]});
+            merged.set(v.id,{...old,...v,description:(old?.editorial||old?.description?.startsWith("Buyer check"))?old.description:v.description||old?.description,format:contentFormat,originalTitle:v.title,title:old&&(!old.automatic||old.editorial)?old.title:v.title,makes:old&&(!old.automatic||old.editorial)?old.makes:v.makes||old?.makes||[],years:old&&(!old.automatic||old.editorial)?old.years:v.years||old?.years||[],types:old&&(!old.automatic||old.editorial)?old.types:v.types||old?.types||[]});
           }
           const current=[...merged.values()].sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
           for(const v of current) {
@@ -372,4 +372,36 @@
       catch { text.focus();text.select();status.textContent = 'Copy is unavailable here. The draft is selected so you can copy it manually.'; }
     });
   }
+})();
+
+;(()=>{
+ const bar=document.querySelector('.brief');
+ if(!bar)return;
+ const items=[...bar.querySelectorAll('.brief-slots a')];
+ const news=document.querySelector('.press-block .press-card');
+ if(news){
+  items[0].href=news.href;
+  const label=document.createElement('b');
+  label.textContent='Latest news';
+  items[0].replaceChildren(label,news.querySelector('h2').textContent);
+ }
+ const controls=bar.querySelector('.brief-btns');
+ const [prev,pause,next]=controls.querySelectorAll('button');
+ controls.hidden=false;
+ let current=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,timer;
+ function update(delta){
+  current=(current+delta+items.length)%items.length;
+  items.forEach((a,i)=>a.hidden=i!==current);
+  pause.textContent=playing?'Pause':'Play';
+  clearTimeout(timer);
+  if(playing&&!document.hidden)timer=setTimeout(()=>{
+    if(bar.matches(':hover')||items[current].matches(':focus'))update(0);
+    else update(1);
+  },8000);
+ }
+ prev.onclick=()=>{playing=false;update(-1)};
+ next.onclick=()=>{playing=false;update(1)};
+ pause.onclick=()=>{playing=!playing;update(0)};
+ document.addEventListener('visibilitychange',()=>update(0));
+ update(0);
 })();

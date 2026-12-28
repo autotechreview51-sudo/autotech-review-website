@@ -11,6 +11,24 @@ export function edition({page,origin,esc,org}){
  const grid=items=>`<div class="ed-grid">${items.join('')}</div>`;
  const guideGrid=grid(articles.map(([slug,title],i)=>card(guide+slug+'/','Guide '+String(i+1).padStart(2,'0'),title)));
  const shortName=n=>n.replace('Mazda Mazda3 5-Door','Mazda3 Sport').replace('Wrangler JL Unlimited 4X4','Wrangler Unlimited 4x4').replace('RAV4 AWD LE','RAV4 LE AWD').replace('RS 6 Avant','RS 6 Avant performance');
+ const pictures={
+ 'Honda CR-V Hybrid AWD':['2027-honda-cr-v','2027 CR-V Hybrid shown'],
+ 'Toyota RAV4 AWD LE':['2026-toyota-rav4','2026 RAV4 shown'],
+ 'Toyota Camry':['2026-toyota-camry-xse-awd','2026 Camry XSE AWD shown'],
+ 'Toyota Corolla Cross Hybrid AWD':['2026-toyota-corolla-cross-hybrid','2026 Corolla Cross Hybrid shown'],
+ 'Toyota Prius Plug-in Hybrid SE':['2027-toyota-prius-plug-in','2027 Prius Plug-in shown'],
+ 'BMW X3 30 xDrive':['2026-bmw-x3','2026 X3 shown'],
+ 'Mercedes-Benz GLC 300 4MATIC SUV':['2027-mercedes-benz-glc-300','2027 GLC 300 shown'],
+ 'Mercedes-Benz C 300 4MATIC Sedan':['2027-mercedes-benz-c300','2027 C300 shown']
+ };
+ function pickInfo(n,copy){
+   const pic=pictures[n];
+   const price=prices.find(([name,y])=>y===2026 && (name===shortName(n)||name.startsWith(shortName(n)+' ')));
+   const split=copy.lastIndexOf('. ',copy.length-3);
+   return (pic?`<figure class="pick-photo">${photo(pic[0])}<figcaption>${pic[1]} · Trim may vary</figcaption></figure>`:'')+
+    (price?`<p>${external(price[3],price[0]+' · C$'+price[2].toLocaleString('en-CA')+' MSRP')} before freight, fees and taxes</p>`:'')+
+    (split>0?`<p>${esc(copy.slice(0,split+1))}</p><p><strong>Buyer tip</strong> · ${esc(copy.slice(split+2))}</p>`:`<p>${esc(copy)}</p>`);
+ }
  const picker=grid(ranks.map(([k,label,q])=>card(pathFor(k),'Top 5',label[0].toUpperCase()+label.slice(1),q)));
  const head=(tag,title,desc)=>`<header class="ed-head"><small>${esc(tag)} · CANADA</small><h1>${esc(title)}</h1><p>${esc(desc)}</p></header>`;
  const links=`<nav class="ed-nav" aria-label="Buyer shortcuts"><a href="${hub}">2026 Top 5</a><a href="/#check-deal">Check my deal</a><a href="${watch}">Price alerts</a><a href="/news/this-week/">This week</a><a href="/garage/">My Garage</a></nav>`;
@@ -29,7 +47,7 @@ export function edition({page,origin,esc,org}){
      const row=directory.rows.find(r=>r[0]==='CA'&&r[1]===2026&&(`${r[2]} ${r[3]}`===n||`${r[2]} ${r[3]}`.startsWith(n+' ')));
      if(!row)throw Error('No Canadian model record for '+n);
      const topic=['Corolla Cross','Grand Highlander','Defender','Grand Caravan','RS 6','MINI Cooper'].find(x=>n.includes(x))||n.split(' ')[1];
-     return `<li id="pick-${i+1}"><div class="ed-no" aria-hidden="true">0${i+1}</div><div><h2>${esc(shortName(n))}</h2><p>${esc(copy)}</p><button type="button" data-ed-save="${esc(shortName(n))}" data-topic="${esc(topic)}">Save to My Garage</button> <button type="button" data-send-pick hidden>Share my pick</button></div></li>`;
+     return `<li id="pick-${i+1}"><div class="ed-no" aria-hidden="true">0${i+1}</div><div><h2>${esc(shortName(n))}</h2>${pickInfo(n,copy)}<button type="button" data-ed-save="${esc(shortName(n))}" data-topic="${esc(topic)}">Save to My Garage</button> <button type="button" data-send-pick hidden>Share my pick</button></div></li>`;
    }).join('');
    const next=ranks[(ranks.findIndex(r=>r[0]===k)+1)%ranks.length];
    article(pathFor(k),title,q+' Compare '+entries.slice(0,2).map(([n])=>shortName(n)).join(' and ')+' with three alternatives.',`<button type="button" class="button" data-share-story hidden>Share the Top 5</button><p>${esc(intro)}</p><ol class="ed-list">${list}</ol><h2>How we ranked them</h2><p>${method}</p><p>${external(1,'Canadian model records')} · Contains information licensed under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>${grid([card(pathFor(next[0]),'Next Top 5',next[1]),card('/tools/test-drive-checklist/','In the showroom','Take the test-drive checklist')])}${recentForRankings(esc)}`,[{'@type':'ItemList',name:title,numberOfItems:5,itemListElement:entries.map(([n],i)=>({'@type':'ListItem',position:i+1,name:shortName(n),url:origin+pathFor(k)+'#pick-'+(i+1)}))}],hub);

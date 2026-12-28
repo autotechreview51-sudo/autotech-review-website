@@ -40,7 +40,14 @@ const image = v => thumbnailInfo.get(v.id)?.kind === 'YouTube video thumbnail' &
 const absoluteImage = v => image(v).startsWith('https:') ? image(v) : origin+image(v);
 const date = d => new Date(d).toLocaleDateString('en-CA', {day:'numeric',month:'short',year:'numeric',timeZone:/^\d{4}-\d{2}-\d{2}$/.test(d)?'UTC':'America/Toronto'});
 const format = v => v.format === 'short' ? 'Short' : v.format === 'long' ? 'Long video' : 'Video';
-const videos = [...data.videos].sort((a,b) => b.published.localeCompare(a.published));
+const buyerChecks={
+  "sh96_KgbX5c": "Compare the Macan 4 and 4S with the same options. Is a second off the sprint worth another C$7,920 on these builds?",
+  "I-PpPEa7mB4": "Ask for the final price and the trade-in allowance separately. A holiday discount can disappear when the trade offer drops.",
+  "Z99FT0wWxdY": "Before budgeting C$50,000 for a Model Y, price out winter tires and the charging setup you’ll actually use.",
+  "fOGvSnvcIXU": "Work backward from C$30,000 including tax and fees. How much room does that leave for the car itself?",
+  "-Ki8OwN9Eb4": "Compare the total paid over the same number of years, then check who owns the car at the end."
+};
+const videos = data.videos.map(v=>buyerChecks[v.id] ? {...v,description:'Buyer check · '+buyerChecks[v.id]} : v).sort((a,b) => b.published.localeCompare(a.published));
 const longs = videos.filter(v => v.format === 'long');
 const shorts = videos.filter(v => v.format === 'short');
 const facets = v => {
