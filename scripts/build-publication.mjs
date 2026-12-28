@@ -60,7 +60,7 @@ const thumbAttributes=v=>small(v)?`data-thumbnail-id="${v.id}" width="${small(v)
 const coverClass = () => '';
 const org = {'@type':'Organization','@id':`${origin}/#organization`,name:'AutoTech Review',url:origin+'/',logo:origin+'/assets/autotech-review-logo.svg',email:'autotechreview51@gmail.com',sameAs:['https://www.youtube.com/@autotechreview51','https://www.instagram.com/auto.techreview/','https://www.tiktok.com/@autotech.review']};
 const author = {'@type':'Person','@id':`${origin}/about/#rishi`,name:'Rishabh Mehandru',alternateName:'Rishi',url:origin+'/about/'};
-const nav = [['/news/','News'],['/reviews/','Reviews'],['/rankings/2026/','Top 5'],['/vehicles/','Find a Car'],['/compare/','Compare'],['/guides/','Buying Guides'],['/tools/','Tools'],['/garage/','My Garage']];
+const nav = [['/news/','News'],['/reviews/','Reviews'],['/rankings/2026/','Top 5'],['/vehicles/','Find a Car'],['/compare/','Compare'],['/guides/','Guides'],['/tools/','Tools'],['/play/','Play'],['/garage/','My Garage']];
 
 const subscribe='https://www.youtube.com/@autotechreview51?sub_confirmation=1';
 function header(active) {
