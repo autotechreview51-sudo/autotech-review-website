@@ -41,7 +41,7 @@ export const watchPanel=()=>`<section hidden class="reader-watch" aria-label="Pe
 <button type="button" hidden class="watch-read">Mark these stories as read</button>
 <template>${JSON.stringify(posts.slice(0,100).map(p=>[route(p),p.title,p.market,p.category,p.summary,date(p.published)])).replaceAll('&','&amp;').replaceAll('<','&lt;')}</template></section>`;
 export const recentForRankings=esc=>'<section class="press-block"><h2>Latest car news</h2>'+cards(posts.filter(p=>p.market.includes('Canada')).slice(0,3),esc)+'<a class="text-link" href="/news/">All Canadian and U.S. stories →</a></section>';
-export const newsShelf=esc=>`<section class="shell press-block"><div class="press-heading"><h2>What’s new for drivers</h2><a href="/news/">All stories →</a></div>${cards(posts.slice(0,3),esc)}${watchPanel()}</section>`;
+export const newsShelf=(esc,panel=true)=>`<section class="shell press-block"><div class="press-heading"><h2>What’s new for drivers</h2><a href="/news/">All stories →</a></div>${cards(posts.slice(0,3),esc)}${panel?watchPanel():''}</section>`;
 export function newsroom({page,esc,origin,org,out,privateSite,routes}){
  const directory=JSON.stringify(posts.map(p=>[p.title,p.market,route(p)])).replaceAll('&','&amp;').replaceAll('<','&lt;');
  page('/tools/buy-now-or-wait/','Buy now or wait? Car price calculator','Compare your car quote, rebates and waiting costs in Canada or the US. Find the price that makes waiting worthwhile.',`<article class="shell timing">
