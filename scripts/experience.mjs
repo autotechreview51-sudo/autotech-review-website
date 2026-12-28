@@ -1,5 +1,5 @@
 import {newsShelf,watchPanel} from './newsroom.mjs';
-export function experienceHome({thumb,audience,number,scoreHome,researchShelf,feature,href,image,esc,date,thumbnailAttributes,grid,longs,shorts,sectionTitle,discovery,videos,buyerToolCards,guideCards}) {
+export function experienceHome({subscribe,thumb,audience,number,scoreHome,researchShelf,feature,href,image,esc,date,thumbnailAttributes,grid,longs,shorts,sectionTitle,discovery,videos,buyerToolCards,guideCards}) {
 return `<div class="experience-home">
 <section class="atr-hero home-hero">
 <picture><source media="(max-width:760px)" srcset="/assets/cars/hero-tall.webp" width="788" height="1000"><img src="/assets/cars/hero-wide.webp" width="1600" height="1101" alt="Rishi presenting a black 2027 Mercedes-Benz C300" fetchpriority="high"></picture>
@@ -12,6 +12,20 @@ return `<div class="experience-home">
 <a href="/news/">Latest news →</a><a href="/rankings/2026/suvs/" hidden><b>Top 5</b>Which family SUV wins for everyday driving?</a>
 <a href="${href(longs[0])}" hidden><b>New review</b>${esc(longs[0].title)}</a></div>
 <div class="brief-btns" hidden><button type="button" aria-label="Previous feature">←</button><button type="button">Pause</button><button type="button" aria-label="Next feature">→</button></div></div>
+<section class="shell atr-follow" aria-labelledby="follow-title" id="follow">
+<div><strong>AutoTech Review with Rishi</strong>
+<h2 id="follow-title">Which trim is worth paying for?</h2>
+<p>Follow my reviews for Canadian pricing, side-by-side comparisons and the features I’d skip. Tell me which two cars you’re choosing between in the video comments.</p>
+<a class="atr-join" href="${subscribe}" target="_blank" rel="noopener noreferrer">Subscribe on YouTube ↗</a>
+<details><summary>Get video alerts or save this site</summary>
+<p>For new videos, tap the bell after subscribing and choose All. Allow YouTube notifications on your phone.</p>
+<p>To keep this site handy, open Share in iPhone Safari or the ⋮ menu in Android Chrome. Choose Add to Home Screen and confirm.</p></details></div>
+<nav aria-label="Car buying shortcuts"><h3>Where are you in your search?</h3>
+<a href="/rankings/2026/suvs/">See my top 5 SUVs for Canada</a>
+<a href="/compare/">Compare cars side by side</a>
+<a href="/tools/buy-now-or-wait/">Should I buy now or wait?</a>
+<a href="/garage/#my-news">Revisit saved reviews and news</a></nav>
+</section>
 ${newsShelf(esc,false)}
 <!--top-five-->
 <section class="latest-band"><div class="ambient" aria-hidden="true"><img src="${thumb(longs[1])}" width="640" height="360" alt=""><img width="640" height="360" alt=""></div><div class="shell section">${sectionTitle('','More reviews','/long-videos/','All full reviews')}<div data-latest-format="long" data-skip="1" data-limit="4">${grid(longs.slice(1,5),'lead-grid')}</div></div></section>
