@@ -319,7 +319,7 @@
     share.hidden=false;
     share.addEventListener('click',async()=>{
       try {
-        if(navigator.share)await navigator.share({title:document.title,url:location.href});
+        if(navigator.share)await navigator.share({title:document.title,url:document.querySelector('link[rel="canonical"]')?.href||location.href});
         else {await navigator.clipboard.writeText(location.href);share.textContent='Link copied';}
       } catch(error){if(error.name!=='AbortError')share.textContent='Copy the address from your browser';}
     });
@@ -404,4 +404,81 @@
  pause.onclick=()=>{playing=!playing;update(0)};
  document.addEventListener('visibilitychange',()=>update(0));
  update(0);
+})();
+
+;(()=>{
+ const button=document.querySelector('[data-share-story]');
+ if(!button)return;
+ const canonical=document.querySelector('link[rel="canonical"]');
+ if(!canonical)return;
+ const url=new URL(canonical.href);
+ if(!/^\/(news|rankings|start)\//.test(url.pathname))return;
+ const headline=document.querySelector('main h1');
+ if(!headline)return;
+ const picks=Array.from(document.querySelectorAll('.ed-list li h2'),el=>el.textContent.trim());
+ const isNews=url.pathname.startsWith('/news/');
+ const published=document.querySelector('.press-story time');
+ const heading=url.pathname==='/start/'?'Rishi’s picks & buyer tools':headline.textContent.trim();
+ const box=document.createElement('div');
+ box.className='atr-export';
+ const status=document.createElement('span');
+ status.setAttribute('role','status');
+ function action(label,fn){
+  const el=document.createElement('button');
+  el.type='button';el.textContent=label;el.addEventListener('click',fn);box.append(el);
+ }
+ action('Save Story image',()=>{
+  try{
+   const canvas=document.createElement('canvas');
+   canvas.width=1080;canvas.height=1920;
+   const ctx=canvas.getContext('2d');
+   const sky=ctx.createLinearGradient(0,0,1080,1800);
+   sky.addColorStop(0,'#28588a');sky.addColorStop(.48,'#101d35');sky.addColorStop(1,'#060b16');
+   ctx.fillStyle=sky;ctx.fillRect(0,0,1080,1920);
+   ctx.fillStyle='#fa375e';ctx.fillRect(76,244,15,48);
+   ctx.fillStyle='white';ctx.font='bold 46px sans-serif';ctx.fillText('AutoTech Review',111,284);
+   ctx.fillStyle='#aedfff';ctx.font='bold 32px sans-serif';
+   ctx.fillText(isNews?'CAR NEWS  /  '+(published?.textContent||''):picks.length?'CANADA  /  2026':'BUYER GUIDE',76,392);
+   function block(str,y,maxHeight,start){
+    let size=start,lines;
+    do{
+     ctx.font='bold '+size+'px sans-serif';lines=[''];
+     for(const word of str.trim().split(/\s+/)){
+      const i=lines.length-1,test=(lines[i]+' '+word).trim();
+      if(lines[i]&&ctx.measureText(test).width>920)lines.push(word);
+      else lines[i]=test;
+     }
+     if(lines.length*size*1.14<=maxHeight)break;
+     size-=2;
+    }while(size>22);
+    ctx.fillStyle='white';
+    for(const line of lines){y+=size*1.14;ctx.fillText(line,76,y,920)}
+   }
+   block(heading,445,picks.length?346:530,90);
+   if(picks.length){
+    picks.slice(0,5).forEach((name,i)=>{
+     const y=926+i*114;
+     ctx.fillStyle='#ff708b';ctx.font='bold 50px sans-serif';ctx.fillText('0'+(i+1),76,y);
+     ctx.fillStyle='#fff';ctx.font='bold 51px sans-serif';ctx.fillText(name,184,y,810);
+    });
+   }else{
+    const detail=document.querySelector('.press-story .lede,.ed-head p')?.textContent||'Check your deal, see the Canadian Top 5 or watch the latest review.';
+    block(detail,1040,385,45);
+   }
+   ctx.fillStyle='#ff4567';ctx.fillRect(76,1500,920,6);
+   ctx.font='bold 46px sans-serif';ctx.fillStyle='#fff';ctx.fillText('autotechreview.ca',76,1590);
+   const link=document.createElement('a');
+   link.href=canvas.toDataURL('image/png');link.download='autotech-'+url.pathname.split('/').filter(Boolean).pop()+'.png';link.click();
+   status.textContent='Add the PNG to your Story, then paste the copied URL into a link sticker.';
+  }catch{status.textContent='Image export unavailable. Use the share button instead.'}
+ });
+ action('Copy Story link',async()=>{
+  const target=new URL(url.href);
+  target.searchParams.set('utm_source','reader');
+  target.searchParams.set('utm_medium','social');
+  target.searchParams.set('utm_campaign','story_'+url.pathname.split('/')[1]);
+  try{await navigator.clipboard.writeText(target.href);status.textContent='Copied for your Story link sticker.'}
+  catch{status.textContent=target.href}
+ });
+ box.append(status);button.after(box);
 })();
