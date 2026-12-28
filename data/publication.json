@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-26",
+  "contentChecked": "2026-12-27",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1757,6 +1757,23 @@
         "Check current pricing and availability with the manufacturer or retailer.",
         "Watch the video for the complete context."
       ],
+      "makes": [
+        "Porsche"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "2KdJJWy3xF8",
+      "slug": "channel-2kdjjwy3xf8",
+      "title": "Why the red leather Porsche interior hits different",
+      "originalTitle": "Why the red leather Porsche interior hits different #porsche #luxury #toronto",
+      "published": "2026-12-27T23:19:27+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Why the red leather Porsche interior hits different.",
       "makes": [
         "Porsche"
       ],
