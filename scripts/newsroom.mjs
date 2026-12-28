@@ -2,13 +2,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const folder = new URL('../data/news/',import.meta.url);
+const markets=['Canada','US','Canada & US'];
+const regional=[
+ {market:'Canada',slug:'canada',name:'Canadian car news',description:'New Canadian models, CAD pricing, incentives and ownership updates. Check the market, trim and delivery dates before making a decision.',language:'en-CA'},
+ {market:'US',slug:'us',name:'U.S. car news',description:'New vehicles, USD pricing, ownership and technology updates verified for the United States. Check the state and model before acting.',language:'en-US'}
+];
+const reserved=new Set(['canada','us','rebates','family-suv-test','this-week','price-watch','recalls']);
+const matchesMarket=(p,market)=>!market||p.market===market||p.market==='Canada & US';
+const sharesMarket=(p,q)=>regional.some(r=>matchesMarket(p,r.market)&&matchesMarket(q,r.market));
+const marketLabel=market=>market==='US'?'U.S.':market==='Canada & US'?'Canada & U.S.':market;
+const regionNav=(esc,current='')=>`<nav class="clock-shortcuts" aria-label="News by market"><a href="/news/"${current==='/news/'?' aria-current="page"':''}>All news</a>${regional.map(r=>`<a href="/news/${r.slug}/"${current==='/news/'+r.slug+'/'?' aria-current="page"':''}>${esc(r.name)}</a>`).join('')}</nav>`;
+export const freshNews=(items,now=Date.now())=>items.filter(p=>{const age=now-Date.parse(p.published);return age>=0&&age<48*3600000;}).slice(0,1000);
 const posts = fs.readdirSync(folder).filter(f=>f.endsWith('.json')).map(file=>{
   const p=JSON.parse(fs.readFileSync(new URL(file,folder),'utf8'));
   const invalid = () => { throw Error('Invalid news record '+file); };
-  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)||file!==p.slug+'.json') invalid();
+  if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)||file!==p.slug+'.json'||reserved.has(p.slug)) invalid();
   for(const k of ['title','category','market','summary','published','announced','source','url','related','cta']){
     if(typeof p[k]!=='string'||!p[k].trim())invalid();
   }
+  if(!markets.includes(p.market))invalid();
   const link=new URL(p.url);
   if(link.protocol!=='https:'||link.username||link.password||!/^\/[a-z0-9-]+(\/[a-z0-9-]+)*\/$/.test(p.related))invalid();
   if(!Number.isFinite(Date.parse(p.published))||!Number.isFinite(Date.parse(p.announced))||p.announced>p.published.slice(0,10)||Date.parse(p.published)>Date.now())invalid();
@@ -18,6 +30,16 @@ const posts = fs.readdirSync(folder).filter(f=>f.endsWith('.json')).map(file=>{
 }).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
 if (new Set(posts.map(p=>p.title.toLowerCase())).size!==posts.length) throw Error('Duplicate news title');
 const route=p=>'/news/'+p.slug+'/';
+export const newsPhotoEntries=(origin)=>posts.filter(p=>p.photo).map(p=>({url:origin+route(p),image:origin+p.photo}));
+export function relatedNewsFor(url,esc){
+ const matches=posts.filter(p=>p.related===url).slice(0,3);
+ if(!matches.length||url.startsWith('/news/'))return '';
+ return `<section class="shell press-block"><div class="press-heading"><h2>Related car news</h2><a href="/news/">All news →</a></div>${cards(matches,esc)}</section>`;
+}
+function moreStories(p){
+ const score=q=>(sharesMarket(p,q)?4:0)+(q.category===p.category?3:0)+(q.related===p.related?2:0);
+ return posts.filter(q=>q!==p).sort((a,b)=>score(b)-score(a)||Date.parse(b.published)-Date.parse(a.published)).slice(0,3);
+}
 const date=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:d.length===10?'UTC':'America/Toronto',month:'short',day:'numeric',year:'numeric'});
 const reference={
  '2027-camry-xle-vs-xse-canada':['1tx4EhDBoxY','2026 Camry XSE'],
@@ -42,7 +64,7 @@ export const watchPanel=()=>`<section hidden class="reader-watch" aria-label="Pe
 <template>${JSON.stringify(posts.slice(0,100).map(p=>[route(p),p.title,p.market,p.category,p.summary,date(p.published)])).replaceAll('&','&amp;').replaceAll('<','&lt;')}</template></section>`;
 export const recentForRankings=esc=>'<section class="press-block"><h2>Latest car news</h2>'+cards(posts.filter(p=>p.market.includes('Canada')).slice(0,3),esc)+'<a class="text-link" href="/news/">All Canadian and U.S. stories →</a></section>';
 export const newsShelf=(esc,panel=true)=>`<section class="shell press-block"><div class="press-heading"><h2>What’s new for drivers</h2><a href="/news/">All stories →</a></div>${cards(posts.slice(0,3),esc)}${panel?watchPanel():''}</section>`;
-export function newsroom({page,esc,origin,org,out,privateSite,routes}){
+export function newsroom({page,esc,origin,org,out,privateSite,routes,now=Date.now()}){
  const directory=JSON.stringify(posts.map(p=>[p.title,p.market,route(p)])).replaceAll('&','&amp;').replaceAll('<','&lt;');
  page('/tools/buy-now-or-wait/','Buy now or wait? Car price calculator','Compare your car quote, rebates and waiting costs in Canada or the US. Find the price that makes waiting worthwhile.',`<article class="shell timing">
 <div class="clock-heading"><div><span class="kicker">BUYING TOOLS / CANADA + U.S.</span><h1>Buy now or wait?</h1><p>Find the price that would make waiting worth it. Use a dealer quote for any car, new or used.</p></div><figure><img src="/assets/road/gle-1645.webp" alt="Mercedes-Benz GLE 450 from the front" width="1500" height="844"><figcaption>Mercedes-Benz GLE 450 · AutoTech Review</figcaption></figure></div>
@@ -89,30 +111,39 @@ export function newsroom({page,esc,origin,org,out,privateSite,routes}){
 <h2>3. Your phone</h2><p>With the car parked, connect your phone, load a familiar destination and switch back to the climate controls. Remove your pairing and saved destination before leaving.</p>
 <h2>What’s worth paying for?</h2><p>Write down the one task each car made easier. If both pass all three checks, ask for itemized quotes on each and compare the difference.</p><a class="button" href="/tools/buy-now-or-wait/">Compare timing and price</a><p><a href="/vehicles/2027-mercedes-benz-gle-450/">See the full GLE photo gallery →</a></p></article>`,{active:'/news/',previewImage:origin+'/assets/road/gle-1654.webp'});
  const resources=`<div class="clock-shortcuts"><a href="/tools/buy-now-or-wait/">Buy now or wait?</a><a href="/news/rebates/">EV rebates</a><a href="/news/family-suv-test/">Family SUV photo guide</a></div><details class="atr-follow" id="news-alerts"><summary>Follow AutoTech Review &amp; get news alerts</summary><p><a href="https://www.google.com/preferences/favorites?q=autotechreview.ca">Find us in Google Favorites ↗</a> to see more of our coverage in Search where available.</p><p>For phone alerts, copy a feed into an RSS reader that supports notifications. Turn on alerts for that feed in your reader.</p>${[["Canada","canada"],["U.S.","us"],["All stories","feed"]].map(([label,file])=>`<div><a href="/news/${file}.xml">${label} RSS</a><button type="button" hidden data-feed-copy>Copy ${label} feed</button></div>`).join("")}<small role="status"></small></details><aside class="press-links"><a href="/news/feed.xml">Follow via RSS</a><a href="/news/recalls/">Check recalls</a><a href="/news/price-watch/">Price watch</a><a href="/news/this-week/">This week</a><a href="/transparency/">Editorial standards</a></aside>`;
- const publish=(url,title,desc,body)=>page(url,title,desc,`<section class="shell press-block"><span class="kicker">AUTOTECH REVIEW / NEWS</span><h1>${esc(title)}</h1><p class="lede">${esc(desc)}</p>${resources}${body}</section>`,{active:'/news/',pageType:'CollectionPage'});
+ const publish=(url,title,desc,body,options={})=>page(url,title,desc,`<section class="shell press-block"><span class="kicker">AUTOTECH REVIEW / NEWS</span><h1>${esc(title)}</h1><p class="lede">${esc(desc)}</p>${regionNav(esc,url)}${resources}${body}</section>`,{active:'/news/',pageType:'CollectionPage',...options});
+ const itemList=items=>({'@type':'ItemList',itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,url:origin+route(p),name:p.title}))});
  const topics=[...new Set(posts.map(p=>p.category))];
- publish('/news/','Car news, pricing and technology for Canada and the U.S.','Compare new models, prices and software updates for Canada and the U.S.',`${watchPanel()}<div class="press-heading"><h2>Latest stories</h2></div><div class="atr-filters"><label>Market<select id="atr-market"><option value="">All markets</option><option>Canada</option><option value="US">United States</option></select></label><label>Topic <select id="press-filter"><option value="">All topics</option>${topics.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label>Search news<input type="search" id="atr-search" placeholder="Try Honda or charging"></label><button type="button" id="atr-clear">Reset</button></div><p role="status" id="atr-count"></p>${cards(posts,esc)}<a class="press-card" href="/news/family-suv-test/"><img class="news-art" loading="lazy" width="1500" height="844" src="/assets/road/gle-1654.webp" alt="GLE rear seats"><span>PHOTO GUIDE</span><h2>Will the SUV fit your family? Three things to bring to the dealer →</h2></a><p class="press-info">The AutoTech Review desk uses AI to prepare summaries from linked sources. Announcements are separate from hands-on reviews. Send corrections to <a href="mailto:autotechreview51@gmail.com">autotechreview51@gmail.com</a>.</p>`);
- const week=posts.filter(p=>Date.now()-Date.parse(p.published)<7*86400000);
+ publish('/news/','Car news, pricing and technology for Canada and the U.S.','Compare new models, prices and software updates for Canada and the U.S.',`${watchPanel()}<div class="press-heading"><h2>Latest stories</h2></div><div class="atr-filters"><label>Market<select id="atr-market"><option value="">All markets</option><option>Canada</option><option value="US">United States</option></select></label><label>Topic <select id="press-filter"><option value="">All topics</option>${topics.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label><label>Search news<input type="search" id="atr-search" placeholder="Try Honda or charging"></label><button type="button" id="atr-clear">Reset</button></div><p role="status" id="atr-count"></p>${cards(posts,esc)}<a class="press-card" href="/news/family-suv-test/"><img class="news-art" loading="lazy" width="1500" height="844" src="/assets/road/gle-1654.webp" alt="GLE rear seats"><span>PHOTO GUIDE</span><h2>Will the SUV fit your family? Three things to bring to the dealer →</h2></a><p class="press-info">The AutoTech Review desk uses AI to prepare summaries from linked sources. Announcements are separate from hands-on reviews. Send corrections to <a href="mailto:autotechreview51@gmail.com">autotechreview51@gmail.com</a>.</p>`,{newsFeed:"all",schema:posts.length?[itemList(posts)]:[]});
+ for(const r of regional){
+  const items=posts.filter(p=>matchesMarket(p,r.market));
+  const url='/news/'+r.slug+'/';
+  publish(url,r.name,r.description,`<div class="press-heading"><h2>Latest ${esc(marketLabel(r.market))} stories</h2><a href="/news/${r.slug}.xml">Subscribe to RSS →</a></div>${items.length?cards(items,esc):'<p>No published stories for this market yet.</p>'}<p class="press-info"><a href="/news/">All North American coverage</a> · <a href="/transparency/#newsroom">How we cover automotive news</a></p>`,{language:r.language,newsFeed:r.slug,schema:items.length?[itemList(items)]:[],breadcrumb:[['News','/news/'],[r.name,url]]});
+ }
+ const week=posts.filter(p=>now-Date.parse(p.published)>=0&&now-Date.parse(p.published)<7*86400000);
  publish('/news/this-week/','This week in cars and tech','Stories published by AutoTech Review in the past seven days.',week.length?cards(week,esc):'<a href="/news/">Catch up on earlier stories →</a>');
  publish('/news/price-watch/','Price watch','Manufacturer announcements and trim comparisons. Check the date and market before using a price.',cards(posts.filter(p=>['New cars','Prices'].includes(p.category)),esc));
  publish('/news/recalls/','Vehicle recall centre','Use the manufacturer or regulator lookup for your exact vehicle. Keep your VIN on the official site.',`<div class="press-grid"><a class="press-card" href="https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer"><span>Canada</span><h2>Find your manufacturer</h2><p>Open the Transport Canada directory to find the recall lookup for your brand.</p></a><a class="press-card" href="https://www.nhtsa.gov/recalls"><span>United States</span><h2>Check a US vehicle</h2><p>Use the official NHTSA recall search.</p></a></div>`+cards(posts.filter(p=>p.category==='Recalls'),esc));
  for(const p of posts){
   const url=route(p);
   if(!routes.includes(p.related))throw Error('Missing related page '+p.related);
-  const schema={'@type':'NewsArticle',...(p.photo?{image:origin+p.photo}:{}),headline:p.title,description:p.summary,datePublished:p.published,author:{'@type':'Organization',name:'AutoTech Review',url:origin+'/about/'},publisher:org,mainEntityOfPage:origin+url,inLanguage:p.market==="US"?"en-US":"en-CA",articleSection:p.category,citation:p.url};
-  page(url,p.title,p.summary,`<article class="shell press-story"><a href="/news/">← All news</a><div class="kicker">${esc(p.category)} / ${esc(p.market)}</div><h1>${esc(p.title)}</h1><p class="lede">${esc(p.summary)}</p><button class="button" type="button" data-share-story hidden>Share story</button><address>AutoTech Review desk · Published <time datetime="${esc(p.published)}">${date(p.published)}</time> · Announced ${date(p.announced)} by <a href="${esc(p.url)}">${esc(p.source)}</a></address>${art(p,esc)}
+  const schema={'@type':'NewsArticle','@id':origin+url+'#article',...(p.photo?{image:origin+p.photo}:{}),headline:p.title,description:p.summary,datePublished:p.published,author:{'@type':'Organization','@id':origin+'/transparency/#newsroom',name:'AutoTech Review desk',url:origin+'/transparency/#newsroom'},publisher:org,mainEntityOfPage:{'@id':origin+url+'#webpage'},inLanguage:p.market==='US'?'en-US':'en-CA',articleSection:p.category,citation:p.url};
+  page(url,p.title,p.summary,`<article class="shell press-story"><a href="/news/">← All news</a><div class="kicker">${esc(p.category)} / ${esc(p.market)}</div><h1>${esc(p.title)}</h1><p class="lede">${esc(p.summary)}</p><button class="button" type="button" data-share-story hidden>Share story</button><address><a href="/transparency/#newsroom">AutoTech Review desk</a> · Published <time datetime="${esc(p.published)}">${date(p.published)}</time> · Announced ${date(p.announced)} by <a href="${esc(p.url)}">${esc(p.source)}</a></address>${art(p,esc)}
   ${p.sections.map(([h,s])=>`<h2>${esc(h)}</h2><p>${esc(s)}</p>`).join('')}
   <p class="press-info">Source · <a href="${esc(p.url)}">${esc(p.source)}, ${date(p.announced)}</a><br>AI-assisted analysis of a public announcement. <a href="/transparency/">Editorial policy</a> · <a href="mailto:autotechreview51@gmail.com">Report a correction</a></p>
   ${p.slug==='canada-used-car-asking-prices-trade-in-december-2026'?'<p><a class="text-link" href="/guides/used-suvs-under-25000-canada/">Explore five used SUVs under C$25,000 in Canada →</a></p>':''}
   ${p.slug==='2027-geely-e5-canada-test-drive-dates'?'<p>Canadian E5 rebate eligibility is unconfirmed. <a class="text-link" href="/guides/ev-rebates-by-province/">Check EV rebate rules in your province →</a></p>':''}
-  <a class="button" href="${esc(p.related)}">${esc(p.cta)}</a><p><a class="text-link" href="/garage/#my-news">Follow a car or topic →</a></p><nav class="ed-nav" aria-label="Canadian rankings"><a href="/rankings/2026/">All 2026 Canadian Top 5 picks</a><a href="/rankings/2026/suvs/">Top 5 SUVs</a><a href="/rankings/2026/hybrids/">Top 5 hybrids</a><a href="/rankings/2026/evs/">Top 5 EVs</a></nav></article><section class="shell press-block"><div class="press-heading"><h2>More stories</h2></div>${cards(posts.filter(q=>q!==p).slice(0,3),esc)}${resources}</section>`,{active:'/news/',schema:[schema],pageType:'Article',breadcrumb:[['News','/news/'],[p.title,url]]});
+  <a class="button" href="${esc(p.related)}">${esc(p.cta)}</a><p><a class="text-link" href="/garage/#my-news">Follow a car or topic →</a></p><nav class="ed-nav" aria-label="Canadian rankings"><a href="/rankings/2026/">All 2026 Canadian Top 5 picks</a><a href="/rankings/2026/suvs/">Top 5 SUVs</a><a href="/rankings/2026/hybrids/">Top 5 hybrids</a><a href="/rankings/2026/evs/">Top 5 EVs</a></nav></article><section class="shell press-block"><div class="press-heading"><h2>Related news</h2></div>${cards(moreStories(p),esc)}${regionNav(esc)}${resources}</section>`,{active:'/news/',schema:[schema],pageType:'Article',previewImage:p.photo?origin+p.photo:'',previewAlt:p.photo?p.caption:'',language:schema.inLanguage,newsFeed:p.market==='US'?'us':p.market==='Canada'?'canada':'feed',breadcrumb:[['News','/news/'],[p.title,url]]});
  }
  const feed=path.join(out,'news/feed.xml'),map=path.join(out,'news-sitemap.xml');
  if(privateSite){for(const f of [feed,map,path.join(out,"news/canada.xml"),path.join(out,"news/us.xml")]) fs.rmSync(f,{force:true});return;}
  const xml='<?xml version="1.0" encoding="UTF-8"?>';
  for(const [file,region] of [['feed',''],['canada','Canada'],['us','US']]){
- fs.writeFileSync(path.join(out,"news/"+file+".xml"),xml+`<rss version="2.0"><channel><title>AutoTech Review News${region?" — "+region:""}</title><link>${origin}/news/</link><description>New models, Canadian pricing and car technology</description>${posts.filter(p=>!region||p.market.includes(region)).slice(0,40).map(p=>`<item><title>${esc(p.title)}</title><link>${origin}${route(p)}</link><guid>${origin}${route(p)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><description>${esc(p.summary)}</description></item>`).join('')}</channel></rss>`);
+  const r=regional.find(item=>item.market===region);
+  const items=posts.filter(p=>matchesMarket(p,region)).slice(0,40);
+  const channel=origin+'/news/'+(r?r.slug+'/':'');
+  fs.writeFileSync(path.join(out,'news/'+file+'.xml'),xml+`<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AutoTech Review News${r?' — '+esc(marketLabel(region)):''}</title><link>${channel}</link><description>${esc(r?r.description:'New vehicles, pricing, ownership and automotive technology for Canada and the U.S.')}</description><language>${r?r.language.toLowerCase():'en-ca'}</language><atom:link href="${origin}/news/${file}.xml" rel="self" type="application/rss+xml"/>${items.map(p=>`<item><title>${esc(p.title)}</title><link>${origin}${route(p)}</link><guid isPermaLink="true">${origin}${route(p)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><category>${esc(p.category)}</category><description>${esc(p.summary)}</description></item>`).join('')}</channel></rss>`);
  }
- const recent=posts.filter(p=>Date.now()-Date.parse(p.published)<48*3600000).slice(0,1000);
+ const recent=freshNews(posts,now);
  fs.writeFileSync(map,xml+`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${recent.map(p=>`<url><loc>${origin}${route(p)}</loc><news:news><news:publication><news:name>AutoTech Review</news:name><news:language>en</news:language></news:publication><news:publication_date>${esc(p.published)}</news:publication_date><news:title>${esc(p.title)}</news:title></news:news></url>`).join('')}</urlset>`);
 }

@@ -1,23 +1,70 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newsroom} from './newsroom.mjs';
+import {newsroom,freshNews,relatedNewsFor,newsPhotoEntries} from './newsroom.mjs';
 import os from 'node:os';
 import path from 'node:path';
 const out=fs.mkdtempSync(path.join(os.tmpdir(),'autotech-news-'));
 const read=f=>fs.readFileSync(path.join(out,f),'utf8');
-const posts=fs.readdirSync('data/news').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('data/news/'+f)));
+const posts=fs.readdirSync('data/news').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync('data/news/'+f))).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
 const routes=posts.map(p=>p.related);
-const opts={out,origin:'https://www.autotechreview.ca',org:{},routes,esc:s=>String(s).replaceAll('&','&amp;'),page:()=>{}};
+const origin='https://www.autotechreview.ca';
+const slug=p=>'/news/'+p.slug+'/';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pages=new Map();
+const opts={out,origin,org:{},routes,esc,page:(route,title,desc,body,options)=>{assert(!pages.has(route),'duplicate route: '+route);pages.set(route,{body,title,desc,options});}};
+const now=Date.now();
 try{
  fs.mkdirSync(path.join(out,'news'));
- newsroom({...opts,privateSite:false});
+ newsroom({...opts,privateSite:false,now});
  const rss=read('news/feed.xml'),map=read('news-sitemap.xml');
  assert.equal((rss.match(/<item>/g)||[]).length,Math.min(40,posts.length));
- for(const post of posts){
-   const age=Date.now()-Date.parse(post.published);
-   if(Math.abs(age-172800000)>2000)assert.equal(map.includes('/news/'+post.slug+'/'),age<172800000);
+ for(const file of ['feed','canada','us']){
+  const feed=read('news/'+file+'.xml');
+  assert(feed.includes('href="'+origin+'/news/'+file+'.xml" rel="self"'));
+  assert(feed.includes('<link>'+origin+'/news/'+(file==='feed'?'':file+'/')+'</link>'));
+  assert(feed.includes('<language>'+(file==='us'?'en-us':'en-ca')+'</language>'));
+  const expected=posts.filter(p=>file==='feed'||p.market==='Canada & US'||p.market===(file==='us'?'US':'Canada')).slice(0,40);
+  assert.deepEqual([...feed.matchAll(/<guid isPermaLink="true">([^<]+)<\/guid>/g)].map(m=>m[1]),expected.map(p=>origin+slug(p)));
+  for(const p of expected) assert(feed.includes('<pubDate>'+new Date(p.published).toUTCString()+'</pubDate>'));
  }
- newsroom({...opts,privateSite:true});
- for(const f of ['news/feed.xml','news-sitemap.xml'])assert(!fs.existsSync(path.join(out,f)));
- console.log('News feed, rolling 48-hour sitemap and private build checks passed');
+ for(const [market,section,language] of [['Canada','canada','en-CA'],['US','us','en-US']]){
+  const hub=pages.get('/news/'+section+'/');
+  assert.equal(hub.options.language,language);
+  assert(hub.body.includes('/news/'+section+'.xml'));
+  const expected=posts.filter(p=>p.market===market||p.market==='Canada & US');
+  if(expected.length)assert.deepEqual(hub.options.schema[0].itemListElement.map(x=>x.url),expected.map(p=>origin+slug(p)));
+  for(const p of posts)assert.equal(hub.body.includes('href="'+slug(p)+'"'),expected.includes(p));
+ }
+ const main=pages.get('/news/');
+ for(const region of ['canada','us'])assert(main.body.includes('href="/news/'+region+'/"'));
+ assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),freshNews(posts,now).map(p=>origin+slug(p)));
+ for(const p of posts){
+  const page=pages.get(slug(p)),article=page.options.schema[0];
+  assert.equal(article.datePublished,p.published);
+  assert.equal(article.citation,p.url);
+  assert.equal(article.inLanguage,p.market==='US'?'en-US':'en-CA');
+  assert.equal(article.image,p.photo?origin+p.photo:undefined);
+  assert.equal(page.options.previewImage,p.photo?origin+p.photo:'');
+  assert.equal(article.author.name,'AutoTech Review desk');
+  assert(page.body.includes('href="'+esc(p.url)+'"'));
+  assert(page.body.includes('href="'+esc(p.related)+'"'));
+  const related=page.body.split('<h2>Related news</h2>')[1];
+  assert(related&&!related.includes('href="'+slug(p)+'"'));
+  const overlap=q=>p.market===q.market||p.market==='Canada & US'||q.market==='Canada & US';
+  const score=q=>(overlap(q)?4:0)+(q.category===p.category?3:0)+(q.related===p.related?2:0);
+  const expected=posts.filter(q=>q!==p).sort((a,b)=>score(b)-score(a)||Date.parse(b.published)-Date.parse(a.published)).slice(0,3);
+  assert.deepEqual([...related.matchAll(/class="press-card"[^>]+href="(\/news\/[^"]+)"/g)].map(m=>m[1]),expected.map(slug));
+  if(!p.related.startsWith('/news/') && posts.filter(q=>q.related===p.related).indexOf(p)<3)assert(relatedNewsFor(p.related,esc).includes('href="'+slug(p)+'"'));
+ }
+ assert.deepEqual(newsPhotoEntries(origin),posts.filter(p=>p.photo).map(p=>({url:origin+slug(p),image:origin+p.photo})));
+ // Exact freshness boundary, future and invalid dates must not enter a rolling news sitemap.
+ const examples=[0,48*3600000-1,48*3600000,48*3600000+1,-1].map(age=>({published:new Date(now-age).toISOString()}));
+ examples.push({published:'invalid'});
+ assert.deepEqual(freshNews(examples,now),examples.slice(0,2));
+ assert.equal(freshNews(Array(1010).fill(examples[0]),now).length,1000);
+ // Existing protected publication behavior.
+ pages.clear();
+ newsroom({...opts,privateSite:true,now});
+ for(const f of ['news/feed.xml','news/canada.xml','news/us.xml','news-sitemap.xml'])assert(!fs.existsSync(path.join(out,f)));
+ console.log('Newsroom checks passed: market hubs, RSS metadata and exact membership, article/source/related links, photo handling, freshness boundary, feed cap and private build.');
 } finally {fs.rmSync(out,{recursive:true,force:true});}

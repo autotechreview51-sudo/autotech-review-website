@@ -10,7 +10,7 @@ const route='/watch/example/';
 fs.mkdirSync(path.join(out,'watch/example'),{recursive:true});
 fs.writeFileSync(path.join(out,'index.html'),'<h1>Home</h1><span>Content catalogue checked Oct 2, 2026</span>');
 fs.writeFileSync(path.join(out,'watch/example/index.html'),'<h1>Example</h1>');
-const options={out,origin,routes:['/',route],videos:[{id:'01234567890',slug:'example',originalTitle:'Title & details',description:'A useful <video>',published:'2026-10-01T12:00:00Z',format:'long'}],href:v=>'/videos/'+v.slug+'/',view:v=>'/watch/'+v.slug+'/',absoluteImage:()=>origin+'/assets/image.jpg',esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),privateSite:false,key};
+const options={out,origin,routes:['/',route],videos:[{id:'01234567890',slug:'example',originalTitle:'Title & details',description:'A useful <video>',published:'2026-10-01T12:00:00Z',format:'long'}],href:v=>'/videos/'+v.slug+'/',view:v=>'/watch/'+v.slug+'/',absoluteImage:()=>origin+'/assets/image.jpg',esc:s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),privateSite:false,key,newsPhotos:[{url:origin+'/news/example/',image:origin+'/assets/road/example.webp'}]};
 try {
   const first=writeSearchDiscovery(options);
   const unchanged=writeSearchDiscovery(options);
@@ -26,7 +26,9 @@ try {
   assert.match(fs.readFileSync(path.join(out,'long-videos-feed.xml'),'utf8'),/<item>/);
   assert.doesNotMatch(fs.readFileSync(path.join(out,'shorts-feed.xml'),'utf8'),/<item>/);
   assert.equal(fs.readFileSync(path.join(out,key+'.txt'),'utf8'),key);
+  assert.match(fs.readFileSync(path.join(out,'image-sitemap.xml'),'utf8'),/<loc>https:\/\/www\.autotechreview\.ca\/news\/example\/<\/loc><image:image><image:loc>https:\/\/www\.autotechreview\.ca\/assets\/road\/example\.webp<\/image:loc>/);
   writeSearchDiscovery({...options,privateSite:true});
+  assert(!fs.readFileSync(path.join(out,'image-sitemap.xml'),'utf8').includes('/news/example/'));
   assert.equal(fs.existsSync(path.join(out,key+'.txt')),false,'Private site must not expose notification proof');
   assert.equal(fs.readFileSync(path.join(out,'robots.txt'),'utf8'),'User-agent: *\nDisallow: /\n');
   console.log('Search discovery checks passed: stable builds, meaningful changes, watch URLs, escaping, format feeds and private guard.');
