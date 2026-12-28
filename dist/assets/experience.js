@@ -209,7 +209,8 @@
   card.className='shell';
   card.setAttribute('aria-label','Holiday reaction challenge');
   card.innerHTML='<div class="ss-track"><div class="ss-copy"><div class="ss-tag">❄ &nbsp; AutoTech Review &nbsp; / &nbsp; Holiday challenge</div><h2>Beat the lights<span>.</span></h2><p>Tap as soon as the lights turn green. Can you beat 300 ms?</p><div class="ss-board"><div class="ss-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><output aria-live="polite">Ready?</output></div><div class="ss-row"><button class="ss-play">Start challenge</button><button class="ss-share">Challenge a friend ↗</button></div><div class="ss-row ss-foot"><span></span><button class="ss-snow"></button></div></div></div>';
-  (hero.parentElement.querySelector(".press-block") || hero).after(card);
+  // Shared challenge links still open the game; other visits keep the homepage focused.
+  if(location.hash==='#snow-start')hero.after(card);
   const find=s=>card.querySelector(s);
   const play=find('.ss-play'),share=find('.ss-share'),out=find('output'),bestLabel=find('.ss-foot span'),toggle=find('.ss-snow');
   const bestKey='atr-sprint-2026';
@@ -250,13 +251,13 @@
   };
   const layer=document.createElement('div');
   layer.className='atr-flurries';layer.setAttribute('aria-hidden','true');
-  document.body.append(layer);
+  hero.append(layer);
   let snow=read('atr-snow')!=='off'&&!reduced.matches;
   function render(){
-    toggle.textContent=snow?'❄ Turn snow off':'❄ Turn snow on';
+    toggle.textContent=snow?'Turn snow off':'Turn snow on';
     layer.replaceChildren();
     if(!snow)return;
-    for(let i=0;i<(innerWidth<720?45:90);i++){
+    for(let i=0;i<(innerWidth<720?18:40);i++){
       const flake=document.createElement('b'),depth=Math.random();
       flake.style.left=Math.random()*105-4+'%';
       flake.style.width=flake.style.height=2+depth*4+'px';
@@ -266,6 +267,7 @@
       layer.append(flake);
     }
   }
+  if(!card.isConnected){toggle.className='hero-snow';hero.append(toggle);}
   render();
   toggle.onclick=()=>{snow=!snow;save('atr-snow',snow?'on':'off');render()};
   const motion=()=>{if(reduced.matches){snow=false;render()}};
@@ -273,7 +275,7 @@
   function check(){
     if(document.hidden&&state!=='idle')reset('Paused');
     if(today()>'2027-01-03'){
-      clearInterval(clock);clearTimeout(timer);layer.remove();card.remove();
+      clearInterval(clock);clearTimeout(timer);layer.remove();toggle.remove();card.remove();
       reduced.removeEventListener('change',motion);document.removeEventListener('visibilitychange',check);
     }
   }
@@ -421,3 +423,20 @@
   }catch(e){if(e.name!=='AbortError')window.prompt('Copy your pick',text+' '+url)}
  });
 });
+
+;(()=>{
+ // The section takes its light from the video the visitor is looking at.
+ const band=document.querySelector('.latest-band'),lights=band?[...band.querySelectorAll('.ambient img')]:[];
+ if(lights.length<2)return;
+ let on=0,current=lights[0].getAttribute('src');
+ function light(card){
+  const src=card?.querySelector('.card-image img')?.getAttribute('src');
+  if(!src||src===current)return;
+  current=src;const next=lights[1-on];
+  next.onload=()=>{next.classList.add('is-on');lights[on].classList.remove('is-on');on=1-on};
+  next.src=src;
+ }
+ lights[0].classList.add('is-on');
+ for(const type of ['pointerover','focusin'])band.addEventListener(type,e=>light(e.target.closest('.video-card')));
+ band.addEventListener('pointerleave',()=>light(band.querySelector('.video-card')));
+})();

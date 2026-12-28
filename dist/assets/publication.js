@@ -173,13 +173,13 @@
               if(typeof existing.replaceWith==='function'){existing.replaceWith(fresh);cards[cards.indexOf(existing)]=fresh;}
               continue;
             }
-            if(fixedFormat&&v.format!==fixedFormat)continue;
+            if(discovery.dataset?.feedOnly!==undefined||fixedFormat&&v.format!==fixedFormat)continue;
             const node=createCard(v);grid.append(node);cards.push(node);
           }
           addFilterOptions();applyFilters(false);
           document.querySelectorAll('[data-latest-format]').forEach(section=>{
             const strip=section.querySelector('.video-grid');
-            const items=current.filter(v=>v.format===section.dataset.latestFormat).slice(0,Number(section.dataset.limit));
+            const items=current.filter(v=>v.format===section.dataset.latestFormat).slice(Number(section.dataset.skip||0),Number(section.dataset.skip||0)+Number(section.dataset.limit));
             const old=[...strip.querySelectorAll('[data-video]')];
             if(old.length===items.length&&old.every((card,index)=>card.dataset.video===items[index].id&&card.querySelector('h3')?.textContent===titleText(items[index])))return;
             strip.replaceChildren(...items.map(createCard));
