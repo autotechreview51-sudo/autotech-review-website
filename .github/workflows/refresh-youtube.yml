@@ -22,6 +22,9 @@ on:
       - 'data/search-discovery.json'
       - 'scripts/verify-notifications.mjs'
       - 'dist/assets/experience.*'
+      - 'dist/assets/design.css'
+      - 'scripts/car-photos.mjs'
+      - 'scripts/buyer-edition.mjs'
       - 'scripts/search-content.mjs'
       - 'scripts/search-discovery.mjs'
       - 'scripts/vehicle-research.mjs'
@@ -67,6 +70,9 @@ jobs:
           else
             node scripts/update-thumbnails.mjs
           fi
+      - name: Create light card thumbnails
+        continue-on-error: true
+        run: python3 -m venv "$RUNNER_TEMP/py" && "$RUNNER_TEMP/py/bin/pip" install -q pillow && "$RUNNER_TEMP/py/bin/python" scripts/small-thumbnails.py
       - name: Build publication, RSS and sitemaps
         run: node scripts/build-publication.mjs
       - name: Verify research and advertising safeguards
