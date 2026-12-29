@@ -27,5 +27,14 @@
       "Check your stops before you leave",
       "Look up the rate for your planned departure time in the charging network’s app. If you’ll do some charging at home, price those kWh at your home rate. Then compare that total with the price of regular along your route using your car’s actual highway mpg. Winter driving can change how much energy either car uses."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/toyota-prius-plug-in.webp",
+  "caption": "2027 Toyota Prius Plug-in, shown for illustration — not the battery EV in the cost example. Photo: AutoTech Review.",
+  "photoAlt": "White 2027 Toyota Prius Plug-in",
+  "photoWidth": 800,
+  "photoHeight": 409,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2027-toyota-prius-plug-in/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

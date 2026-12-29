@@ -23,5 +23,14 @@
       "Try it while parked",
       "Ask the dealer to demonstrate the function with the phone disconnected, then repeat with Android Auto. Check which profile is active and what happens when you switch drivers. Avoid signing a personal account into a shared demonstration car just to see a menu."
     ]
-  ]
+  ],
+  "photo": "/assets/road/gle-1651.webp",
+  "caption": "Mercedes-Benz GLE 450 cabin, for illustration only — the Gemini feature is not shown. Photo: AutoTech Review.",
+  "photoAlt": "Mercedes-Benz GLE 450 cabin, dashboard and front seats",
+  "photoWidth": 1500,
+  "photoHeight": 844,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2027-mercedes-benz-gle-450/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

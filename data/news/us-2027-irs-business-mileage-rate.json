@@ -28,5 +28,14 @@
       "Compare the rate with your actual car costs",
       "The standard rate is optional, subject to eligibility rules. If you lease a vehicle and use the standard mileage method, the IRS requires that method throughout the lease, including renewals. Track fuel or charging, insurance, maintenance and depreciation to understand your real costs. Confirm your individual tax treatment with a qualified tax professional before changing methods."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/honda-cr-v.webp",
+  "caption": "2027 Honda CR-V Hybrid, illustrative vehicle for business mileage. Photo: AutoTech Review.",
+  "photoAlt": "White 2027 Honda CR-V Hybrid",
+  "photoWidth": 740,
+  "photoHeight": 412,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2027-honda-cr-v/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

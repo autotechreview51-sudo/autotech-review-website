@@ -45,8 +45,25 @@ try{
   assert.equal(article.datePublished,p.published);
   assert.equal(article.citation,p.url);
   assert.equal(article.inLanguage,p.market==='US'?'en-US':'en-CA');
-  assert.equal(article.image,p.photo?origin+p.photo:undefined);
-  assert.equal(page.options.previewImage,p.photo?origin+p.photo:'');
+  const representative=p.photo&&p.photoKind!=='illustration';
+  const social=representative&&p.photoSocial!==false;
+  assert.equal(article.image,representative?origin+p.photo:undefined);
+  assert.equal(page.options.previewImage,social?origin+p.photo:'');
+  const lead=page.body.split('</article>')[0];
+  assert(lead.includes('class="press-photo '),'missing story visual: '+p.slug);
+  if(p.photo){
+   assert(lead.includes('src="'+p.photo+'"'));
+   assert(lead.includes('alt="'+esc(p.photoAlt||p.caption)+'"'));
+   assert(lead.includes(esc(p.caption)));
+   if(p.photoSource) assert(lead.includes('href="'+esc(p.photoSource)+'"'));
+   if(p.photoWidth) assert(lead.includes('width="'+p.photoWidth+'" height="'+p.photoHeight+'"'));
+   if(p.photoKind==='illustration')assert(!article.image&&!page.options.previewImage);
+  }else{
+   const graphic=lead.match(/src="(\/assets\/headlines\/[^"]+\.png)"/);
+   assert(graphic,'missing branded fallback: '+p.slug);
+   assert(fs.existsSync(path.join(out,graphic[1])));
+   assert(lead.includes('verified vehicle photo unavailable'));
+  }
   assert.equal(article.author.name,'AutoTech Review desk');
   assert(page.body.includes('href="'+esc(p.url)+'"'));
   assert(page.body.includes('href="'+esc(p.related)+'"'));
@@ -58,7 +75,10 @@ try{
   assert.deepEqual([...related.matchAll(/class="press-card"[^>]+href="(\/news\/[^"]+)"/g)].map(m=>m[1]),expected.map(slug));
   if(!p.related.startsWith('/news/') && posts.filter(q=>q.related===p.related).indexOf(p)<3)assert(relatedNewsFor(p.related,esc).includes('href="'+slug(p)+'"'));
  }
- assert.deepEqual(newsPhotoEntries(origin),posts.filter(p=>p.photo).map(p=>({url:origin+slug(p),image:origin+p.photo})));
+ assert.deepEqual(newsPhotoEntries(origin),posts.filter(p=>p.photo&&p.photoKind!=='illustration').map(p=>({url:origin+slug(p),image:origin+p.photo})));
+ assert.equal((main.body.match(/class="press-photo (?:news-photo|news-headline-art)"/g)||[]).length,posts.length,'Each feed card must have an image or a labeled graphic');
+ assert.equal((main.body.match(/class="press-photo news-photo"/g)||[]).length,posts.filter(p=>p.photo).length);
+ assert.equal((main.body.match(/class="press-photo news-headline-art"/g)||[]).length,posts.filter(p=>!p.photo).length);
  // Exact freshness boundary, future and invalid dates must not enter a rolling news sitemap.
  const examples=[0,48*3600000-1,48*3600000,48*3600000+1,-1].map(age=>({published:new Date(now-age).toISOString()}));
  examples.push({published:'invalid'});
@@ -72,5 +92,6 @@ try{
  pages.clear();
  newsroom({...opts,privateSite:true,now});
  for(const f of ['news/weekly.xml','news/feed.xml','news/canada.xml','news/us.xml','news-sitemap.xml'])assert(!fs.existsSync(path.join(out,f)));
- console.log('Newsroom checks passed: market hubs, RSS metadata and exact membership, article/source/related links, photo handling, freshness boundary, feed cap and private build.');
+ console.log('Newsroom checks passed: market hubs, RSS metadata and exact membership, article/source/related links, credited photo handling, labeled fallbacks, social permission and illustration exclusions, freshness boundary, feed cap and private build.');
 } finally {fs.rmSync(out,{recursive:true,force:true});}
+

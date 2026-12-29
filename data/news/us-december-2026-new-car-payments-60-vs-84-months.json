@@ -27,5 +27,14 @@
       "Put both quotes side by side",
       "Ask the dealer for 60- and 84-month quotes on the same car with the same out-the-door price, down payment and trade-in. Check the amount financed, annual percentage rate and total of payments on each. If only the longer loan fits, ask for a quote on a less expensive trim over 60 months before committing to two extra years."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/toyota-corolla-cross.webp",
+  "caption": "2026 Toyota Corolla Cross Hybrid, shown for illustration — not a vehicle-specific loan offer. Photo: AutoTech Review.",
+  "photoAlt": "Black 2026 Toyota Corolla Cross Hybrid",
+  "photoWidth": 800,
+  "photoHeight": 479,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2026-toyota-corolla-cross-hybrid/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

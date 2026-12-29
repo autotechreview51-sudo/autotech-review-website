@@ -27,5 +27,14 @@
       "What to check before waiting",
       "Wholesale values fell across all 22 car and truck segments Canadian Black Book tracked for vehicles aged two to eight years in the week ending December 19. That’s a reason to get a second trade-in bid while the first is valid. Compare both against the same replacement vehicle, then ask for the final amount including taxes and fees."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/bmw-x3.webp",
+  "caption": "2026 BMW X3, shown for illustration — not a quoted used-car listing. Photo: AutoTech Review.",
+  "photoAlt": "Black 2026 BMW X3 viewed from the front",
+  "photoWidth": 800,
+  "photoHeight": 468,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2026-bmw-x3/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

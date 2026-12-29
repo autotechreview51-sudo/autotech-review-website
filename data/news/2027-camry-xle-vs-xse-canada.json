@@ -23,5 +23,14 @@
       "Compare like for like",
       "Toyota’s estimated vehicle prices are $49,383 for the XLE AWD and $49,488 for the XSE AWD. Neither includes sales tax. Ask for two quotes with the same deposit, finance term and optional products before comparing payments."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/toyota-camry.webp",
+  "caption": "2026 Toyota Camry XSE from our coverage — 2027 model not pictured. Photo: AutoTech Review.",
+  "photoAlt": "2026 Toyota Camry XSE, front three-quarter view",
+  "photoWidth": 795,
+  "photoHeight": 432,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2026-toyota-camry-xse-awd/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "illustration",
+  "photoSocial": false
 }

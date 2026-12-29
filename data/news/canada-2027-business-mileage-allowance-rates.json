@@ -27,5 +27,14 @@
       "Check both lines of the expense policy",
       "Ask payroll for the January rate and the rate after 5,000 km. If you budget using 77¢ for all 10,000 km in Ontario, you’ll overestimate the allowance by C$300 under the federal schedule. Use only eligible business trips in your estimate."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/toyota-camry.webp",
+  "caption": "2026 Toyota Camry XSE, an illustrative vehicle for business travel. Photo: AutoTech Review.",
+  "photoAlt": "White 2026 Toyota Camry XSE",
+  "photoWidth": 795,
+  "photoHeight": 432,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2026-toyota-camry-xse-awd/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "context",
+  "photoSocial": true
 }

@@ -23,5 +23,14 @@
       "What changes at the charger",
       "Toyota says every 2027 RAV4 plug-in grade gets a NACS port and DC fast charging. Check compatible stations on the drives you take regularly. A connector alone does not tell you which sites you can use. Toyota projected Canadian hybrid arrivals in late 2026 and plug-ins in early 2027. Confirm local stock with the dealer."
     ]
-  ]
+  ],
+  "photo": "/assets/cars/toyota-rav4.webp",
+  "caption": "2026 Toyota RAV4 from our coverage — 2027 model not pictured. Image: AutoTech Review.",
+  "photoAlt": "Red 2026 Toyota RAV4, front three-quarter view",
+  "photoWidth": 724,
+  "photoHeight": 415,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2026-toyota-rav4/",
+  "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
+  "photoKind": "illustration",
+  "photoSocial": false
 }

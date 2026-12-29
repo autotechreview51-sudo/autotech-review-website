@@ -340,3 +340,11 @@ body{background:var(--paper);color:var(--ink)}
 .press-story .atr-jump summary{cursor:pointer;padding:14px 0;font-weight:700}
 .press-story .atr-jump{border-block:1px solid #aaa;margin:20px 0}
 .atr-channel>*{min-width:0}
+
+
+/* News cards share a consistent photo frame while full stories retain the original image proportions. */
+.press-card .press-photo img{aspect-ratio:16/9;object-fit:cover;object-position:center}
+.press-card .news-headline-art img{object-fit:contain;background:#0c1522}
+.press-story .press-photo.news-photo img{height:auto;object-fit:contain}
+.press-card .press-photo figcaption{font-size:12px;margin:6px 0 12px}
+.press-story .press-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
