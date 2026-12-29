@@ -8,6 +8,7 @@ return `<div class="experience-home">
 <form class="model-search drive-search" role="search" action="/reviews/" method="get"><label class="model-field"><span class="sr-only">Search reviews by model or feature</span><input type="search" name="q" maxlength="120" placeholder="Try RAV4 or hybrid" required></label><button type="submit">Search</button></form></div>
 <div class="hero-new" data-latest-format="long" data-limit="1"><h2 class="sr-only">Newest review</h2>${grid(longs.slice(0,1))}</div></div>
 </section>
+<a class="rush-link shell" href="/play/garage/"><span><small>FREE 3D RACING GAME</small><strong>Toronto Rush 3D</strong>Race through Toronto, escape police, build your garage and challenge friends.</span><img src="/play/garage/cover.webp" width="320" height="180" alt="Copper sports car racing along the Toronto waterfront" loading="lazy"><b>Play 3D now →</b></a>
 <div class="shell brief" aria-label="Featured stories" role="region"><div class="brief-slots">
 <a href="/news/">Latest news →</a><a href="/rankings/2026/suvs/" hidden><b>Top 5</b>Which family SUV wins for everyday driving?</a>
 <a href="${href(longs[0])}" hidden><b>New review</b>${esc(longs[0].title)}</a></div>
@@ -58,8 +59,6 @@ ${newsShelf(esc,false)}
 <p>Use the final purchase price before down payment and trade. Assumes monthly payments, annual rate divided by 12 and no balloon payment. Estimates only. No market price rating.</p><a href="/tools/buy-now-or-wait/">Compare the cost of waiting →</a></dialog>
 
 <section class="shell section research-home">${researchShelf}<a class="text-link" href="/research-scores/">Explore Research Scores</a></section>
-<a class="rush-link shell" href="/play/rush/"><span><small>ARCADE &nbsp; / &nbsp; DAILY SPRINT</small><strong>Toronto Rush</strong>35 seconds. Three lanes. Can your friends beat your score?</span>
-<svg viewBox="0 0 320 130" width="320" height="130" aria-hidden="true"><path fill="#0a1023" d="M0 95V50h21v12h12V28h24v36h38V39h25v18h21V20h26v40h30V35h18v35h60V45h45v85H0Z"/><path fill="#a6eaff" d="M75 0l3 35 8 4-7 5 5 41H65l7-41-8-5 8-4Z"/><path fill="#333652" d="M113 78h94l113 52H0Z"/><path stroke="#a1ecff" stroke-width="4" d="M114 79L4 130m202-51 110 51"/><path fill="#030817" stroke="#9ce4fc" d="M101 117v-24l12-7 14-19q33-6 66 0l14 19 12 7v24h-18v-6h-82v6Z"/><path fill="#394d6d" d="M120 85l10-15h60l10 15Z"/><path stroke="#ff355d" stroke-width="5" d="M106 95l37 4h34l37-4"/></svg><b>Race now →</b></a>
 <section class="short-band"><div class="shell section">${sectionTitle('','Shorts','/shorts/','Watch all Shorts')}<div data-latest-format="short" data-limit="4">${grid(shorts.slice(0,4),'short-grid')}</div></div></section>
 
 <section class="partner-band"><svg class="lug" viewBox="0 0 400 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M200 0a200 200 0 1 1 0 400a200 200 0 1 1 0-400zm0 47.6a152.4 152.4 0 1 0 0 304.8a152.4 152.4 0 1 0 0-304.8z"/><g fill="currentColor"><circle cx="200" cy="119" r="23.8"/><circle cx="277" cy="175" r="23.8"/><circle cx="247.6" cy="265.5" r="23.8"/><circle cx="152.4" cy="265.5" r="23.8"/><circle cx="123" cy="175" r="23.8"/></g></svg>

@@ -156,7 +156,8 @@ const startLinks=[
  ['/rankings/2026/','Top 5 cars by category','Compare 18 Canadian shortlists'],
  ['/tools/buy-now-or-wait/','Buy now or wait?','Check how much a price drop would need to save you'],
  ['/news/','Latest car news','Canada and U.S. prices, incentives and updates'],
- ['/play/rush/','Toronto Rush','Challenge a friend in 35 seconds'],
+ ['/play/garage/','Toronto Rush 3D','Race Toronto, escape police and share your ghost'],
+ ['/play/rush/','Toronto Rush Classic','Challenge a friend in 35 seconds'],
  ['/follow/','Get updates','Choose the feed you want to follow']
 ];
 if(longs.length)startLinks.splice(1,0,[href(longs[0]),'Watch the latest review',longs[0].title]);
