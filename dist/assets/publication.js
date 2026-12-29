@@ -438,7 +438,7 @@
    ctx.fillStyle='#fa375e';ctx.fillRect(76,244,15,48);
    ctx.fillStyle='white';ctx.font='bold 46px sans-serif';ctx.fillText('AutoTech Review',111,284);
    ctx.fillStyle='#aedfff';ctx.font='bold 32px sans-serif';
-   ctx.fillText(isNews?'CAR NEWS  /  '+(published?.textContent||''):picks.length?'CANADA  /  2026':'BUYER GUIDE',76,392);
+   ctx.fillText(isNews?'CAR NEWS  /  '+(published?.textContent||''):picks.length?'CANADA  /  '+url.pathname.split('/')[2]:'BUYER GUIDE',76,392);
    function block(str,y,maxHeight,start){
     let size=start,lines;
     do{
@@ -468,16 +468,20 @@
    ctx.fillStyle='#ff4567';ctx.fillRect(76,1500,920,6);
    ctx.font='bold 46px sans-serif';ctx.fillStyle='#fff';ctx.fillText('autotechreview.ca',76,1590);
    const link=document.createElement('a');
-   link.href=canvas.toDataURL('image/png');link.download='autotech-'+url.pathname.split('/').filter(Boolean).pop()+'.png';link.click();
+   link.href=canvas.toDataURL('image/png');link.download='autotech-'+url.pathname.split('/').filter(Boolean).pop()+'.png';link.click();document.dispatchEvent(new CustomEvent('atr-action',{detail:'save_story_card'}));
    status.textContent='Add the PNG to your Story, then paste the copied URL into a link sticker.';
   }catch{status.textContent='Image export unavailable. Use the share button instead.'}
  });
+ const source=document.createElement('select');
+ source.setAttribute('aria-label','Where will you share this link?');
+ for(const [value,label] of [['reader','Share anywhere'],['instagram','Instagram'],['facebook','Facebook'],['youtube','YouTube']])source.add(new Option(label,value));
+ box.append(source);
  action('Copy Story link',async()=>{
   const target=new URL(url.href);
-  target.searchParams.set('utm_source','reader');
-  target.searchParams.set('utm_medium','social');
+  target.searchParams.set('utm_source',source.value);
+  target.searchParams.set('utm_medium',source.value==='youtube'?'video':'social');
   target.searchParams.set('utm_campaign','story_'+url.pathname.split('/')[1]);
-  try{await navigator.clipboard.writeText(target.href);status.textContent='Copied for your Story link sticker.'}
+  try{await navigator.clipboard.writeText(target.href);document.dispatchEvent(new CustomEvent('atr-action',{detail:'copy_story_link'}));status.textContent='Copied for your Story link sticker.'}
   catch{status.textContent=target.href}
  });
  box.append(status);button.after(box);

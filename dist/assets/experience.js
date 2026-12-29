@@ -331,7 +331,7 @@
  const render=()=>{
    const garage=$('[data-ed-garage]');
    if(garage){
-     garage.textContent=state.saved.length?'':'Save models from the 2026 rankings to compare your shortlist here.';
+     garage.textContent=state.saved.length?'':'Save models from the rankings to compare your shortlist here.';
      state.saved.forEach(([n,t])=>row(garage,n,()=>state.saved=state.saved.filter(([x])=>x!==n),t));
    }
    const alerts=$('[data-ed-alerts]');
@@ -403,9 +403,20 @@
  gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
  gtag('js',new Date());
  let ref='';try{ref=new URL(document.referrer).origin}catch{}
- gtag('config',ga,{allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:ref});
+ const tags=new URLSearchParams(location.search),campaign={};
+ const source=tags.get('utm_source'),medium=tags.get('utm_medium'),name=tags.get('utm_campaign');
+ if(['instagram','facebook','youtube','reader'].includes(source)&&['social','video'].includes(medium)&&['story_news','story_rankings','story_start'].includes(name)){
+   Object.assign(campaign,{campaign_source:source,campaign_medium:medium,campaign_name:name});
+ }
+ gtag('config',ga,{...campaign,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+location.pathname,page_referrer:ref});
  document.head.append(tag);
- document.addEventListener('atr-action',e=>{if(['save_vehicle','watch_price'].includes(e.detail))gtag('event',e.detail)});
+ document.addEventListener('atr-action',e=>{if(['save_vehicle','watch_price','copy_story_link','save_story_card','compare_five_year_costs'].includes(e.detail))gtag('event',e.detail)});
+ document.addEventListener('click',e=>{
+   const a=e.target.closest?.('a');
+   if(a?.pathname==='/follow/weekly/')gtag('event','weekly_open');
+   if(a?.protocol==='mailto:'&&location.pathname==='/follow/weekly/')gtag('event','invitation_request_click');
+   if(a?.pathname?.startsWith('/rankings/')&&location.pathname.startsWith('/news/'))gtag('event','news_to_rankings');
+ });
  document.querySelector('#quote-check')?.addEventListener('atr-quote',()=>gtag('event','calculate_loan'));
  document.querySelector('#ed-pay')?.addEventListener('submit',()=>gtag('event','calculate_hybrid'));
  document.querySelector('#ed-region')?.addEventListener('change',()=>gtag('event','filter_rebates'));
@@ -439,4 +450,22 @@
  lights[0].classList.add('is-on');
  for(const type of ['pointerover','focusin'])band.addEventListener(type,e=>light(e.target.closest('.video-card')));
  band.addEventListener('pointerleave',()=>light(band.querySelector('.video-card')));
+})();
+
+;(()=>{
+ const form=document.getElementById('compare-five');
+ if(!form)return;
+ const result=form.querySelector('output');
+ const cad=cents=>(cents/100).toLocaleString('en-CA',{style:'currency',currency:'CAD'});
+ form.oninput=()=>{result.textContent=''};
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!form.reportValidity())return;
+  const [a,b]=[0,1].map(i=>{
+   const [price,interest,annual,resale]=[0,1,2,3].map(j=>Math.round(form.elements['q'+i+j].valueAsNumber*100));
+   return price+interest+5*annual-resale;
+  });
+  result.textContent=(a===b?'Same estimated cost.':'Offer '+(a<b?'A':'B')+' saves '+cad(Math.abs(a-b))+' over five years.')+' A totals '+cad(a)+'. B totals '+cad(b)+'. All amounts in CAD.';
+  document.dispatchEvent(new CustomEvent('atr-action',{detail:'compare_five_year_costs'}));
+ };
 })();

@@ -348,3 +348,14 @@ body{background:var(--paper);color:var(--ink)}
 .press-story .press-photo.news-photo img{height:auto;object-fit:contain}
 .press-card .press-photo figcaption{font-size:12px;margin:6px 0 12px}
 .press-story .press-photo figcaption a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+a.atr-next27{display:inline-flex;align-items:center;min-height:44px;margin:12px 0;padding:10px 16px;border-radius:13px;background:#dff4ff;color:#133855;font-size:1rem;font-weight:700;line-height:1.4;text-decoration:none;max-width:100%;box-sizing:border-box}
+a.atr-next27:hover,a.atr-next27:focus-visible{background:#b5e7ff;text-decoration:underline}
+.atr-quotes{scroll-margin-top:100px}
+.atr-quotes>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.atr-quotes fieldset{min-width:0;padding:14px;border:1px solid #8796aa80;border-radius:14px}
+.atr-quotes legend{font-weight:750;padding:0 8px}
+.atr-quotes fieldset input{box-sizing:border-box;width:100%;min-width:0;font-size:16px}
+.atr-quotes output:not(:empty){display:block;padding:16px;margin-top:12px;border-left:4px solid #38bdf8;line-height:1.6}
+.atr-export select{background:#f2f7fc;color:#12324c;max-width:100%;font:inherit;padding:8px;border:1px solid #839cb4;border-radius:10px}
+.ed-head .pick-photo{margin:16px 0}.ed-head .pick-photo img{max-width:600px;margin:auto}.ed-head .pick-photo figcaption{font-size:13px}

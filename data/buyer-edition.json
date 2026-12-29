@@ -25,7 +25,7 @@
     "24": "https://www.honda.ca/special-offers",
     "25": "https://www.kia.ca/en/about-kia/news/Kia-Canada-announces-pricing-for-the-completely-redesigned-next-generation-2027-Seltos",
     "26": "https://tc.canada.ca/en/road-transportation/innovative-technologies/electric-vehicles/electric-vehicle-affordability-program/vehicle-list",
-    "27": "https://en.media.mazda.ca/2026-12-15-2027-Mazda-CX-30-Pricing-and-Packaging",
+    "27": "https://en.media.mazda.ca/2026-12-15-C-O-R-R-E-C-T-I-O-N-Mazda-Canada-Inc",
     "28": "https://media.toyota.ca/en/releases/2026/2027-toyota-rav4-builds-on-a-fully-electrified-formula-with-new-.html",
     "29": "https://www.quebec.ca/en/transports/electric-transportation/financial-assistance-electric-vehicle/new-vehicle/amount-financial-assistance",
     "30": "https://yukon.ca/en/driving-and-transportation/clean-energy-rebates/apply-rebate-new-zero-emission-vehicle"
@@ -54,6 +54,12 @@
       2026,
       37500,
       11
+    ],
+    [
+      "Mazda CX-30 GX",
+      2027,
+      29900,
+      27
     ],
     [
       "Mazda CX-5 GX AWD",
