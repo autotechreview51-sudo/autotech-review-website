@@ -369,3 +369,56 @@ body{
 
 #go-board[hidden]{display:none}
 #go-daily[hidden]{display:none}
+
+/* Toronto Rush */
+.barspace{width:38px}
+#s-home{background:linear-gradient(165deg,#131c2c 0%,#0a0e16 48%,#0d111b);padding:env(safe-area-inset-top) 15px 24px}
+#s-home>*{flex-shrink:0}
+#s-home .topbar{padding:11px 2px}
+#s-home .brandline{display:flex;flex-direction:row;gap:5px;align-items:baseline}
+#s-home .brandline span{color:#ff974b;font-size:13px}
+#s-home .streakbar{background:transparent;border:0;border-top:1px solid #ffffff17;border-radius:0;padding:8px 0 12px;margin:0}
+#s-home .flame{display:none}
+#sprint-cover{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;background:linear-gradient(180deg,#06102944,transparent 25%,transparent 50%,#070c16f5 100%),url(cover.webp) center/cover;border-radius:16px 16px 0 0;box-shadow:inset 0 0 0 1px #fff2;aspect-ratio:1.46;padding:13px 15px 12px}
+#sprint-cover small,#stage-where{font:800 10px var(--f);letter-spacing:.15em}
+#sprint-cover small{background:#0a0e18df;border-left:3px solid #ff7622;padding:6px 9px}
+#stage-title{display:block;font:italic 1000 clamp(21px,8vw,35px)/1 var(--f);text-transform:uppercase;letter-spacing:-.035em;text-shadow:0 2px 10px #0009}
+#stage-where{color:#ffbc81}
+#s-home .playnow{position:relative;border-radius:0 0 14px 14px;padding:13px 16px;display:flex;align-items:center;gap:10px;margin:0;min-height:60px;background:linear-gradient(115deg,#ff671b,#ffa54c);box-shadow:0 7px 22px #ff7a2814}
+.playnow b{font-size:clamp(18px,5.7vw,24px);font-style:italic;font-weight:950;letter-spacing:-.025em}
+.playnow i{margin-left:auto;letter-spacing:-4px;font-size:22px;padding-right:4px}
+.playnow span{font-size:12px}
+#race-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:44px;padding:7px 1px;font-size:13px;color:#c9d1e4}
+#stage-detail{margin-right:auto}
+#stage-detail:before{display:inline-block;content:'';border-radius:50%;width:7px;height:7px;background:#48eaff;box-shadow:0 0 9px #4efaff;margin-right:7px}
+#race-actions button{padding:9px;font-size:12px;width:auto;color:#77e9ff}
+#share-note:empty{display:none}
+#s-home .modes{display:grid;grid-template-columns:1fr 1fr;gap:9px;flex:none;margin:0 0 9px}
+#s-home .mode{background:linear-gradient(120deg,#1e2c45,#101824);padding:14px 12px;border-radius:12px;border:1px solid #ffffff1f}
+#s-home .mode-garage{background:linear-gradient(120deg,#183439,#101a21)}
+#s-home .mode p{display:none}
+#s-home .mode h2{font:italic 900 clamp(13px,4vw,17px)/1.1 var(--f)}
+#s-home .mode-foot{font-size:10px;color:#b6c4da}
+#s-home .chasecard{margin:0 0 9px;width:100%;border-radius:12px;background:linear-gradient(100deg,#3a1824,#171522 50%,#112754);padding:12px 14px}
+#s-home .chasecard b{font-size:16px;font-style:italic}
+#s-home .hero{padding:36px 14px 13px;border-radius:12px}
+#s-home .hero h2{font-size:22px}
+#s-home .hero p{margin-bottom:9px}
+#how-rush{color:#c9d1e4;font-size:14px}#how-rush summary,#extras summary{padding:12px 5px;font-weight:750;font-size:14px;cursor:pointer}
+#surge,#velocity,#count-in,#pop,#searchlight{pointer-events:none;position:absolute}
+#surge{top:calc(84px + env(safe-area-inset-top));left:14px;right:14px;text-shadow:0 1px 3px #000;font:800 12px var(--f);font-variant-numeric:tabular-nums;border-radius:8px;overflow:hidden;background:#08111ee0}
+#pace{display:flex;justify-content:space-between;align-items:center;padding:5px 10px}
+#pace span{color:#69efff}#score{color:#ffd8a1}
+#charge{position:relative;background:#131d30;text-align:center;border-top:1px solid #ffffff25}
+#charge b{position:relative;display:block;letter-spacing:.1em;font:800 10px/17px var(--f)}
+#charge i{position:absolute;inset:0 auto 0 0;width:var(--fill);background:linear-gradient(90deg,#c33702,#ff832c);transform:skewX(-12deg)}
+#charge.active i{background:linear-gradient(90deg,#006d82,#03c8de)}
+#pop,#pop.tip{top:max(21%,calc(137px + env(safe-area-inset-top)));font-size:clamp(16px,5vw,23px);text-shadow:0 2px 6px black,0 0 15px #000}
+#count-in{inset:27% 0 auto;text-align:center;font:italic 950 100px/1 var(--f);color:white;text-shadow:0 3px 0 #ff6100,0 0 32px #ff7137}
+#velocity{inset:0;box-shadow:inset 0 0 45px #23edff66;mask-image:radial-gradient(ellipse,transparent 54%,black 90%);background:repeating-conic-gradient(from 26deg at 50% 49%,transparent 0deg 5deg,#a1f7ff55 5.15deg,transparent 5.5deg 12deg);animation:streaks .42s ease-out infinite}
+@keyframes streaks{0%{opacity:.24;transform:scale(.93)}100%{opacity:.86;transform:scale(1.13)}}
+#searchlight{inset:0;z-index:1;background:radial-gradient(ellipse 26% 21% at var(--x) 65%,#fff4be5c,transparent),linear-gradient(#f5faff20,#fffcbb42);clip-path:polygon(47% 0,52% 0,calc(var(--x) + 23%) 78%,calc(var(--x) - 23%) 78%)}
+#overtime{text-align:center}#overtime small{font-weight:800;letter-spacing:2px;color:#ff8f45}#overtime h1{margin-top:10px}#overtime p{color:#c8ccd8;font-size:15px}
+#rush-end .three:has(#e-clip[hidden]){grid-template-columns:1.5fr 1fr}#e-share{color:#7eecff;border-color:#56cde966}#e-msg input,#share-note input{width:100%}
+@media(prefers-reduced-motion:reduce){#velocity{animation:none;opacity:.4}}
+@media(max-height:530px){#surge{top:65px}#pace{padding:2px 8px}#pop,#pop.tip{top:106px;font-size:15px}#count-in{font-size:60px}#brake,#boost{width:60px;height:60px}}

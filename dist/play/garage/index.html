@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0d16">
-<meta name="description" content="AutoTech Garage — a daily car puzzle, an endless Toronto expressway run, and a garage to build. From AutoTech Review.">
+<meta name="description" content="AutoTech Garage — race a 60-second Toronto sprint, share your ghost and build your garage. From AutoTech Review.">
 <title>AutoTech Garage</title>
+<link rel="icon" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -42,6 +43,14 @@
     <button class="chalcard home" id="chal" hidden><b></b><span>A friend set this distance. Race the same road.</span></button>
     <p class="note saver" id="saver" hidden></p>
 
+    <div id="sprint-cover"><small id="stage-sub"></small><div><b id="stage-title"></b><span id="stage-where"></span></div></div>
+    <div id="race-actions"><span id="stage-detail"></span><button class="ghost" id="leave-race" hidden>Weekly sprint</button><button class="ghost" id="ghost-copy" hidden>Share best</button><span id="share-note" role="status"></span></div>
+    <details id="how-rush"><summary>How to play</summary>
+      <p>Tap either side to change lanes. Brake and steer together to drift. Pass close to traffic to fill Nitro, then tap it for speed.</p>
+      <p>Near misses add 10% adrenaline, drifts 15%, clean landings 20%, squeezing between cars 25% and escaping police 30%. Fill it to earn 5× points for eight seconds. A hit uses up the boost to protect one life.</p>
+      <p>Beat the cyan ghost on distance. Share Ghost sends your run to a friend. Share Best sends your best run this week. Everyone gets the same GT. Quick Drive uses your own cars and upgrades.</p>
+    </details>
+    <details id="extras"><summary>Rewards &amp; next unlock</summary></details>
     <button class="hero" id="go-career">
       <span class="hero-tag">CAREER</span>
       <h2>Five Lug Motors</h2>
@@ -49,7 +58,7 @@
       <b class="hero-go" id="career-go">Start the career</b>
     </button>
 
-    <button class="chasecard" id="go-chase"><b>POLICE CHASE</b><span>Downtown · three wanted stars. Lose them.</span></button>
+    <button class="chasecard" id="go-chase"><b>POLICE CHASE</b><span>Downtown · five heat levels · lose the patrol</span></button>
 
     <div class="modes">
       <button class="mode mode-daily" id="go-daily" hidden>
@@ -144,6 +153,8 @@
         <div><b id="h-lives">●●●</b><small id="h-lab">LIVES</small></div>
         <i id="h-nitro"></i>
       </div>
+      <div id="surge" hidden><div id="pace"><b id="clock"></b><span id="gap"></span><strong id="score"></strong></div><div id="charge"><i></i><b id="rush-level"></b></div></div>
+      <div id="velocity" hidden></div><div id="count-in" hidden></div>
       <div id="pop" role="status"></div>
       <button id="brake" hidden aria-label="Brake">BRAKE</button>
       <button id="boost" hidden aria-label="Nitro">NITRO<small id="boost-n">○○○</small></button>
@@ -157,6 +168,10 @@
         <button class="primary" id="rush-go">DRIVE</button>
       </div>
 
+      <div class="sheetbox" id="overtime" hidden>
+        <small>SPRINT COMPLETE</small><h1 id="final-m"></h1><p id="risk-info"></p>
+        <button class="primary" id="bank"></button><button class="ghost" id="double"></button>
+      </div>
       <div class="sheetbox end" id="rush-end" hidden>
         <small id="e-top">RUN OVER</small>
         <h1 id="e-dist">0 m</h1>
@@ -216,7 +231,7 @@
       <button id="d-hb" aria-label="Handbrake, to drift">DRIFT</button>
       <button id="d-brkb" aria-label="Brake"><span>BRAKE</span></button><button id="d-gasb" aria-label="Gas"><span>GAS</span></button>
       <button id="d-endtest" hidden>PULL OVER</button>
-      <button id="d-turnl" class="turn" hidden>↰ TURN</button><button id="d-turnr" class="turn" hidden>TURN ↱</button><i id="d-copl" class="cop"></i><i id="d-copr" class="cop"></i><i id="d-copb" class="cop"></i><div id="d-fade"></div>
+      <button id="d-turnl" class="turn" hidden>↰ TURN</button><button id="d-turnr" class="turn" hidden>TURN ↱</button><i id="d-copl" class="cop"></i><i id="d-copr" class="cop"></i><i id="d-copb" class="cop"></i><div id="searchlight" hidden></div><div id="d-fade"></div>
       <div class="sheetbox" id="d-pause" hidden><h1>Paused</h1><button class="primary" id="d-resume">RESUME</button><div id="d-opts"></div><button class="ghost" id="d-quit">GIVE UP</button></div>
     </div>
   </section>
@@ -224,7 +239,7 @@
 
   <!-- ============ LEADERBOARD ============ -->
   <section class="screen" id="s-board">
-    <header class="topbar"><button class="iconbtn" data-back aria-label="Back">←</button><div class="brandline"><b>LEADERBOARD</b><span>DAILY RUSH</span></div><div style="width:38px"></div></header>
+    <header class="topbar"><button class="iconbtn" data-back aria-label="Back">←</button><div class="brandline"><b>LEADERBOARD</b><span>DAILY RUSH</span></div><div class="barspace"></div></header>
     <div class="paints boardme"><div><small>YOUR NAME ON THE BOARD</small><b id="board-name"></b></div><button class="ghost" id="board-join">JOIN</button><button class="ghost" id="board-roll">NEW NAME</button></div>
     <p class="note">Names are picked for you. Joining sends only that name and your Daily Rush distance.</p>
     <div class="chips" id="board-tabs"><button class="chip on" data-r="day">TODAY</button><button class="chip" data-r="week">THIS WEEK</button></div>
@@ -236,7 +251,7 @@
     <header class="topbar">
       <button class="iconbtn" data-back aria-label="Back">←</button>
       <div class="brandline"><b>GARAGE</b><span><b id="g-credits">0</b> CREDITS</span></div>
-      <div style="width:38px"></div>
+      <div class="barspace"></div>
     </header>
     <div class="garagelist" id="garagelist"></div>
   </section>
@@ -246,7 +261,7 @@
     <header class="topbar">
       <button class="iconbtn" data-back aria-label="Back">←</button>
       <div class="brandline"><b>YOUR RECORD</b><span>ALL TIME</span></div>
-      <div style="width:38px"></div>
+      <div class="barspace"></div>
     </header>
     <div class="statswrap" id="statswrap"></div>
   </section>
@@ -258,6 +273,7 @@
 <script src="audio.js"></script>
 <script src="game.js"></script>
 <script src="meta.js"></script>
+<script src="sprint.js"></script>
 <script src="rush.js"></script>
 <script src="drive.js"></script>
 <script src="thumbs.js"></script>
@@ -266,11 +282,6 @@
 <script src="career.js"></script>
 <script src="boot.js"></script>
 <script src="hooks.js"></script>
-<script>
-/* Offline + "Add to Home Screen". Skipped on file:// where it cannot register. */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
-</script>
+
 </body>
 </html>

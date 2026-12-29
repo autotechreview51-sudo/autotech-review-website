@@ -1,8 +1,8 @@
 /* AutoTech Garage — offline cache.
    Bump CACHE whenever you change any file, or returning players keep the old build. */
-const CACHE = 'atg-v23';
+const CACHE = 'atg-v24-gt';
 const FILES = [
-  './', './index.html', './styles.css', './sponsors.js', './content.js', './game.js', './audio.js', './meta.js', './rush.js', './drive.js', './thumbs.js', './look.js', './crews.js', './career.js', './boot.js','./hooks.js', './rush3d.js',
+  './', './index.html', './styles.css', './sprint.js', './cover.webp', './icon-maskable-512.png', './sponsors.js', './content.js', './game.js', './audio.js', './meta.js', './rush.js', './drive.js', './thumbs.js', './look.js', './crews.js', './career.js', './boot.js','./hooks.js', './rush3d.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 
@@ -13,21 +13,21 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => /^atg-v[0-9]+(-gt)?$/.test(k) && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
 
 /* Network first so a new build reaches players, cache as the offline fallback. */
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
-        const copy = res.clone();
+        if(!res.ok) return res; const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy)).catch(() => {});
         return res;
       })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
+      .catch(() => caches.open(CACHE).then(async c => (await c.match(e.request,{ignoreSearch:true})) || (e.request.mode==='navigate'?c.match('./index.html'):Response.error())))
   );
 });

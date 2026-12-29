@@ -5,6 +5,7 @@ const num = n => Math.round(n).toLocaleString('en-CA');
 
 /* ---- modes and routes: lvl = player level that unlocks them ---- */
 const MODES = {
+  sprint:{ name:'SPRINT', lvl:1, text:'60 seconds in the Rush GT. Dodge traffic, beat the cyan ghost and share your run. Brake and steer to drift.' },
   endless:{ name:'ENDLESS', lvl:1, text:'Three lives. How far can you go?' },
   daily:  { name:'DAILY',   lvl:1, text:'Same road, weather and traffic order for everyone. Three tries a day, stock setup.' },
   time:   { name:'TIME ATTACK', lvl:2, text:'No lives. Each gate adds seconds, each hit costs four.' },
