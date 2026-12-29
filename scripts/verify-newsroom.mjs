@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {newsroom,freshNews,relatedNewsFor,newsPhotoEntries} from './newsroom.mjs';
+import {weeklyDigest,newsroom,freshNews,relatedNewsFor,newsPhotoEntries} from './newsroom.mjs';
 import os from 'node:os';
 import path from 'node:path';
 const out=fs.mkdtempSync(path.join(os.tmpdir(),'autotech-news-'));
@@ -40,6 +40,8 @@ try{
  assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),freshNews(posts,now).map(p=>origin+slug(p)));
  for(const p of posts){
   const page=pages.get(slug(p)),article=page.options.schema[0];
+  assert(page.body.includes('class="atr-decision"'));
+  assert(page.body.includes('href="#part-1"')&&page.body.includes('id="part-1"'));
   assert.equal(article.datePublished,p.published);
   assert.equal(article.citation,p.url);
   assert.equal(article.inLanguage,p.market==='US'?'en-US':'en-CA');
@@ -62,9 +64,13 @@ try{
  examples.push({published:'invalid'});
  assert.deepEqual(freshNews(examples,now),examples.slice(0,2));
  assert.equal(freshNews(Array(1010).fill(examples[0]),now).length,1000);
+ assert(read('news/weekly.xml').includes('AutoTech Weekly'));
+ const sample=[{...posts[0],title:'A & B',published:'2026-12-28T04:59:00Z'}];
+ assert(!weeklyDigest(sample,Date.parse('2026-12-28T04:59:59Z'),origin,esc).includes('<item>'));
+ assert(weeklyDigest(sample,Date.parse('2026-12-28T05:00:00Z'),origin,esc).includes('autotech-week-2026-12-21'));
  // Existing protected publication behavior.
  pages.clear();
  newsroom({...opts,privateSite:true,now});
- for(const f of ['news/feed.xml','news/canada.xml','news/us.xml','news-sitemap.xml'])assert(!fs.existsSync(path.join(out,f)));
+ for(const f of ['news/weekly.xml','news/feed.xml','news/canada.xml','news/us.xml','news-sitemap.xml'])assert(!fs.existsSync(path.join(out,f)));
  console.log('Newsroom checks passed: market hubs, RSS metadata and exact membership, article/source/related links, photo handling, freshness boundary, feed cap and private build.');
 } finally {fs.rmSync(out,{recursive:true,force:true});}

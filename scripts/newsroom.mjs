@@ -26,6 +26,7 @@ const posts = fs.readdirSync(folder).filter(f=>f.endsWith('.json')).map(file=>{
   if(!Number.isFinite(Date.parse(p.published))||!Number.isFinite(Date.parse(p.announced))||p.announced>p.published.slice(0,10)||Date.parse(p.published)>Date.now())invalid();
   if(!Array.isArray(p.sections)||p.sections.length<2||!p.sections.every(s=>Array.isArray(s)&&s.length===2&&s.every(t=>typeof t==='string'&&t.trim())))invalid();
   if(p.photo&&(!/^\/assets\/road\/[a-z0-9-]+\.webp$/.test(p.photo)||typeof p.caption!=='string'||!p.caption.trim()||!fs.existsSync(new URL('../dist'+p.photo,import.meta.url))))invalid();
+  if(p.takeaway!==undefined&&(typeof p.takeaway!=='string'||!p.takeaway.trim()))invalid();
   return p;
 }).sort((a,b)=>Date.parse(b.published)-Date.parse(a.published));
 if (new Set(posts.map(p=>p.title.toLowerCase())).size!==posts.length) throw Error('Duplicate news title');
@@ -45,6 +46,42 @@ const reference={
  '2027-camry-xle-vs-xse-canada':['1tx4EhDBoxY','2026 Camry XSE'],
  '2027-rav4-canada-price-charging':['QqwMlNI5iQQ','2026 Corolla Cross and RAV4']
 };
+const readerChecks={
+  "2027-cadillac-lyriq-onstar-ai-us-rollout": "Ask the dealer to show OnStar AI working on the LYRIQ you’ll take home before you add a paid plan.",
+  "2027-camry-xle-vs-xse-canada": "Price winter tires for both trims. A difference of more than C$105 could change which Camry costs less.",
+  "2027-civic-sport-l-vs-hybrid-canada": "Keeping the Civic for three years? At 9,000 km a year, the hybrid would save about C$864 in fuel at C$1.60/L. That leaves C$436 of the price gap.",
+  "2027-geely-e5-canada-test-drive-dates": "If your lease is ending, ask for a confirmed delivery date before giving up your backup car.",
+  "2027-mini-countryman-canada-boxing-week-credit-december-2026": "Ask for the handover date in writing. A deposit alone won’t secure the Boxing Week credit.",
+  "2027-rav4-canada-price-charging": "If C$40,000 is your ceiling, Toyota’s estimate for the LE already puts you C$2,538 over budget before tax.",
+  "android-auto-gemini-personal-intelligence": "Unplug your phone and disconnect wireless Android Auto. Can the car still do the task you’re paying extra for?",
+  "canada-2027-business-mileage-allowance-rates": "Ask payroll which rate applies after 5,000 business kilometres. Using the first rate all year could inflate your estimate.",
+  "canada-used-car-asking-prices-trade-in-december-2026": "Subtract the trade-in offer from the replacement price on each quote. A cheaper listing can still leave you paying more.",
+  "us-december-2026-new-car-payments-60-vs-84-months": "Multiply each monthly payment by the number of payments. Compare those totals before accepting two extra years of debt.",
+  "us-gas-prices-vs-public-ev-charging-december-2026": "Check your charging stops. In this example, above about US$0.447 per kWh the gas car costs less to fuel."
+};
+function decision(p,esc){
+ const check=p.takeaway||readerChecks[p.slug];
+ return `<aside class="atr-decision"><strong>${check?'What to check today':'Your next step'}</strong>${check?esc(check):''}<a href="${esc(p.related)}">${esc(p.cta)} →</a></aside>`;
+}
+// Monday through Sunday in Toronto. One stable RSS item per completed week.
+export function weeklyDigest(items,now,origin,esc){
+ const day=t=>new Date(new Date(t).toLocaleDateString('sv-SE',{timeZone:'America/Toronto'})+'T00:00:00Z');
+ const monday=t=>{const d=day(t);d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)};
+ const current=monday(now),groups=new Map();
+ for(const p of items){
+  const key=monday(p.published);
+  if(key>=current)continue;
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(p);
+ }
+ const link=origin+'/news/this-week/';
+ return '<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>AutoTech Weekly</title><link>'+link+'</link><description>Car buying news from Canada and the U.S.</description><language>en-ca</language>'+
+ [...groups].slice(0,8).map(([key,stories])=>{
+  const picks=stories.slice().sort((a,b)=>Number(a.market==='US')-Number(b.market==='US')).slice(0,5);
+  const body=picks.map(p=>`<p><a href="${origin+route(p)}">${esc(p.title)}</a> · ${esc(marketLabel(p.market))} · ${date(p.published)}<br>${esc(p.summary)}</p>`).join('');
+  return `<item><guid isPermaLink="false">autotech-week-${key}</guid><title>Week of ${date(key)} — ${esc(picks[0].title)}</title><link>${origin+route(picks[0])}</link><description>${esc(body)}</description></item>`;
+ }).join('')+'</channel></rss>';
+}
 function art(p,esc){
  const ref=reference[p.slug];
  if(!p.photo&&!ref)return '';
@@ -110,7 +147,7 @@ export function newsroom({page,esc,origin,org,out,privateSite,routes,now=Date.no
 <figure class="press-photo"><img loading="lazy" width="1500" height="844" src="/assets/road/gle-1651.webp" alt="GLE 450 dashboard and controls"><figcaption>Try the controls on the exact trim you’re considering.</figcaption></figure>
 <h2>3. Your phone</h2><p>With the car parked, connect your phone, load a familiar destination and switch back to the climate controls. Remove your pairing and saved destination before leaving.</p>
 <h2>What’s worth paying for?</h2><p>Write down the one task each car made easier. If both pass all three checks, ask for itemized quotes on each and compare the difference.</p><a class="button" href="/tools/buy-now-or-wait/">Compare timing and price</a><p><a href="/vehicles/2027-mercedes-benz-gle-450/">See the full GLE photo gallery →</a></p></article>`,{active:'/news/',previewImage:origin+'/assets/road/gle-1654.webp'});
- const resources=`<div class="clock-shortcuts"><a href="/tools/buy-now-or-wait/">Buy now or wait?</a><a href="/news/rebates/">EV rebates</a><a href="/news/family-suv-test/">Family SUV photo guide</a></div><details class="atr-follow" id="news-alerts"><summary>Follow AutoTech Review &amp; get news alerts</summary><p><a href="https://www.google.com/preferences/favorites?q=autotechreview.ca">Find us in Google Favorites ↗</a> to see more of our coverage in Search where available.</p><p>For phone alerts, copy a feed into an RSS reader that supports notifications. Turn on alerts for that feed in your reader.</p>${[["Canada","canada"],["U.S.","us"],["All stories","feed"]].map(([label,file])=>`<div><a href="/news/${file}.xml">${label} RSS</a><button type="button" hidden data-feed-copy>Copy ${label} feed</button></div>`).join("")}<small role="status"></small></details><aside class="press-links"><a href="/news/feed.xml">Follow via RSS</a><a href="/news/recalls/">Check recalls</a><a href="/news/price-watch/">Price watch</a><a href="/news/this-week/">This week</a><a href="/transparency/">Editorial standards</a></aside>`;
+ const resources=`<div class="clock-shortcuts"><a href="/tools/buy-now-or-wait/">Buy now or wait?</a><a href="/news/rebates/">EV rebates</a><a href="/news/family-suv-test/">Family SUV photo guide</a></div><details class="atr-follow" id="news-alerts"><summary>Get news alerts and AutoTech Weekly</summary><p><a href="https://www.google.com/preferences/favorites?q=autotechreview.ca">Find us in Google Favorites ↗</a> to see more of our coverage in Search where available.</p><p>For phone alerts, copy a feed into an RSS reader that supports notifications. Turn on alerts for that feed in your reader.</p>${[["Canada","canada"],["U.S.","us"],["All stories","feed"],["AutoTech Weekly","weekly"]].map(([label,file])=>`<div><a href="/news/${file}.xml">${label} RSS</a><button type="button" hidden data-feed-copy>Copy ${label} feed</button></div>`).join("")}<small role="status"></small></details><aside class="press-links"><a href="/news/feed.xml">Follow via RSS</a><a href="/news/recalls/">Check recalls</a><a href="/news/price-watch/">Price watch</a><a href="/news/this-week/">This week</a><a href="/transparency/">Editorial standards</a></aside>`;
  const publish=(url,title,desc,body,options={})=>page(url,title,desc,`<section class="shell press-block"><span class="kicker">AUTOTECH REVIEW / NEWS</span><h1>${esc(title)}</h1><p class="lede">${esc(desc)}</p>${regionNav(esc,url)}${resources}${body}</section>`,{active:'/news/',pageType:'CollectionPage',...options});
  const itemList=items=>({'@type':'ItemList',itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,url:origin+route(p),name:p.title}))});
  const topics=[...new Set(posts.map(p=>p.category))];
@@ -121,7 +158,7 @@ export function newsroom({page,esc,origin,org,out,privateSite,routes,now=Date.no
   publish(url,r.name,r.description,`<div class="press-heading"><h2>Latest ${esc(marketLabel(r.market))} stories</h2><a href="/news/${r.slug}.xml">Subscribe to RSS →</a></div>${items.length?cards(items,esc):'<p>No published stories for this market yet.</p>'}<p class="press-info"><a href="/news/">All North American coverage</a> · <a href="/transparency/#newsroom">How we cover automotive news</a></p>`,{language:r.language,newsFeed:r.slug,schema:items.length?[itemList(items)]:[],breadcrumb:[['News','/news/'],[r.name,url]]});
  }
  const week=posts.filter(p=>now-Date.parse(p.published)>=0&&now-Date.parse(p.published)<7*86400000);
- publish('/news/this-week/','This week in cars and tech','Stories published by AutoTech Review in the past seven days.',week.length?cards(week,esc):'<a href="/news/">Catch up on earlier stories →</a>');
+ publish('/news/this-week/','AutoTech Weekly','Read the past seven days here. For up to five stories from each completed week, open Get news alerts and copy the AutoTech Weekly feed.',week.length?cards(week,esc):'<a href="/news/">Catch up on earlier stories →</a>');
  publish('/news/price-watch/','Price watch','Manufacturer announcements and trim comparisons. Check the date and market before using a price.',cards(posts.filter(p=>['New cars','Prices'].includes(p.category)),esc));
  publish('/news/recalls/','Vehicle recall centre','Use the manufacturer or regulator lookup for your exact vehicle. Keep your VIN on the official site.',`<div class="press-grid"><a class="press-card" href="https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer"><span>Canada</span><h2>Find your manufacturer</h2><p>Open the Transport Canada directory to find the recall lookup for your brand.</p></a><a class="press-card" href="https://www.nhtsa.gov/recalls"><span>United States</span><h2>Check a US vehicle</h2><p>Use the official NHTSA recall search.</p></a></div>`+cards(posts.filter(p=>p.category==='Recalls'),esc));
  for(const p of posts){
@@ -129,14 +166,17 @@ export function newsroom({page,esc,origin,org,out,privateSite,routes,now=Date.no
   if(!routes.includes(p.related))throw Error('Missing related page '+p.related);
   const schema={'@type':'NewsArticle','@id':origin+url+'#article',...(p.photo?{image:origin+p.photo}:{}),headline:p.title,description:p.summary,datePublished:p.published,author:{'@type':'Organization','@id':origin+'/transparency/#newsroom',name:'AutoTech Review desk',url:origin+'/transparency/#newsroom'},publisher:org,mainEntityOfPage:{'@id':origin+url+'#webpage'},inLanguage:p.market==='US'?'en-US':'en-CA',articleSection:p.category,citation:p.url};
   page(url,p.title,p.summary,`<article class="shell press-story"><a href="/news/">← All news</a><div class="kicker">${esc(p.category)} / ${esc(p.market)}</div><h1>${esc(p.title)}</h1><p class="lede">${esc(p.summary)}</p><button class="button" type="button" data-share-story hidden>Share story</button><address><a href="/transparency/#newsroom">AutoTech Review desk</a> · Published <time datetime="${esc(p.published)}">${date(p.published)}</time> · Announced ${date(p.announced)} by <a href="${esc(p.url)}">${esc(p.source)}</a></address>${art(p,esc)}
-  ${p.sections.map(([h,s])=>`<h2>${esc(h)}</h2><p>${esc(s)}</p>`).join('')}
+  ${decision(p,esc)}
+  <details class="atr-jump"><summary>Jump to a question or skip ahead</summary>${p.sections.map(([h],i)=>`<a href="#part-${i+1}">${esc(h)}</a>`).join('')}</details>
+  ${p.sections.map(([h,s],i)=>`<h2 id="part-${i+1}">${esc(h)}</h2><p>${esc(s)}</p>`).join('')}
   <p class="press-info">Source · <a href="${esc(p.url)}">${esc(p.source)}, ${date(p.announced)}</a><br>AI-assisted analysis of a public announcement. <a href="/transparency/">Editorial policy</a> · <a href="mailto:autotechreview51@gmail.com">Report a correction</a></p>
   ${p.slug==='canada-used-car-asking-prices-trade-in-december-2026'?'<p><a class="text-link" href="/guides/used-suvs-under-25000-canada/">Explore five used SUVs under C$25,000 in Canada →</a></p>':''}
   ${p.slug==='2027-geely-e5-canada-test-drive-dates'?'<p>Canadian E5 rebate eligibility is unconfirmed. <a class="text-link" href="/guides/ev-rebates-by-province/">Check EV rebate rules in your province →</a></p>':''}
-  <a class="button" href="${esc(p.related)}">${esc(p.cta)}</a><p><a class="text-link" href="/garage/#my-news">Follow a car or topic →</a></p><nav class="ed-nav" aria-label="Canadian rankings"><a href="/rankings/2026/">All 2026 Canadian Top 5 picks</a><a href="/rankings/2026/suvs/">Top 5 SUVs</a><a href="/rankings/2026/hybrids/">Top 5 hybrids</a><a href="/rankings/2026/evs/">Top 5 EVs</a></nav></article><section class="shell press-block"><div class="press-heading"><h2>Related news</h2></div>${cards(moreStories(p),esc)}${regionNav(esc)}${resources}</section>`,{active:'/news/',schema:[schema],pageType:'Article',previewImage:p.photo?origin+p.photo:'',previewAlt:p.photo?p.caption:'',language:schema.inLanguage,newsFeed:p.market==='US'?'us':p.market==='Canada'?'canada':'feed',breadcrumb:[['News','/news/'],[p.title,url]]});
+  <aside class="atr-decision"><strong>Still deciding?</strong><a href="/garage/#my-news">Follow a car or topic in this browser</a><a href="/news/this-week/">Read AutoTech Weekly</a><a href="https://www.youtube.com/@autotechreview51?sub_confirmation=1">Subscribe to Rishi’s reviews on YouTube ↗</a></aside><nav class="ed-nav" aria-label="Canadian rankings"><a href="/rankings/2026/">All 2026 Canadian Top 5 picks</a><a href="/rankings/2026/suvs/">Top 5 SUVs</a><a href="/rankings/2026/hybrids/">Top 5 hybrids</a><a href="/rankings/2026/evs/">Top 5 EVs</a></nav></article><section class="shell press-block"><div class="press-heading"><h2>Related news</h2></div>${cards(moreStories(p),esc)}${regionNav(esc)}${resources}</section>`,{active:'/news/',schema:[schema],pageType:'Article',previewImage:p.photo?origin+p.photo:'',previewAlt:p.photo?p.caption:'',language:schema.inLanguage,newsFeed:p.market==='US'?'us':p.market==='Canada'?'canada':'feed',breadcrumb:[['News','/news/'],[p.title,url]]});
  }
  const feed=path.join(out,'news/feed.xml'),map=path.join(out,'news-sitemap.xml');
- if(privateSite){for(const f of [feed,map,path.join(out,"news/canada.xml"),path.join(out,"news/us.xml")]) fs.rmSync(f,{force:true});return;}
+ const weekly=path.join(out,'news/weekly.xml');
+ if(privateSite){for(const f of [weekly,feed,map,path.join(out,"news/canada.xml"),path.join(out,"news/us.xml")]) fs.rmSync(f,{force:true});return;}
  const xml='<?xml version="1.0" encoding="UTF-8"?>';
  for(const [file,region] of [['feed',''],['canada','Canada'],['us','US']]){
   const r=regional.find(item=>item.market===region);
@@ -144,6 +184,7 @@ export function newsroom({page,esc,origin,org,out,privateSite,routes,now=Date.no
   const channel=origin+'/news/'+(r?r.slug+'/':'');
   fs.writeFileSync(path.join(out,'news/'+file+'.xml'),xml+`<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>AutoTech Review News${r?' — '+esc(marketLabel(region)):''}</title><link>${channel}</link><description>${esc(r?r.description:'New vehicles, pricing, ownership and automotive technology for Canada and the U.S.')}</description><language>${r?r.language.toLowerCase():'en-ca'}</language><atom:link href="${origin}/news/${file}.xml" rel="self" type="application/rss+xml"/>${items.map(p=>`<item><title>${esc(p.title)}</title><link>${origin}${route(p)}</link><guid isPermaLink="true">${origin}${route(p)}</guid><pubDate>${new Date(p.published).toUTCString()}</pubDate><category>${esc(p.category)}</category><description>${esc(p.summary)}</description></item>`).join('')}</channel></rss>`);
  }
+ fs.writeFileSync(weekly,weeklyDigest(posts,now,origin,esc));
  const recent=freshNews(posts,now);
  fs.writeFileSync(map,xml+`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">${recent.map(p=>`<url><loc>${origin}${route(p)}</loc><news:news><news:publication><news:name>AutoTech Review</news:name><news:language>en</news:language></news:publication><news:publication_date>${esc(p.published)}</news:publication_date><news:title>${esc(p.title)}</news:title></news:news></url>`).join('')}</urlset>`);
 }

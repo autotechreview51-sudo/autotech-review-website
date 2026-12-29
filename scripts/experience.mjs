@@ -12,7 +12,7 @@ return `<div class="experience-home">
 <a href="/news/">Latest news →</a><a href="/rankings/2026/suvs/" hidden><b>Top 5</b>Which family SUV wins for everyday driving?</a>
 <a href="${href(longs[0])}" hidden><b>New review</b>${esc(longs[0].title)}</a></div>
 <div class="brief-btns" hidden><button type="button" aria-label="Previous feature">←</button><button type="button">Pause</button><button type="button" aria-label="Next feature">→</button></div></div>
-<section class="shell atr-follow" aria-labelledby="follow-title" id="follow">
+<section class="shell atr-channel" aria-labelledby="follow-title" id="follow">
 <div><strong>AutoTech Review with Rishi</strong>
 <h2 id="follow-title">Which trim is worth paying for?</h2>
 <p>Follow my reviews for Canadian pricing, side-by-side comparisons and the features I’d skip. Tell me which two cars you’re choosing between in the video comments.</p>
@@ -22,9 +22,12 @@ return `<div class="experience-home">
 <p>To keep this site handy, open Share in iPhone Safari or the ⋮ menu in Android Chrome. Choose Add to Home Screen and confirm.</p></details></div>
 <nav aria-label="Car buying shortcuts"><h3>Where are you in your search?</h3>
 <a href="/rankings/2026/suvs/">See my top 5 SUVs for Canada</a>
+<a href="/match/">Find two cars that fit my needs</a>
 <a href="/compare/">Compare cars side by side</a>
 <a href="/tools/buy-now-or-wait/">Should I buy now or wait?</a>
-<a href="/garage/#my-news">Revisit saved reviews and news</a></nav>
+<a href="/garage/#my-news">Follow a model or brand</a>
+<a href="/tools/price-alerts/">Track Canadian trim prices</a>
+<a href="/news/this-week/">Read AutoTech Weekly</a></nav>
 </section>
 ${newsShelf(esc,false)}
 <!--top-five-->
