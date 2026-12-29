@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0b0d16">
+<meta name="description" content="AutoTech Garage — race a 60-second Toronto sprint, share your ghost and build your garage. From AutoTech Review.">
+<meta name="robots" content="noindex,nofollow">
+<title>AutoTech Rush — Test Build</title>
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ATR Garage">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="underground.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="s-home">
+    <header class="topbar">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <circle cx="20" cy="9"  r="3.1" fill="currentColor"/><circle cx="30.5" cy="16.6" r="3.1" fill="currentColor"/>
+        <circle cx="26.5" cy="29" r="3.1" fill="currentColor"/><circle cx="13.5" cy="29" r="3.1" fill="currentColor"/>
+        <circle cx="9.5" cy="16.6" r="3.1" fill="currentColor"/></svg>
+      </div>
+      <div class="brandline"><b>AUTOTECH</b><span>GARAGE</span></div>
+      <button class="iconbtn" id="btn-stats" aria-label="Your stats">▦</button>
+    </header>
+
+    <div class="streakbar">
+      <div class="streak"><span class="flame">▲</span><b id="streak-n">0</b><small>DAY STREAK</small></div>
+      <div class="lvl">
+        <div class="lvl-top"><small>LEVEL</small><b id="level-n">1</b></div>
+        <div class="xpbar"><i id="xp-fill"></i></div>
+      </div>
+      <div class="cred"><b id="credits-n">0</b><small>CREDITS</small></div>
+    </div>
+
+    <button id="ug-open" class="ug-hero"><small>3D RACING CAREER</small><b>AUTOTECH RUSH</b><span>Underground · Race, earn, tune, repeat</span><strong>ENTER GARAGE →</strong></button>
+    <button class="chalcard home" id="chal" hidden><b></b><span>A friend set this distance. Race the same road.</span></button>
+    <p class="note saver" id="saver" hidden></p>
+
+    <div id="sprint-cover"><small id="stage-sub"></small><div><b id="stage-title"></b><span id="stage-where"></span></div></div>
+    <div id="race-actions"><span id="stage-detail"></span><button class="ghost" id="leave-race" hidden>Weekly sprint</button><button class="ghost" id="ghost-copy" hidden>Share best</button><span id="share-note" role="status"></span></div>
+    <details id="how-rush"><summary>How to play</summary>
+      <p>Tap either side to change lanes. Brake and steer together to drift. Pass close to traffic to fill Nitro, then tap it for speed.</p>
+      <p>Near misses add 10% adrenaline, drifts 15%, clean landings 20%, squeezing between cars 25% and escaping police 30%. Fill it to earn 5× points for eight seconds. A hit uses up the boost to protect one life.</p>
+      <p>Beat the cyan ghost on distance. Share Ghost sends your run to a friend. Share Best sends your best run this week. Everyone gets the same GT. Quick Drive uses your own cars and upgrades.</p>
+    </details>
+    <details id="extras"><summary>Rewards &amp; next unlock</summary></details>
+    <button class="hero" id="go-career">
+      <span class="hero-tag">CAREER</span>
+      <h2>Five Lug Motors</h2>
+      <p id="career-sub"></p>
+      <b class="hero-go" id="career-go">Start the career</b>
+    </button>
+
+    <button class="chasecard" id="go-chase"><b>POLICE CHASE</b><span>Downtown · five heat levels · lose the patrol</span></button>
+
+    <div class="modes">
+      <button class="mode mode-daily" id="go-daily" hidden>
+        <div class="mode-tag" id="daily-tag">TODAY</div>
+        <h2>DAILY DRIVE</h2>
+        <p id="daily-sub">Three cars. Fewer clues, more points.</p>
+        <div class="mode-foot"><span id="daily-state">PLAY →</span></div>
+      </button>
+
+      <button class="mode mode-rush" id="go-rush">
+        <div class="mode-tag">ENDLESS</div>
+        <h2>QUICK DRIVE</h2>
+        <p>Arcade runs for when you have two minutes.</p>
+        <div class="mode-foot"><span>BEST <b id="rush-best">0</b> m</span></div>
+      </button>
+
+      <button class="mode mode-garage" id="go-garage">
+        <div class="mode-tag">COLLECT</div>
+        <h2>COLLECTION</h2>
+        <p>Cars and parts for Quick Drive.</p>
+        <div class="mode-foot"><span><b id="owned-n">1</b> / <b id="total-n">0</b> OWNED</span></div>
+      </button>
+    </div>
+
+    <button class="ghost boardbtn" id="go-board" hidden>LEADERBOARD</button>
+
+    <footer class="sitefoot">
+      <a href="https://www.youtube.com/@autotechreview51" target="_blank" rel="noopener">@autotechreview51</a>
+      <span>·</span>
+      <a href="https://autotechreview.ca" target="_blank" rel="noopener">autotechreview.ca</a>
+    </footer>
+  </section>
+
+  <!-- ============ DAILY ============ -->
+  <section class="screen" id="s-daily">
+    <header class="topbar">
+      <button class="iconbtn" data-back aria-label="Back">←</button>
+      <div class="brandline"><b>DAILY DRIVE</b><span id="daily-date"></span></div>
+      <div class="roundpips" id="roundpips"></div>
+    </header>
+
+    <div class="puzzle">
+      <div class="scoreline">
+        <span>CAR <b id="d-round">1</b>/3</span>
+        <span class="pts">+<b id="d-points">600</b> IF YOU GUESS NOW</span>
+      </div>
+
+      <ul class="clues" id="clues"></ul>
+
+      <button class="revealbtn" id="reveal">REVEAL NEXT CLUE <small>−100</small></button>
+
+      <div class="guessbox">
+        <input id="guess" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+               placeholder="Type a make or model…" aria-label="Your guess">
+        <ul class="suggest" id="suggest"></ul>
+      </div>
+      <div class="wrongs" id="wrongs"></div>
+    </div>
+  </section>
+
+  <!-- ============ DAILY RESULT ============ -->
+  <section class="screen" id="s-result">
+    <div class="resultwrap">
+      <div class="resulthead">
+        <small id="r-date"></small>
+        <h1 id="r-score">0</h1>
+        <p id="r-blurb"></p>
+      </div>
+      <div class="resultgrid" id="r-grid"></div>
+      <div class="resultcars" id="r-cars"></div>
+      <div class="resultactions">
+        <button class="primary" id="r-share">SHARE RESULT</button>
+        <button class="ghost" data-home>BACK TO GARAGE</button>
+      </div>
+      <p class="sharemsg" id="r-msg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ RUSH ============ -->
+  <section class="screen" id="s-rush">
+    <canvas id="road" width="450" height="800"></canvas>
+    <canvas id="road3d" hidden></canvas>
+    <div class="touchzones" id="touchzones" hidden aria-label="Steering area"></div>
+    <div class="rush-ui">
+      <button class="iconbtn float-back" id="float-back" data-back aria-label="Back">←</button>
+      <button class="iconbtn float-back" id="btn-pause" hidden aria-label="Pause">❚❚</button>
+      <div class="rush-hud" id="rush-hud" hidden>
+        <div class="big"><b id="h-dist">0</b><small>METRES</small></div>
+        <div><b id="h-speed">0</b><small>KM/H</small></div>
+        <div><b id="h-chain">0</b><small>CHAIN</small></div>
+        <div><b id="h-coins">0</b><small>COINS</small></div>
+        <div><b id="h-lives">●●●</b><small id="h-lab">LIVES</small></div>
+        <i id="h-nitro"></i>
+      </div>
+      <div id="surge" hidden><div id="pace"><b id="clock"></b><span id="gap"></span><strong id="score"></strong></div><div id="charge"><i></i><b id="rush-level"></b></div></div>
+      <div id="velocity" hidden></div><div id="count-in" hidden></div>
+      <div id="pop" role="status"></div>
+      <button id="brake" hidden aria-label="Brake">BRAKE</button>
+      <button id="boost" hidden aria-label="Nitro">NITRO<small id="boost-n">○○○</small></button>
+      <button id="replay-tag" hidden>REPLAY · TAP TO SKIP</button>
+
+      <div class="sheetbox" id="rush-start">
+        <div class="rs-head"><div><h1>QUICK DRIVE</h1><p id="rush-car">—</p></div><button class="iconbtn" id="rs-set" aria-label="Settings">⚙</button></div>
+        <div class="chalcard" id="rs-chal" hidden><b></b><span></span><button id="rs-drop">Skip it</button></div>
+        <div id="rs-pick"><div class="chips" id="modes" aria-label="Mode"></div><p class="hint" id="mode-text"></p><div class="chips" id="routes" aria-label="Route"></div></div>
+        <div class="missions" id="rs-missions"></div>
+        <button class="primary" id="rush-go">DRIVE</button>
+      </div>
+
+      <div class="sheetbox" id="overtime" hidden>
+        <small>SPRINT COMPLETE</small><h1 id="final-m"></h1><p id="risk-info"></p>
+        <button class="primary" id="bank"></button><button class="ghost" id="double"></button>
+      </div>
+      <div class="sheetbox end" id="rush-end" hidden>
+        <small id="e-top">RUN OVER</small>
+        <h1 id="e-dist">0 m</h1>
+        <p id="e-detail"></p><i class="bar" id="e-bar"></i><p id="e-rank"></p>
+        <div class="earn" id="e-earn"></div>
+        <p id="e-total"></p>
+        <div class="missions" id="e-missions"></div>
+        <button class="primary" id="rush-again">RUN IT AGAIN</button>
+        <div class="three"><button class="ghost" id="e-share">CHALLENGE A FRIEND</button><button class="ghost" id="e-clip">SAVE CLIP</button><button class="ghost" id="e-menu">MENU</button></div>
+        <p class="sharemsg" id="e-msg" role="status"></p><p class="fps" id="e-fps"></p>
+      </div>
+
+      <div class="sheetbox" id="rush-pause" hidden>
+        <h1>PAUSED</h1>
+        <button class="primary" id="p-resume">RESUME</button>
+        <button class="ghost" id="p-restart">RESTART</button>
+        <button class="ghost" id="p-set">SETTINGS</button>
+        <button class="ghost" id="p-quit">END RUN</button>
+      </div>
+      <div class="sheetbox over" id="sheet" hidden><div class="rs-head"><h1>SETTINGS</h1><button class="iconbtn" id="set-close" aria-label="Close settings">×</button></div><div id="set-list"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ SHOWROOM ============ -->
+  <section class="screen" id="s-show">
+    <div id="show-stage"><p id="show-load">Loading showroom…</p></div>
+    <button class="iconbtn float-back" data-back aria-label="Back">←</button>
+    <div class="show-panel"><div class="rs-head"><div><h2 id="show-name"></h2><p>Drag to spin</p></div><b id="show-credits"></b></div><button class="ghost" id="show-rev">START ENGINE</button><div class="chips" id="show-tabs"></div><div id="show-items"></div></div>
+  </section>
+
+  <section class="screen" id="s-underground">
+    <header class="ug-header"><button id="ug-home" aria-label="Back to home">←</button><div><small>AUTOTECH RUSH</small><b>UNDERGROUND</b></div><span id="ug-credit"></span></header>
+    <div class="ug-workspace">
+      <div class="ug-left"><div id="ug-preview"><p id="ug-load">Loading your car…</p></div><div class="ug-carbar"><div><b id="ug-car"></b><small id="ug-stats"></small></div><button id="ug-rev">REV ENGINE</button></div></div>
+      <div class="ug-right"><nav id="ug-tabs"><button data-tab="races">Races</button><button data-tab="dealership">Cars</button><button data-tab="performance">Tune</button><button data-tab="styling">Style</button></nav><p id="ug-notice" role="status"></p><div id="ug-content"></div></div>
+    </div>
+  </section>
+  <!-- ============ CAREER ============ -->
+  <section class="screen" id="s-career">
+    <header class="chead"><button class="iconbtn" data-home aria-label="Home">←</button><div class="cwhen"><b id="c-day"></b><span id="c-slot"></span></div><div class="ccash"><b id="c-cash"></b><span id="c-debt"></span><small id="c-due"></small></div></header>
+    <div id="c-body"></div>
+    <nav id="c-tabs"><button data-t="lot">Lot<i id="c-offers"></i></button><button data-t="market">Market</button><button data-t="events">Drive</button><button data-t="streets">Streets<i id="c-alert"></i></button><button data-t="office">Office</button></nav>
+    <div id="look" hidden><div id="look-stage"></div><p id="look-load">Pulling it out front…</p><div id="look-top"><b id="look-name"></b><button class="iconbtn" id="look-x" aria-label="Close">✕</button></div>
+      <div id="look-panel"><div id="look-tabs"></div><p id="look-tip"></p><div id="look-call" hidden></div></div></div>
+    <div id="c-sheet" hidden><div id="c-sheet-in"></div></div>
+  </section>
+
+  <!-- ============ DRIVE ============ -->
+  <div class="sheetbox" id="chase-over" hidden><h1 id="chase-title"></h1><p id="chase-rows"></p><button class="primary" id="chase-again">RUN AGAIN</button><button class="ghost" id="chase-home">HOME</button></div>
+
+  <section class="screen" id="s-drive">
+    <div id="d-stage"></div><p id="d-load">Warming up the car…</p>
+    <div id="d-ui" hidden>
+      <div id="d-drag" aria-label="Steering area"></div>
+      <div class="dtop"><button class="iconbtn" id="d-menu" aria-label="Pause">❚❚</button><div class="dinfo"><small id="d-title"></small><b id="d-main"></b><span id="d-sub"></span></div><button class="iconbtn" id="d-cam" aria-label="Change view">◫</button></div>
+      <div id="d-prog"></div><div id="d-checks" hidden></div>
+      <div id="d-bend" hidden><i id="d-bend-a"></i><b id="d-bend-n"></b><small>KM/H</small></div>
+      <div id="d-meter" hidden><small id="d-meter-t"></small><i></i></div><button id="d-n2o" hidden aria-label="Nitrous">N2O <b id="d-n2o-n"></b></button>
+      <div id="ug-drift" hidden></div><div id="d-msg" role="status"></div>
+      <div id="d-dash"><div id="d-tach"><b id="d-kmh">0</b><small>KM/H</small><i id="d-gear">1</i></div><span id="d-dmg"></span></div>
+      <div id="d-slide"><i id="d-knob"></i></div>
+      <button id="d-l" aria-label="Steer left">◀</button><button id="d-r" aria-label="Steer right">▶</button>
+      <button id="d-dn" aria-label="Shift down">−</button><button id="d-up" aria-label="Shift up">+</button>
+      <button id="d-hb" aria-label="Handbrake, to drift">DRIFT</button>
+      <button id="d-brkb" aria-label="Brake"><span>BRAKE</span></button><button id="d-gasb" aria-label="Gas"><span>GAS</span></button>
+      <button id="d-endtest" hidden>PULL OVER</button>
+      <button id="d-turnl" class="turn" hidden>↰ TURN</button><button id="d-turnr" class="turn" hidden>TURN ↱</button><i id="d-copl" class="cop"></i><i id="d-copr" class="cop"></i><i id="d-copb" class="cop"></i><div id="searchlight" hidden></div><div id="d-fade"></div>
+      <div class="sheetbox" id="d-pause" hidden><h1>Paused</h1><button class="primary" id="d-resume">RESUME</button><div id="d-opts"></div><button class="ghost" id="d-quit">GIVE UP</button></div>
+    </div>
+  </section>
+  <div id="d-choose" hidden><div><h2>How do you want to steer?</h2><div id="d-choose-list"></div><p>You can change this any time from the pause menu.</p></div></div>
+
+  <!-- ============ LEADERBOARD ============ -->
+  <section class="screen" id="s-board">
+    <header class="topbar"><button class="iconbtn" data-back aria-label="Back">←</button><div class="brandline"><b>LEADERBOARD</b><span>DAILY RUSH</span></div><div class="barspace"></div></header>
+    <div class="paints boardme"><div><small>YOUR NAME ON THE BOARD</small><b id="board-name"></b></div><button class="ghost" id="board-join">JOIN</button><button class="ghost" id="board-roll">NEW NAME</button></div>
+    <p class="note">Names are picked for you. Joining sends only that name and your Daily Rush distance.</p>
+    <div class="chips" id="board-tabs"><button class="chip on" data-r="day">TODAY</button><button class="chip" data-r="week">THIS WEEK</button></div>
+    <div class="statswrap" id="board-list"></div>
+  </section>
+
+  <!-- ============ GARAGE ============ -->
+  <section class="screen" id="s-garage">
+    <header class="topbar">
+      <button class="iconbtn" data-back aria-label="Back">←</button>
+      <div class="brandline"><b>GARAGE</b><span><b id="g-credits">0</b> CREDITS</span></div>
+      <div class="barspace"></div>
+    </header>
+    <div class="garagelist" id="garagelist"></div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="screen" id="s-stats">
+    <header class="topbar">
+      <button class="iconbtn" data-back aria-label="Back">←</button>
+      <div class="brandline"><b>YOUR RECORD</b><span>ALL TIME</span></div>
+      <div class="barspace"></div>
+    </header>
+    <div class="statswrap" id="statswrap"></div>
+  </section>
+
+</div>
+
+<script src="sponsors.js"></script>
+<script src="content.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+<script src="meta.js"></script>
+<script src="sprint.js"></script>
+<script src="rush.js"></script>
+<script src="drive.js"></script>
+<script src="thumbs.js"></script>
+<script src="look.js"></script>
+<script src="crews.js"></script>
+<script src="career.js"></script>
+<script src="boot.js"></script>
+<script src="hooks.js"></script>
+<script src="underground.js"></script>
+<div id="ug-rotate"><strong>↻</strong><h2>Turn your phone sideways</h2><p>AutoTech Rush is designed for landscape play.</p></div>
+
+</body>
+</html>
+
