@@ -1,0 +1,28 @@
+{
+  "slug": "wex-us-fleet-ev-charging-four-partners-december-2026",
+  "category": "Car tech",
+  "title": "Drive a work EV? WEX adds four U.S. charging partners",
+  "summary": "Eligible U.S. fleet drivers get more options to pay for charging through their WEX account. The expansion is for work vehicles, not a new discount for personal EVs.",
+  "market": "US",
+  "published": "2026-12-29T23:06:23Z",
+  "announced": "2026-12-28",
+  "source": "WEX",
+  "url": "https://www.wexinc.com/resources/blog/wex-grows-u-s-ev-charging-network-with-applegreen-fast-charge-swtch-autel-energy-and-red-e-charge-integrations/",
+  "related": "/tools/ownership/",
+  "cta": "Estimate the cost of owning an EV",
+  "takeaway": "Before your next work trip, look up your planned charging stop in DriverDash. Confirm it accepts your fleet account, check charger status and make sure the connector suits your vehicle.",
+  "sections": [
+    [
+      "Four new charging partners",
+      "On December 28, WEX announced U.S. charging integrations with Applegreen Fast Charge, SWTCH, Autel Energy and RED E Charge. It says the agreements bring its EV payment network to 25 providers across North America. That is a provider count, not a count of new charging stations. The announcement does not specify an equivalent new Canadian rollout."
+    ],
+    [
+      "What changes on a work trip",
+      "If your company uses WEX EV En Route, a participating charger can be paid for through the fleet's existing payment setup instead of creating another personal charging account. Applegreen's U.S. network is concentrated along northeastern travel corridors, while the other partners also serve locations such as commercial properties and depots. Check access to individual sites rather than assuming every charger is public."
+    ],
+    [
+      "Driving your own car?",
+      "If you pay for charging yourself and later submit an expense claim, this announcement does not change your employer's reimbursement policy. WEX has not published new charging rates or a universal discount as part of the announcement. Compare the actual electricity and session charges at your stops; broader payment acceptance alone does not make a charging session cheaper."
+    ]
+  ]
+}
