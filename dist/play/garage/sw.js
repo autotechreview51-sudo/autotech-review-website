@@ -1,8 +1,8 @@
 /* AutoTech Garage — offline cache.
    Bump CACHE whenever you change any file, or returning players keep the old build. */
-const CACHE = 'atg-v24-gt';
+const CACHE = 'atg-underground-v1';
 const FILES = [
-  './', './index.html', './styles.css', './sprint.js', './cover.webp', './icon-maskable-512.png', './sponsors.js', './content.js', './game.js', './audio.js', './meta.js', './rush.js', './drive.js', './thumbs.js', './look.js', './crews.js', './career.js', './boot.js','./hooks.js', './rush3d.js',
+  './', './index.html', './underground.js', './underground.css', './styles.css', './sprint.js', './cover.webp', './icon-maskable-512.png', './sponsors.js', './content.js', './game.js', './audio.js', './meta.js', './rush.js', './drive.js', './thumbs.js', './look.js', './crews.js', './career.js', './boot.js','./hooks.js', './rush3d.js',
   './manifest.webmanifest', './icon-192.png', './icon-512.png'
 ];
 
@@ -31,3 +31,4 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.open(CACHE).then(async c => (await c.match(e.request,{ignoreSearch:true})) || (e.request.mode==='navigate'?c.match('./index.html'):Response.error())))
   );
 });
+

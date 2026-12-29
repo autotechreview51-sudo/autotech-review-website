@@ -13,6 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ATR Garage">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="underground.css">
 </head>
 <body>
 
@@ -40,6 +41,7 @@
       <div class="cred"><b id="credits-n">0</b><small>CREDITS</small></div>
     </div>
 
+    <button id="ug-open" class="ug-hero"><small>3D RACING CAREER</small><b>AUTOTECH RUSH</b><span>Underground · Race, earn, tune, repeat</span><strong>ENTER GARAGE →</strong></button>
     <button class="chalcard home" id="chal" hidden><b></b><span>A friend set this distance. Race the same road.</span></button>
     <p class="note saver" id="saver" hidden></p>
 
@@ -202,6 +204,13 @@
     <div class="show-panel"><div class="rs-head"><div><h2 id="show-name"></h2><p>Drag to spin</p></div><b id="show-credits"></b></div><button class="ghost" id="show-rev">START ENGINE</button><div class="chips" id="show-tabs"></div><div id="show-items"></div></div>
   </section>
 
+  <section class="screen" id="s-underground">
+    <header class="ug-header"><button id="ug-home" aria-label="Back to home">←</button><div><small>AUTOTECH RUSH</small><b>UNDERGROUND</b></div><span id="ug-credit"></span></header>
+    <div class="ug-workspace">
+      <div class="ug-left"><div id="ug-preview"><p id="ug-load">Loading your car…</p></div><div class="ug-carbar"><div><b id="ug-car"></b><small id="ug-stats"></small></div><button id="ug-rev">REV ENGINE</button></div></div>
+      <div class="ug-right"><nav id="ug-tabs"><button data-tab="races">Races</button><button data-tab="dealership">Cars</button><button data-tab="performance">Tune</button><button data-tab="styling">Style</button></nav><p id="ug-notice" role="status"></p><div id="ug-content"></div></div>
+    </div>
+  </section>
   <!-- ============ CAREER ============ -->
   <section class="screen" id="s-career">
     <header class="chead"><button class="iconbtn" data-home aria-label="Home">←</button><div class="cwhen"><b id="c-day"></b><span id="c-slot"></span></div><div class="ccash"><b id="c-cash"></b><span id="c-debt"></span><small id="c-due"></small></div></header>
@@ -223,7 +232,7 @@
       <div id="d-prog"></div><div id="d-checks" hidden></div>
       <div id="d-bend" hidden><i id="d-bend-a"></i><b id="d-bend-n"></b><small>KM/H</small></div>
       <div id="d-meter" hidden><small id="d-meter-t"></small><i></i></div><button id="d-n2o" hidden aria-label="Nitrous">N2O <b id="d-n2o-n"></b></button>
-      <div id="d-msg" role="status"></div>
+      <div id="ug-drift" hidden></div><div id="d-msg" role="status"></div>
       <div id="d-dash"><div id="d-tach"><b id="d-kmh">0</b><small>KM/H</small><i id="d-gear">1</i></div><span id="d-dmg"></span></div>
       <div id="d-slide"><i id="d-knob"></i></div>
       <button id="d-l" aria-label="Steer left">◀</button><button id="d-r" aria-label="Steer right">▶</button>
@@ -282,6 +291,9 @@
 <script src="career.js"></script>
 <script src="boot.js"></script>
 <script src="hooks.js"></script>
+<script src="underground.js"></script>
+<div id="ug-rotate"><strong>↻</strong><h2>Turn your phone sideways</h2><p>AutoTech Rush is designed for landscape play.</p></div>
 
 </body>
 </html>
+
