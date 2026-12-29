@@ -708,5 +708,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "f00aa8acd8b8540c7c88d49f9c341b76fa940c6e36fb7ed2ca69457e17da8d45"
+  },
+  {
+    "id": "rMxJl2K2jl4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/rMxJl2K2jl4/maxresdefault.jpg",
+    "title": "That Mitsubishi Outlander PHEV cabin though #Mitsubishi #LuxuryCars #brampton #toronto",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "e303e215cc40e8aede9e0785bb121b48c98774692c911af5dcf47ebc372e25a6"
   }
 ]

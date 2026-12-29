@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-27",
+  "contentChecked": "2026-12-29",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1776,6 +1776,23 @@
       "description": "Watch this Short from AutoTech Review: Why the red leather Porsche interior hits different.",
       "makes": [
         "Porsche"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "rMxJl2K2jl4",
+      "slug": "channel-rmxjl2k2jl4",
+      "title": "That Mitsubishi Outlander PHEV cabin though",
+      "originalTitle": "That Mitsubishi Outlander PHEV cabin though #Mitsubishi #LuxuryCars #brampton #toronto",
+      "published": "2026-12-29T18:17:08+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: That Mitsubishi Outlander PHEV cabin though.",
+      "makes": [
+        "Mitsubishi"
       ],
       "years": [],
       "types": []

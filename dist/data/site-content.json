@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-12-28T01:15:05.542Z",
+  "updatedAt": "2026-12-29T18:54:01.951Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "rMxJl2K2jl4",
+      "title": "That Mitsubishi Outlander PHEV cabin though #Mitsubishi #LuxuryCars #brampton #toronto",
+      "published": "2026-12-29T18:17:08+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "2KdJJWy3xF8",
       "title": "Why the red leather Porsche interior hits different #porsche #luxury #toronto",
@@ -167,15 +178,6 @@
       ],
       "years": [],
       "types": []
-    },
-    {
-      "id": "-Ki8OwN9Eb4",
-      "title": "Lease vs Buy in Canada: Why a Lower Payment Can Cost You More",
-      "published": "2026-12-09T14:00:10+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -242,6 +244,17 @@
   ],
   "latestShorts": [
     {
+      "id": "rMxJl2K2jl4",
+      "title": "That Mitsubishi Outlander PHEV cabin though #Mitsubishi #LuxuryCars #brampton #toronto",
+      "published": "2026-12-29T18:17:08+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
       "id": "2KdJJWy3xF8",
       "title": "Why the red leather Porsche interior hits different #porsche #luxury #toronto",
       "published": "2026-12-27T23:19:27+00:00",
@@ -303,24 +316,20 @@
       "types": [
         "SUV"
       ]
-    },
-    {
-      "id": "gmAkEld_CAo",
-      "title": "Living room on wheels: 2027 Mercedes GLE 450 #luxury #mercedes #toronto #brampton",
-      "published": "2026-12-16T20:57:57+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": [
-        "SUV"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "rMxJl2K2jl4",
+      "title": "That Mitsubishi Outlander PHEV cabin though #Mitsubishi #LuxuryCars #brampton #toronto",
+      "published": "2026-12-29T18:17:08+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [],
+      "types": []
+    },
     {
       "id": "2KdJJWy3xF8",
       "title": "Why the red leather Porsche interior hits different #porsche #luxury #toronto",
