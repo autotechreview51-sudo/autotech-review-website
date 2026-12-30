@@ -4,15 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0d16">
-<meta name="description" content="AutoTech Garage — race a 60-second Toronto sprint, share your ghost and build your garage. From AutoTech Review.">
-<title>AutoTech Garage</title>
+<meta name="description" content="Race 19 Toronto routes in AutoTech Rush. Inspect 45 vehicles in the 3D showroom, try Quick Drive, escape police or build a racing career.">
+<link rel="canonical" href="https://www.autotechreview.ca/play/garage/">
+<title>AutoTech Rush — Underground 06</title>
 <link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=06">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ATR Garage">
-<link rel="stylesheet" href="styles.css">
+<meta name="apple-mobile-web-app-title" content="ATR Rush">
+<link rel="stylesheet" href="styles.css?v=06">
+<link rel="stylesheet" href="underground.css?v=06">
+<link rel="stylesheet" href="night.css?v=06">
 </head>
 <body>
 
@@ -40,6 +43,7 @@
       <div class="cred"><b id="credits-n">0</b><small>CREDITS</small></div>
     </div>
 
+    <button id="ug-open" class="ug-hero"><small>UNDERGROUND 06</small><b>AUTOTECH RUSH</b><span>Underground · 18 tracks · Up to 8 cars · Manual steering</span><strong>ENTER GARAGE</strong></button>
     <button class="chalcard home" id="chal" hidden><b></b><span>A friend set this distance. Race the same road.</span></button>
     <p class="note saver" id="saver" hidden></p>
 
@@ -202,37 +206,78 @@
     <div class="show-panel"><div class="rs-head"><div><h2 id="show-name"></h2><p>Drag to spin</p></div><b id="show-credits"></b></div><button class="ghost" id="show-rev">START ENGINE</button><div class="chips" id="show-tabs"></div><div id="show-items"></div></div>
   </section>
 
-  <!-- ============ CAREER ============ -->
+  <section class="screen" id="s-underground">
+        <section id="gt-launch" aria-label="Copper GT showcase" hidden>
+      <div class="gt-stage"></div>
+      <header class="gt-brand"><i></i><strong>AUTOTECH <em>RUSH</em></strong><span>UNDERGROUND &nbsp; 06</span></header>
+      <div class="gt-copy">
+        <div class="gt-eyebrow">TORONTO &nbsp; / &nbsp; GT SHOWCASE</div>
+        <h1>After<br><em>Rain</em></h1>
+        <div class="gt-info">Waterfront sprint &nbsp; • &nbsp; 1.86 km &nbsp; • &nbsp; 8 cars</div>
+        <button id="gt-start">Race now</button>
+        <button id="gt-garage">Race garage</button>
+      </div>
+      <footer><b>Copper GT</b><small>V6 &nbsp; / &nbsp; REAR-WHEEL DRIVE</small></footer>
+      <nav class="direct" aria-label="Play modes"><button id="start-chase">Police chase</button><button id="start-tour">Quick Drive</button><button id="start-story">Story career</button><button id="open-models">3D Showroom</button><button id="start-home">All modes</button></nav><div class="gt-guide">WASD &nbsp; Drive &nbsp; · &nbsp; Space &nbsp; Drift &nbsp; · &nbsp; C &nbsp; Camera &nbsp; · &nbsp; P &nbsp; Settings</div>
+    </section>
+    <header class="ug-header"><button id="ug-home" aria-label="Back to home">←</button><div><small>AUTOTECH RUSH</small><b>UNDERGROUND 06</b></div><button id="gt-return">GT SHOWCASE</button><span id="ug-credit"></span></header>
+    <div class="ug-workspace">
+      <div class="ug-left"><div id="ug-preview"><p id="ug-load">Loading your car…</p></div><div class="ug-hint">WASD / ↑ ↓ ← → &nbsp; DRIVE &nbsp; · &nbsp; SPACE &nbsp; DRIFT &nbsp; · &nbsp; N &nbsp; BOOST &nbsp; · &nbsp; M &nbsp; MAP &nbsp; · &nbsp; P &nbsp; SETTINGS</div><div class="ug-carbar"><div><b id="ug-car"></b><small id="ug-stats"></small></div><button id="ug-inspect">View 3D</button><button id="ug-rev">REV ENGINE</button></div></div>
+      <div class="ug-right"><nav id="ug-tabs"><button data-tab="races">Races</button><button data-tab="practice">Practice</button><button data-tab="dealership">Cars</button><button data-tab="performance">Tune</button><button data-tab="styling">Style</button></nav><p id="ug-notice" role="status"></p><div id="ug-content"></div></div>
+    </div>
+  </section>
+  <section id="s-tour" class="screen">
+ <div id="tour-view"></div>
+ <button id="tour-back" aria-label="Back to start">‹</button>
+ <section id="tour-form">
+ <div class="kicker">TORONTO &nbsp; / &nbsp; OPEN STREETS</div>
+ <h1>Quick Drive</h1>
+ <label>Route<select id="tour-road"></select></label>
+ <label>Car<select id="tour-car"><option value="gt">Copper GT · V6</option><option value="garage">Garage</option><option value="v8">Storm · V8</option><option value="hatch">Northline · I4</option></select></label>
+ <label>Conditions<select id="tour-wx"><option value="dusk">Blue hour</option><option value="night">Midnight</option><option value="sunrise">Sunrise</option><option value="storm">Heavy rain</option><option value="day">Clear day</option><option value="fog">Fog</option><option value="snow">Snow</option></select></label>
+ <label>Traffic<select id="tour-density"><option value="normal">City traffic</option><option value="rush">Rush hour</option><option value="clear">Empty streets</option></select></label>
+ <p id="tour-tip">WASD or arrows to drive. Space to drift. N for boost.</p>
+ <div class="tour-actions"><button id="tour-start">Drive</button><button id="tour-arcade">Arcade modes</button></div>
+ </section>
+ <div id="tour-card"><canvas width="260" height="80" id="tour-map"></canvas><b id="tour-title"></b><span id="tour-best"></span></div>
+ <div id="tour-result" hidden><b id="tour-outcome"></b><span id="tour-score"></span><button id="tour-again">Retry</button><button id="tour-ok">Change drive</button></div>
+</section>
+<!-- ============ CAREER ============ -->
   <section class="screen" id="s-career">
-    <header class="chead"><button class="iconbtn" data-home aria-label="Home">←</button><div class="cwhen"><b id="c-day"></b><span id="c-slot"></span></div><div class="ccash"><b id="c-cash"></b><span id="c-debt"></span><small id="c-due"></small></div></header>
+    <header class="chead"><button class="iconbtn" data-home aria-label="Home">←</button><button id="cinema">Replay film</button><div class="cwhen"><b id="c-day"></b><span id="c-slot"></span></div><div class="ccash"><b id="c-cash"></b><span id="c-debt"></span><small id="c-due"></small></div></header>
     <div id="c-body"></div>
     <nav id="c-tabs"><button data-t="lot">Lot<i id="c-offers"></i></button><button data-t="market">Market</button><button data-t="events">Drive</button><button data-t="streets">Streets<i id="c-alert"></i></button><button data-t="office">Office</button></nav>
     <div id="look" hidden><div id="look-stage"></div><p id="look-load">Pulling it out front…</p><div id="look-top"><b id="look-name"></b><button class="iconbtn" id="look-x" aria-label="Close">✕</button></div>
       <div id="look-panel"><div id="look-tabs"></div><p id="look-tip"></p><div id="look-call" hidden></div></div></div>
-    <div id="c-sheet" hidden><div id="c-sheet-in"></div></div>
+    <div id="film" role="dialog" aria-label="Career film" hidden>
+ <video id="film-video" playsinline preload="none"></video>
+ <div id="film-brand"><small id="film-no"></small><b id="film-name"></b></div>
+ <div id="film-controls"><select aria-label="Subtitle language" id="subtitle-language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select><button id="film-sound">Sound</button><button id="film-pause">Pause</button><button id="film-skip">Skip</button></div>
+ <div id="subtitles" aria-live="polite"><strong id="speaker"></strong><span id="line"></span></div><i id="film-time"></i>
+</div><div id="c-sheet" hidden><div id="c-sheet-in"></div></div>
   </section>
 
   <!-- ============ DRIVE ============ -->
   <div class="sheetbox" id="chase-over" hidden><h1 id="chase-title"></h1><p id="chase-rows"></p><button class="primary" id="chase-again">RUN AGAIN</button><button class="ghost" id="chase-home">HOME</button></div>
 
   <section class="screen" id="s-drive">
-    <div id="d-stage"></div><p id="d-load">Warming up the car…</p>
+    <div id="d-stage"></div><canvas id="air-unit" hidden aria-hidden="true"></canvas><p id="d-load">Warming up the car…</p>
     <div id="d-ui" hidden>
       <div id="d-drag" aria-label="Steering area"></div>
       <div class="dtop"><button class="iconbtn" id="d-menu" aria-label="Pause">❚❚</button><div class="dinfo"><small id="d-title"></small><b id="d-main"></b><span id="d-sub"></span></div><button class="iconbtn" id="d-cam" aria-label="Change view">◫</button></div>
       <div id="d-prog"></div><div id="d-checks" hidden></div>
-      <div id="d-bend" hidden><i id="d-bend-a"></i><b id="d-bend-n"></b><small>KM/H</small></div>
+      <div id="d-bend" hidden><i id="d-bend-a"></i><b id="d-bend-n"></b><small>KM/H</small><strong id="ug-approach"></strong></div>
       <div id="d-meter" hidden><small id="d-meter-t"></small><i></i></div><button id="d-n2o" hidden aria-label="Nitrous">N2O <b id="d-n2o-n"></b></button>
-      <div id="d-msg" role="status"></div>
+      <canvas id="ug-map" width="312" height="300" aria-label="Switch full route and nearby turns" hidden></canvas><span id="ug-time"></span><div id="ug-drift" hidden></div><div id="d-msg" role="status"></div>
       <div id="d-dash"><div id="d-tach"><b id="d-kmh">0</b><small>KM/H</small><i id="d-gear">1</i></div><span id="d-dmg"></span></div>
-      <div id="d-slide"><i id="d-knob"></i></div>
+      <button id="ug-wheel" aria-label="Steering wheel"><svg viewBox="0 0 100 100" fill="none" stroke="#d2dced" stroke-width="8"><circle cx="50" cy="50" r="45"/><path d="M5 41L50 53L95 41M50 53V95"/><circle cx="50" cy="50" r="12" fill="#0a1421"/><path stroke="#ff8337" d="M50 1V11"/></svg></button><div id="d-slide"><i id="d-knob"></i></div>
       <button id="d-l" aria-label="Steer left">◀</button><button id="d-r" aria-label="Steer right">▶</button>
       <button id="d-dn" aria-label="Shift down">−</button><button id="d-up" aria-label="Shift up">+</button>
       <button id="d-hb" aria-label="Handbrake, to drift">DRIFT</button>
       <button id="d-brkb" aria-label="Brake"><span>BRAKE</span></button><button id="d-gasb" aria-label="Gas"><span>GAS</span></button>
       <button id="d-endtest" hidden>PULL OVER</button>
       <button id="d-turnl" class="turn" hidden>↰ TURN</button><button id="d-turnr" class="turn" hidden>TURN ↱</button><i id="d-copl" class="cop"></i><i id="d-copr" class="cop"></i><i id="d-copb" class="cop"></i><div id="searchlight" hidden></div><div id="d-fade"></div>
-      <div class="sheetbox" id="d-pause" hidden><h1>Paused</h1><button class="primary" id="d-resume">RESUME</button><div id="d-opts"></div><button class="ghost" id="d-quit">GIVE UP</button></div>
+      <div class="sheetbox" id="d-pause" hidden><h1>Paused</h1><button class="primary" id="d-resume">RESUME</button><button id="ug-retry" class="ghost">RESTART RACE</button><div id="d-opts"></div><button class="ghost" id="d-quit">GIVE UP</button></div>
     </div>
   </section>
   <div id="d-choose" hidden><div><h2>How do you want to steer?</h2><div id="d-choose-list"></div><p>You can change this any time from the pause menu.</p></div></div>
@@ -268,20 +313,35 @@
 
 </div>
 
-<script src="sponsors.js"></script>
-<script src="content.js"></script>
-<script src="audio.js"></script>
-<script src="game.js"></script>
-<script src="meta.js"></script>
-<script src="sprint.js"></script>
-<script src="rush.js"></script>
-<script src="drive.js"></script>
-<script src="thumbs.js"></script>
-<script src="look.js"></script>
-<script src="crews.js"></script>
-<script src="career.js"></script>
-<script src="boot.js"></script>
-<script src="hooks.js"></script>
+<script src="visuals.js?v=06"></script>
+<script src="tracks.js?v=06"></script>
+<script src="district.js?v=06"></script>
+<script src="lite.js?v=06"></script>
+<script src="sponsors.js?v=06"></script>
+<script src="content.js?v=06"></script>
+<script src="fleet.js?v=06"></script>
+<script src="studio.js?v=06"></script>
+<script src="audio.js?v=06"></script>
+<script src="game.js?v=06"></script>
+<script src="meta.js?v=06"></script>
+<script src="sprint.js?v=06"></script>
+<script src="rush3d.js?v=06"></script>
+<script src="rush.js?v=06"></script>
+<script src="air.js?v=06"></script>
+<script src="drive.js?v=06"></script>
+<script src="thumbs.js?v=06"></script>
+<script src="look.js?v=06"></script>
+<script src="crews.js?v=06"></script>
+<script src="cinema.js?v=06"></script>
+<script src="career.js?v=06"></script>
+<script src="boot.js?v=06"></script>
+<script src="hooks.js?v=06"></script>
+<script src="underground.js?v=06"></script>
+<script src="tour.js?v=06"></script>
+<script src="viewer.js?v=06"></script>
+<div id="ug-rotate"><strong>↻</strong><h2>Turn your phone sideways</h2><p>AutoTech Rush is designed for landscape play.</p></div>
 
 </body>
 </html>
+
+

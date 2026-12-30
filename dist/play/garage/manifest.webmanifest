@@ -1,17 +1,33 @@
 {
-  "name": "AutoTech Garage",
-  "short_name": "ATR Garage",
-  "description": "A daily car puzzle, an endless Toronto expressway run, and a garage to build. From AutoTech Review.",
+  "name": "AutoTech Rush",
+  "short_name": "ATR Rush",
+  "description": "Race 19 Toronto routes in AutoTech Rush. Inspect 45 vehicles in the 3D showroom, try Quick Drive, escape police or build a racing career.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "landscape",
   "background_color": "#0a0c15",
   "theme_color": "#0a0c15",
-  "categories": ["games", "entertainment"],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
   "icons": [
-    { "src": "icon-192.png",  "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png",  "sizes": "512x512", "type": "image/png" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }

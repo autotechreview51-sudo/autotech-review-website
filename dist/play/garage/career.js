@@ -93,7 +93,7 @@ const Career = (() => {
       win=p===1?e.prize:p===2&&r.field>2?r50(e.prize*.4):0; C.cash+=win; if(p===1){ C.st.wins++;
         if(e.cup){ C.cup=(C.cup||0)+1;rows.push(['Toronto Cup',C.cup%3?'Next round tomorrow':'Champion']); }
       } C.rep=Math.min(100,C.rep+(p===1?4:p===2?1:0)); C.events=C.events.filter(x=>x!==e); note(`${e.name}: ${p<99?`finished ${p} of ${r.field}`:'did not finish'}. ${money(win-e.fee)}.`); rows.unshift(['Prize',money(win)]); spend(); result(p===1?'You won':p<99?`Finished ${p} of ${r.field}`:'Did not finish',rows,c.cond.bod<.5?'The body shop is going to love you.':''); }); }
-  function nextChapter(){ C.ch++; if(C.ch>=CH.length){ C.over=true; END.forEach(m=>tell(...m)); tell('Nadia',`${C.day} days. ${C.st.sold} cars. We open at nine tomorrow, same as always.`); } else chap().open.forEach(m=>tell(...m)); if(!C.over){ const b=pick(CARS); } save(); render(); inbox(); }
+  function nextChapter(){ C.ch++; if(C.ch>=CH.length){ C.over=true; END.forEach(m=>tell(...m)); tell('Nadia',`${C.day} days. ${C.st.sold} cars. We open at nine tomorrow, same as always.`); } else chap().open.forEach(m=>tell(...m)); if(!C.over){ const b=pick(CARS); } save(); render(); if(window.Film)Film.play(C); inbox(); }
 
   /* what the streets file needs from this one */
   const kit=()=>({ C, R, pick, money, r50, name, car, value, tell, note, save, render, spend, result, sheet, close, row, btn, kv, h, p, evCar, wear, inbox, lot });
@@ -101,7 +101,7 @@ const Career = (() => {
   /* ============================================================ screens */
   let tab='lot'; const B=()=>$('c-body'); const pic=c=>{ const i=el('img','cpic'), t=typeof THUMB!=='undefined'&&THUMB[BODY3D[car(c).body]||'sedan']; if(t) i.src=t[c.col%t.length]; i.alt=''; return i; };
   const btn=(t,c,f,dis)=>{ const b=el('button',c||'ghost',t); b.disabled=!!dis; b.onclick=f; return b; }, kv=(k,v,c)=>{ const r=el('div','kv'); r.appendChild(el('span',null,k)); r.appendChild(el('b',c,v)); return r; }, h=t=>el('h3','ch',t), p=t=>el('p','cp',t);
-  function open(){ if(!S.career||S.career.v!==1){ C=S.career=fresh(); newDay(true); CH[0].open.forEach(m=>tell(...m)); save(); tab='lot'; } C=S.career; render(); if(C.msgs.length) inbox(); if(!Rush.gfx()) Rush.load3D(); }
+  function open(){ if(!S.career||S.career.v!==1){ C=S.career=fresh(); newDay(true); CH[0].open.forEach(m=>tell(...m)); save(); tab='lot'; } C=S.career; render(); if(window.Film)Film.play(C); if(C.msgs.length) inbox(); if(!Rush.gfx()) Rush.load3D(); }
   function go(t){ tab=t; close(); show('s-career'); C=S.career; render(); if(C.msgs.length&&!$('c-sheet').dataset.hold) inbox(); }
   function render(){ if(!C) return; $('c-day').textContent=`Day ${C.day}`; $('c-slot').textContent=SLOT[Math.min(C.slot,2)]; $('c-cash').textContent=money(C.cash); $('c-debt').textContent=C.debt>0?`Loan ${money(C.debt)}`:'Loan cleared'; $('c-due').textContent=C.debt>0?`${money(Math.min(PAY,C.debt))} due in ${C.due} day${C.due===1?'':'s'}`:''; $('c-due').classList.toggle('bad',C.debt>0&&C.due<=2&&C.cash<PAY); document.querySelectorAll('#c-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab)); $('c-offers').textContent=C.offers.length||''; const b=B(); b.innerHTML=''; ({ lot:vLot, market:vMarket, events:vEvents, streets:x=>Crews.view(x,kit()), office:vOffice })[tab](b); $('c-alert').textContent=Crews.alerts(C)||''; b.scrollTop=0; }
 

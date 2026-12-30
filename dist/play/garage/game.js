@@ -37,7 +37,7 @@ const blank = {
   paints:['copper'], paint:'copper',
   rushBest:0, rushRuns:0, totalDistance:0, modeBest:{}, dailyRush:null, tut:false,
   up:{engine:0,tires:0,brakes:0,nitro:0}, rims:'stock', wing:0, glow:'off', parts:[],
-  career:null, ctl:{ steer:null, gear:'auto', cam:0, assist:true },
+  career:null, ctl:{ steer:null, gear:'auto', cam:0, assist:false },
   missions:[], mTier:{}, missionsDone:0, lastMission:[], ach:[], closeTotal:0, evaded:0, bestChain:0, wxSeen:[],
   freezes:0, freezeUsed:null, alias:null, pid:null, joined:false,
   dailyDone:{},                 // iso -> {score, results:[0..3 clue counts], solved:[bool]}

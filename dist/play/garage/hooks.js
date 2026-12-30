@@ -27,13 +27,7 @@
       next.querySelector('span').textContent=ok?'Tap to go to your collection':`${num(cost-S.credits)} credits to go`;
       next.querySelector('u').style.width=Math.min(100,S.credits/cost*100)+'%'; next.classList.toggle('lit',ok); }
   }
-  play.onclick=()=>{ $('go-rush').click(); const go=$('rush-go'), t0=Date.now(); (function wait(){ if(!$('s-rush').classList.contains('active')||$('rush-start').hidden) return; if(!go.disabled) go.click(); else if(Date.now()-t0<60000) setTimeout(wait,120); })();
-Sprint.bind();
-
-/* Offline + "Add to Home Screen". Skipped on file:// where it cannot register. */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
+  play.onclick=()=>{ Rush.challenge(null);Rush.pick('endless','downtown');show('s-rush');Rush.prime(); const go=$('rush-go'), t0=Date.now(); (function wait(){ if(!$('s-rush').classList.contains('active')||$('rush-start').hidden) return; if(!go.disabled) go.click(); else if(Date.now()-t0<60000) setTimeout(wait,120); })();
  };
   gift.onclick=()=>{ const today=torontoDate(); if(S.giftDay===today) return; const v=GIFTS[(S.giftN||0)%7]; S.giftDay=today; S.giftN=(S.giftN||0)+1; addCredits(v); save(); refreshHome(); };
   box.onclick=()=>{ if(!ready()){ $('go-rush').click(); return; } S.boxOpened=(S.boxOpened||0)+1; const roll=Math.random(); let text;
