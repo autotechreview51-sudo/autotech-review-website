@@ -4779,10 +4779,12 @@ const ATRMesh=(()=>{
      if(!parts[part]){let node=parts[part]=new Ie;if(pivot)node.position.set(...pivot);root.add(node)}
      let geo=new pe;
      geo.setAttribute('position',new Attr(p,3));geo.setAttribute('normal',new Attr(n,3));geo.setIndex(Array.from(i));
-     const metal=['steel','spoke','rotor','gold'].includes(mat),paint=mat==='paint',glass=mat==='glass',lamp=['red','white','blue'].includes(mat);
+     const metal=['steel','spoke','rotor','gold','wire','aluminum'].includes(mat),paint=mat==='paint',glass=mat==='glass'||mat==='tint',lamp=['red','white','blue'].includes(mat);
      if(!mats[mat]){
       const col=Fleet.palette[mat];
       const material=mats[mat]=new ae({color:col,side:2,roughness:metal?.245:paint?.209:glass?.079:mat==='carbon'?.34:.65,metalness:metal?.8:paint?.49:glass?.34:.06,envMapIntensity:paint?1.37:glass?1.1:1});
+      if(mat==='tint'){material.transparent=true;material.opacity=.46;material.depthWrite=false;material.side=0}
+      if(id==='gt'&&paint){material.metalness=.18;material.roughness=.185}
       if(paint||glass){
         material.onBeforeCompile=shader=>{
           shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -4794,7 +4796,7 @@ const ATRMesh=(()=>{
       }
       if(lamp){material.emissive.setHex(col);material.emissiveIntensity=mat==='white'?2.5:1.7}
      }
-     const mesh=new UA(geo,mats[mat]);mesh.castShadow=!lod&&mat!=='glass';mesh.receiveShadow=!lod;
+     const mesh=new UA(geo,mats[mat]);mesh.castShadow=!lod&&mat!=='glass'&&mat!=='tint';mesh.receiveShadow=!lod;
      if(pivot)mesh.position.set(-pivot[0],-pivot[1],-pivot[2]);
      parts[part].add(mesh)
    }
@@ -4803,9 +4805,15 @@ const ATRMesh=(()=>{
  function apply(obj,paint,phase,steer,brake,time){
  const {mats,parts,m}=obj;
  mats.paint.color.setHex(paint??m.paint);
+ if(parts.Cockpit){
+   parts.Cockpit.position.copy(parts.Body.position);parts.Cockpit.quaternion.copy(parts.Body.quaternion);
+   const wheel=parts.Steering;
+   wheel.position.set(-.405,.817,-.249).applyQuaternion(parts.Body.quaternion).add(parts.Body.position);
+   wheel.quaternion.copy(parts.Body.quaternion);wheel.rotateZ(-steer*5)
+ }
  mats.red.emissiveIntensity=brake?5:1.25;
  if(mats.blue){mats.blue.emissiveIntensity=sinFlash(time)?6:.12;mats.red.emissiveIntensity=sinFlash(time)?.75:4}
- for(const [name,o] of Object.entries(parts))if(name!=='Body'){
+ for(const [name,o] of Object.entries(parts))if(name.startsWith('Wheel')||name.startsWith('Brake')){
    o.rotation.order='YXZ';o.rotation.y=name.endsWith('F')?-steer:0;
    if(name.startsWith('Wheel'))o.rotation.x=-phase/m.R
  }

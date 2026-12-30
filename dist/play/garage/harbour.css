@@ -1,6 +1,6 @@
 #gt-launch .gt-stage{background:none;overflow:hidden;mask-image:none}
 #gt-launch .gt-stage:before,.lg-portrait{content:"";position:absolute;background-image:url(assets/chapters.webp);background-size:201% 201%;background-position:right bottom;pointer-events:none}
-#gt-launch .gt-stage:before{width:86vw;aspect-ratio:16/9;right:-5vw;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent)}
+#gt-launch .gt-stage:before{background:url(assets/tangerine.webp) center/cover no-repeat;width:84vw;aspect-ratio:16/9;right:-3.6vw;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent)}
 #gt-launch #harbor-go{position:absolute;right:5vw;top:3.3vh;min-height:7vh;border-radius:4px;cursor:pointer;border:none;background:#ff9146;color:#131825;font:900 clamp(12px,1.35vw,23px) Arial;letter-spacing:.055em;padding:0 1.2em;text-transform:uppercase}
 #harbor-go:after{content:' ↗';padding-left:1em}
 #lg .lg-portrait{height:99%;aspect-ratio:16/9;top:0;right:-2vh;mask-image:linear-gradient(90deg,transparent 14%,#000 50%);transition:opacity .6s}

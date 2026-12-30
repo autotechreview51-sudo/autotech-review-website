@@ -8,7 +8,7 @@
  $('tour-arcade').onclick=()=>{release();arcade()};
  const road=$('tour-road'),vehicle=$('tour-car'),wx=$('tour-wx'),density=$('tour-density'),view=$('tour-view'),best=$('tour-best'),start=$('tour-start');
  const tracks=Object.keys(ATR_TRACKS).filter(id=>ATR_TRACKS[id].points&&ATR_TRACKS[id].bends.length);
- const cars={gt:['Copper GT','coupe','v6','75to100',0xc4651c],v8:['Storm V8','coupe','v8','over100',0x911a22],hatch:['Northline','hatch','i4','under30',0x188ffe]};
+ const cars={gt:['Copper GT','coupe','v6','75to100',Fleet.models.gt.paint],v8:['Storm V8','coupe','v8','over100',0x911a22],hatch:['Northline','hatch','i4','under30',0x188ffe]};
  cars.street=['Apex S6','sedan','i6','40to55',0x3478c2];
  for(const [id,label] of [['street','Apex S6 · I6'],...CARS.map(c=>[c.id,c.make+' '+c.model])]){
  const opt=document.createElement('option');opt.value=id;opt.textContent=label;vehicle.appendChild(opt)}

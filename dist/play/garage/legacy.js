@@ -30,7 +30,7 @@ window.Legacy=(()=>{
  }
  dialog.addEventListener('cancel',e=>{e.preventDefault();back?.()});
  function top(root,label,fn=close){
-   const h=elem('header','lg-head');h.append(btn('←  Back',fn),elem('b','',label),elem('span','','TORONTO   /   09'));root.append(h)
+   const h=elem('header','lg-head');h.append(btn('←  Back',fn),elem('b','',label),elem('span','','TORONTO   /   10'));root.append(h)
  }
  const themes=[['Night shift','blue','five','blue','night'],['Redline','red','gt','red','dusk'],['Founders’ gold','black','mesh','orange','sunrise'],['Aurora','violet','mesh','mint','storm']];
  function cosmetics(){
@@ -136,7 +136,7 @@ window.Legacy=(()=>{
    if(r.kind==='story'&&!r.i){busy=false;$('gt-start').click();return}
    if(r.kind==='week'&&r.w!==L.week(torontoDate())||r.kind==='cup'&&r.month!==torontoDate().slice(0,7)){busy=false;return hub(r.kind)}
    const pb=a.pbs[r.id],t=r.targetRun||pb;
-   const look=r.kind==='story'?U.garageLook():{paint:0xc4651c,rims:'gt'};
+   const look=r.kind==='story'?U.garageLook():{paint:Fleet.models.gt.paint,rims:'stock'};
    const cfg={kind:'race',underground:true,closed:true,keyRun:true,series:true,title:r.title,goal:r.goal,route:r.route,wx:r.wx,D:r.D,seed:2877,car:U.gt,ugClass:'gt',...look,n2o:2,solo:!r.field,ghostRun:t?.samples,pb:t?.time,benchmark:t?.splits,rivals:r.field?U.field(r,5):[],tune:r.kind==='story'?U.storyTune():{eng:1,tir:2,brk:2,suspension:1,turbo:1,nitro:1}};
    record('start',r.kind);if(!S.ctl.steer)S.ctl.steer='buttons';
    let done=false;function end(rr){
@@ -185,7 +185,7 @@ window.Legacy=(()=>{
     const i=Math.min(data.length-4,Math.floor(t*8)*2),f=Math.min(1,Math.max(0,t*8-i/2));
     const s=data[i]+(data[i+2]-data[i])*f,x=data[i+1]+(data[i+3]-data[i+1])*f,v=(data[i+2]-data[i])*.8;
     const camera=cam===2?{pursuit:true}:cam===1?{cam:1}:{cam:0};
-    g.frame({modelId:'gt',ugClass:'gt',body:'gt',pos:s*10,playerX:x/580,targetX:x/580,speed:v*100,time:t,paint:0xc4651c,...(r.kind==='story'?U.garageLook():r.kind?{rims:'gt'}:{}),...camera,yaw:Math.atan2((data[i+3]-data[i+1])*.08,Math.max(3,v)),lat:0,traffic:[],events:[],pickups:[],gates:[{s:r.D,label:'FINISH',color:'#ffffff'}],shake:0,nitro:0,inv:0},paused?0:dt);
+    g.frame({modelId:'gt',ugClass:'gt',body:'gt',pos:s*10,playerX:x/580,targetX:x/580,speed:v*100,time:t,paint:Fleet.models.gt.paint,...(r.kind==='story'?U.garageLook():r.kind?{rims:'stock'}:{}),...camera,yaw:Math.atan2((data[i+3]-data[i+1])*.08,Math.max(3,v)),lat:0,traffic:[],events:[],pickups:[],gates:[{s:r.D,label:'FINISH',color:'#ffffff'}],shake:0,nitro:0,inv:0},paused?0:dt);
     stamp.textContent='SOLO REPLAY   /   '+clock(t);
     if(t>=rr.time){paused=true;pause.textContent='Restart'}
     raf=requestAnimationFrame(tick)

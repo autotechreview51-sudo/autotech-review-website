@@ -7,7 +7,7 @@ function render(model,w,h,angle,tilt,size,paint,brake=false,pan=0,rise=0,phase=0
  let B=new Float32Array(7*13000);
  for(const g of groups){
  const I=g.i,P=g.p,N=g.n,mat=g.mat,C=mat==='paint'?paint:Fleet.palette[mat],r=C>>16,b=C&255,f=(C>>8)&255;
- const body=mat==='paint',glass=mat==='glass',metal=['steel','gold','spoke','rotor'].includes(mat),led=['red','white','blue'].includes(mat);
+ const body=mat==='paint',glass=mat==='glass'||mat==='tint',metal=['steel','gold','spoke','rotor','wire','aluminum'].includes(mat),led=['red','white','blue'].includes(mat);
  const refl=body?.86:glass?1.12:metal?.45:mat==='rubber'?.026:mat==='gap'?.004:.088;
  const rot=g.part.startsWith('Wheel')?phase:0,cp=cos(rot),sp=sin(rot),pivot=anchors[g.part]||[0,0,0];
  if(B.length<P.length/3*7)B=new Float32Array(P.length/3*7);
@@ -39,13 +39,15 @@ function render(model,w,h,angle,tilt,size,paint,brake=false,pan=0,rise=0,phase=0
  const energy=ao*refl*(.48+fres*fres*.97),ref=shine*energy*255,ice=cool*energy*255;
  let diff=ao*(.37+.54*max(0,ny*.9-nx*.44+nz*.23)+.28*max(0,nx*.94+ny*.33)+.15*max(0,nz));
  if(body)diff*=.86+.23*cut(ry-.37,3)+.13*cut(rx+.68,4);
- if(glass)diff=.48;
+ if(glass)diff=.63;
+ if(m.id==='gt'&&body)diff*=1.10;
  if(metal)diff*=.44+.69*cut(ry-.25,1.35)+.43*cut(rx+.65,4)+.26*cut(Y-.48,5.7)+.215*cut(Y-.16,11);
  if(mat==='caliper')diff*=1.45;
  if(led)diff=1;
- rgba[k]=r*diff+ref*.94+ice*.42+(mat==='red'&&brake?36:0);
- rgba[k+1]=f*diff+ref+ice*.8+(mat==='red'&&brake?89:0);
- rgba[k+2]=b*diff+ref*1.12+ice+(mat==='red'&&brake?25:0);
+ const alpha=mat==='tint'&&rgba[k+3]?min(.94,.42+.42*fres):1;
+ rgba[k]=rgba[k]*(1-alpha)+alpha*r*diff+ref*.94+ice*.42+(mat==='red'&&brake?36:0);
+ rgba[k+1]=rgba[k+1]*(1-alpha)+alpha*f*diff+ref+ice*.8+(mat==='red'&&brake?89:0);
+ rgba[k+2]=rgba[k+2]*(1-alpha)+alpha*b*diff+ref*1.12+ice+(mat==='red'&&brake?25:0);
  rgba[k+3]=255;
  }
  }

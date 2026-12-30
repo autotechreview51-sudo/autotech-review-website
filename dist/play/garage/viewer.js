@@ -62,7 +62,7 @@ function select(id){
  const colors=$('ws-colors');colors.replaceChildren();
  const chips=[[paint,'Original'],[0xe2e6ed,'Pearl'],[0x262933,'Graphite'],[0xb71828,'Crimson'],[0x2361bf,'Blue'],[0xe9a329,'Gold']];
  for(const [col,label] of chips){const b=document.createElement('button');b.title=label;b.setAttribute('aria-label',label+' preview');b.style.background='#'+col.toString(16).padStart(6,'0');b.setAttribute('aria-pressed',String(col===paint));b.onclick=()=>{paint=col;for(const a of colors.children)a.setAttribute('aria-pressed',String(a===b));update()};colors.append(b)}
- pose(4)
+ if(m.id==='gt'){angle=2.32;pitch=.147;zoom=1;pan=rise=0;update()}else pose(4)
 }
 for(const item of cars){let o=document.createElement('option');o.textContent=item.name;o.value=item.id;list.append(o)}
 list.onchange=()=>select(list.value);
@@ -71,7 +71,7 @@ $('ws-prev').onclick=()=>next(-1);$('ws-next').onclick=()=>next(1);
 $('ws-lights').onclick=e=>{brake=!brake;e.currentTarget.setAttribute('aria-pressed',String(brake));update()};
 $('ws-close').onclick=()=>box.close();
 $('ws-drive').onclick=()=>{box.close();window.testModel(m.id,paint)};
-box.onclose=()=>{cancelAnimationFrame(pending);pending=0;clearTimeout(timer);active=null};
+box.onclose=()=>{if(location.hash==='#copper-gt')history.replaceState(null,'',location.pathname+location.search);cancelAnimationFrame(pending);pending=0;clearTimeout(timer);active=null};
 box.onkeydown=e=>{if(e.target===list)return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();angle+=e.key==='ArrowLeft'?-.23:.23;update()}};
 function mag(d){zoom=Math.min(3.8,Math.max(.71,zoom*d));update()}
 $('ws-zoom').firstChild.onclick=()=>mag(1.22);$('ws-zoom').lastChild.onclick=()=>mag(1/1.22);
@@ -82,4 +82,5 @@ cv.onpointerup=cv.onlostpointercapture=cv.onpointercancel=()=>active=null;
 window.addEventListener('resize',update);
 window.viewModel=(id,opts={})=>{startId=id;options=opts;box.showModal();select(id);cv.focus()};
 $('open-models').onclick=()=>window.viewModel('gt');
+if(location.hash==='#copper-gt')requestAnimationFrame(()=>window.viewModel('gt'));
 })();

@@ -32,7 +32,7 @@ const KeyRun=(()=>{
 // A club replay is a driving line, never proof of a win or a source of credits.
 const League=(()=>{
  const chapters=[
- ['The Spare Key',-1,0,'Nadia','Your uncle taped a key under the lift. It fits the copper coupe.','Bring it home past the waterfront. I want to hear that V6 again.','Finish After Rain',r=>true,'He kept a second key for you.'],
+ ['The Spare Key',-1,0,'Nadia','Your uncle taped a key under the lift. It fits the orange GT.','Bring it home past the waterfront. I want to hear that V6 again.','Finish After Rain',r=>true,'He kept a second key for you.'],
  ['Rebuilding the Garage',0,1,'Nadia','The buyer wants the lot by Friday. We owe the bank $42,000.','Finish the night run and I can turn the lights back on.','Finish the night run',r=>true,'Lights on. Both lifts work. Now we need a driver.'],
  ['The First Rival',1,2,'Mina','I learned this road in his passenger seat. He used to lift before the cranes.','Follow me through the harbour. Bring it back in the top four.','Top four',r=>r.place<=4,'You found the line. Here’s your uncle’s entry slip. Look at the date.'],
  ['Betrayal',8,3,'Nadia','That slip says he withdrew. His signature is wrong.','Cole sold our entry to Hale. Get through the factory without wrecking the evidence.','Finish under 50% damage',r=>r.dmg<50,'The marshal checked the carbon copy. Cole signed for both drivers.'],

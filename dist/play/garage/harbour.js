@@ -8,7 +8,7 @@ const Harbour=(()=>{
  <div id="hs-police"></div><div id="hs-speed"></div><div id="hs-tip"></div>
  <div class="hs-touch"><button data-k="a">◀</button><button data-k="d">▶</button><i></i><button data-k=" ">Drift</button><button data-k="s">Brake</button><button data-k="w">Gas</button></div></div>
  <section id="hs-plan"><div id="hs-plot"><canvas id="hs-atlas"></canvas><span>● You &nbsp; <b>━ GPS</b> &nbsp; <em>━ Cover</em></span></div>
- <aside><small id="hs-kicker">AUTOTECH RUSH / 09</small><h2>Golden<br>Horseshoe</h2><p id="hs-blurb"></p>
+ <aside><small id="hs-kicker">AUTOTECH RUSH / 10</small><h2>Golden<br>Horseshoe</h2><p id="hs-blurb"></p>
  <label for="hs-ride" id="hs-label">CAR</label><select id="hs-ride"></select><label for="hs-choice">DESTINATION</label><select id="hs-choice"></select><p id="hs-total"></p>
  <button class="hs-go" id="hs-route">Set GPS</button><button id="hs-free">Free roam</button><button id="hs-back">Exit</button></aside></section>
  <section id="hs-screen" hidden><article><small id="hs-chapter"></small><h2 id="hs-title"></h2><p id="hs-stats"></p><button id="hs-play" class="hs-go"></button><button id="hs-recover">Reset car</button><button id="hs-exit">Exit to garage</button></article></section>`;
@@ -105,7 +105,7 @@ const Harbour=(()=>{
  }
  function launch(){
   if(!w.chase&&ready){
-   w.car=el('ride').value||'gt';w.paint=w.car==='gt'?0xc4651c:Fleet.models[w.car].paint
+   w.car=el('ride').value||'gt';w.paint=w.car==='gt'?Fleet.models.gt.paint:Fleet.models[w.car].paint
   }
   change('run');Music.stop();Sound.configure({turbo:1});
   Sound.start(({gt:'v6',elite:'v8',street:'i6',rook:'i4'})[w.car]||ENGINE_OF[w.car]||'i4');
@@ -116,7 +116,7 @@ const Harbour=(()=>{
  }
  function open(chase){
   if(!deck.open)deck.showModal();deck.insertBefore(air,el('game'));Music.stop();
-  w=G.begin(chase);w.paint=0xc4651c;w.car='gt';ready=true;view=0;
+  w=G.begin(chase);w.paint=Fleet.models.gt.paint;w.car='gt';ready=true;view=0;
   if(chase)launch();else map()
  }
  function drive(gps){

@@ -53,7 +53,7 @@ const Underground=(()=>{
   const money=n=>n.toLocaleString('en-CA')+' CR', selected=()=>cars.find(c=>c.id===state.selected), outfit=()=>state.cars[state.selected];
   const saveState=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notice='Progress only lasts this session.';$('key-progress').textContent=notice;}};
   const hex=s=>parseInt(s.replace('#',''),16);
-  const look=u=>({paint:hex(PAINTS.find(p=>p.id===u.paint)?.hex||'#c4651c'),rims:u.rims,wing:u.wing,glow:GLOWS.find(g=>g.id===u.glow)?.hex?hex(GLOWS.find(g=>g.id===u.glow).hex):0});
+  const look=(u,id=state.selected)=>({paint:id==='gt'&&u.paint==='copper'?Fleet.models.gt.paint:hex(PAINTS.find(p=>p.id===u.paint)?.hex||'#c4651c'),rims:u.rims,wing:u.wing,glow:GLOWS.find(g=>g.id===u.glow)?.hex?hex(GLOWS.find(g=>g.id===u.glow).hex):0});
   const tune=u=>({eng:u.engine,tir:u.tires,brk:u.brakes,suspension:u.suspension,turbo:u.turbo,nitro:u.nitro});
   const node=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
   function action(label,fn,disabled=false){const b=node('button','ug-action',label);b.disabled=disabled;b.onclick=fn;return b;}
@@ -86,7 +86,13 @@ const Underground=(()=>{
   function styling(h){
     panel(h,'Exterior workshop');const u=outfit();
     const groups=[['paint','Paint',PAINTS],['rims','Rims',RIMS],['wing','Aero / rear extensions',WINGS],['glow','Underglow',GLOWS]];
-    for(const [k,label,list] of groups){h.append(node('h3','',label));const grid=node('div','ug-parts');list.forEach(v=>{const owned=u.owned[k].includes(v.id),b=action(v.name+' · '+(u[k]===v.id?'Equipped':owned?'Fit':money(v.cost)),()=>equip(k,v.id,v.cost),u[k]===v.id||(!owned&&state.cash<v.cost));if(v.hex)b.style.borderLeft='5px solid '+v.hex;grid.append(b);});h.append(grid);}
+    for(const [k,label,list] of groups){h.append(node('h3','',label));const grid=node('div','ug-parts');list.forEach(item=>{let v=item;
+      if(state.selected==='gt'){
+        if(k==='paint'&&v.id==='copper')v={...v,name:'Tangerine',hex:'#ff7906'};
+        if(k==='wing'&&v.id===0)v={...v,name:'Factory wing'};
+        if(k==='rims'&&v.id==='stock')v={...v,name:'Cross-laced'};
+      }
+      const owned=u.owned[k].includes(v.id),b=action(v.name+' · '+(u[k]===v.id?'Equipped':owned?'Fit':money(v.cost)),()=>equip(k,v.id,v.cost),u[k]===v.id||(!owned&&state.cash<v.cost));if(v.hex)b.style.borderLeft='5px solid '+v.hex;grid.append(b);});h.append(grid);}
     h.append(node('h3','','Complete design packages'));
     patterns.forEach(p=>{const owned=u.owned.design.includes(p.id);h.append(row(p.name,'Coordinated paint, wheels, aero and lighting',action(owned?'Fit':money(p.cost),()=>{const fit=()=>{for(const k of ['paint','rims','wing','glow']){u[k]=p[k];if(!u.owned[k].includes(p[k]))u.owned[k].push(p[k]);}if(!owned)u.owned.design.push(p.id);};if(owned){fit();saveState();render();}else buy(p.cost,fit,p.name+' installed');},!owned&&state.cash<p.cost)));});
   }
@@ -194,7 +200,7 @@ $('ug-preview').dataset.sign=state.series?.legacy||['Five Lug • Bay 01','Five 
       results(r,rr)
     };
     try{
-      await Drive.start({kind:'race',keyRun:true,claimed:log.daily[r.date]||0,underground:true,closed:true,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:2877,car:cars[2],ugClass:'gt',tune:tune(u),...look(u),n2o:2,solo:daily,ghostRun:prev?.samples,pb:prev?.time,benchmark:prev?.splits,rivals:daily?[]:field(r,7)},end)
+      await Drive.start({kind:'race',keyRun:true,claimed:log.daily[r.date]||0,underground:true,closed:true,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:2877,car:cars[2],ugClass:'gt',tune:tune(u),...look(u,'gt'),n2o:2,solo:daily,ghostRun:prev?.samples,pb:prev?.time,benchmark:prev?.splits,rivals:daily?[]:field(r,7)},end)
     }catch(err){console.error(err);if(handled)throw err;end({how:'unavailable'})}
   }
   $('key-daily').onclick=()=>keyRace(true);
@@ -239,7 +245,7 @@ $('ug-preview').dataset.sign=state.series?.legacy||['Five Lug • Bay 01','Five 
       }if(free){if(solo&&rr.how==='done'){state.solo??={};if(rr.time<(state.solo[i]??Infinity)){state.solo[i]=rr.time;state.ghosts??={};state.ghosts[i]=rr.samples;}saveState();}notice=rr.how==='done'&&solo?(state.solo[i]===rr.time?'New personal best':'Time trial complete'):rr.how==='done'?'Practice · '+rr.place+' / '+rr.field+' · '+rr.time.toFixed(1)+' s · '+(rr.drift||0)+' drift pts':rr.how==='unavailable'?'3D unavailable':'Practice ended';tab='practice';navStack=['s-home'];open();podium(r,i,true,rr,false);return;}const finished=rr.how==='done',win=finished&&(r.mode==='drift'?(rr.drift||0)>=r.target:rr.place===1);
       const reward=finished?(win?r.purse:Math.round(r.purse*.30))+Math.min(350,Math.floor((rr.drift||0)/10)):0;
       state.cash+=reward;if(finished){state.races++;if(win)state.wins++;if(win&&i===state.rank)state.rank++;const prev=state.best[i];if(!prev||rr.time<prev.time||rr.drift>prev.drift)state.best[i]={time:Math.min(prev?.time??Infinity,rr.time),drift:Math.max(prev?.drift||0,rr.drift||0)};}notice=(win?'VICTORY':finished?'Finished '+rr.place+' / '+rr.field:rr.how==='unavailable'?'3D unavailable':'Race ended')+' · '+money(reward)+' earned'+(win&&i+1===state.rank&&state.rank<events.length?' · Next race unlocked':'')+(finished?' · Drift '+(rr.drift||0)+' pts':'');saveState();tab='races';navStack=['s-home'];open();podium(r,i,false,rr,win&&i+1<events.length);};
-    try{await Drive.start({kind:'race',underground:true,closed:true,driftTarget:gt||free&&solo?0:r.target,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:3001+i*124,car:c,ugClass:c.id,tune:tune(u),...look(u),n2o:1+u.nitro,solo:!gt&&free&&solo,ghostRun:!gt&&free&&solo?state.ghosts?.[i]:null,pb:state.solo?.[i],rivals:gt?field(r,7):free&&solo?[]:field(r,i),tip:!gt&&free&&solo?'SOLO TIME TRIAL':r.mode==='drift'?'HOLD DRIFT AND STEER · '+r.target+' POINTS':'MANUAL STEERING · FINISH FIRST IN THE '+(r.field+1)+'-CAR FIELD'},result);}catch(err){console.error(err.stack);result({how:'unavailable',time:0,drift:0});}
+    try{await Drive.start({kind:'race',underground:true,closed:true,driftTarget:gt||free&&solo?0:r.target,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:3001+i*124,car:c,ugClass:c.id,tune:tune(u),...look(u,c.id),n2o:1+u.nitro,solo:!gt&&free&&solo,ghostRun:!gt&&free&&solo?state.ghosts?.[i]:null,pb:state.solo?.[i],rivals:gt?field(r,7):free&&solo?[]:field(r,i),tip:!gt&&free&&solo?'SOLO TIME TRIAL':r.mode==='drift'?'HOLD DRIFT AND STEER · '+r.target+' POINTS':'MANUAL STEERING · FINISH FIRST IN THE '+(r.field+1)+'-CAR FIELD'},result);}catch(err){console.error(err.stack);result({how:'unavailable',time:0,drift:0});}
   }
   $('gt-start').onclick=()=>keyRace(false);
   $('gt-garage').onclick=garage;
@@ -254,7 +260,7 @@ $('ug-preview').dataset.sign=state.series?.legacy||['Five Lug • Bay 01','Five 
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&previewing){stopPreview();}else if(!document.hidden&&$('s-underground').classList.contains('active')&&!previewing&&!busy&&$('gt-launch').hidden)preview().catch(()=>{});});
   function series(){return state.series??={chapter:0,pbs:{},months:{},unlocks:[],scenes:{}}}
   function victory(prize){state.cash+=prize;saveState();intro();fanfare(true)}
-  function garageLook(){const u=state.cars.gt||defaultCar('gt');return look(u)}
+  function garageLook(){const u=state.cars.gt||defaultCar('gt');return look(u,'gt')}
   function styleReward(p,r,g,finish){
     for(const u of Object.values(state.cars))for(const [k,v] of Object.entries({paint:p,rims:r,glow:g})){
       if(!u.owned[k].includes(v))u.owned[k].push(v);

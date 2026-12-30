@@ -211,7 +211,7 @@ const Skyline=(()=>{
     let m=pool[i];
     if(!m||m.m.id!==id){
      if(m){m.dispose();world.remove(m.shadow);m.shadow.geometry.dispose()}
-     m=pool[i]=T.models.make(id,'gt',u===w.p?1:0,i?1:0);
+     m=pool[i]=T.models.make(id,id==='gt'?'stock':'gt',id==='gt'?0:u===w.p?1:0,i?1:0);
      m.shadow=new T.Mesh(new T.Plane(4.6,7),shadowMat);m.shadow.rotation.x=-PI/2;world.add(m.root,m.shadow)
     }
     m.root.visible=m.shadow.visible=true;m.shadow.position.set(u.x,.059,u.z);m.shadow.rotation.z=PI*.5-u.h;
@@ -311,7 +311,7 @@ const Skyline=(()=>{
       continue
      }
      c.fillStyle="#030917ac";c.beginPath();c.ellipse(q.x,q.y-q.k*.08,q.k*1.42,q.k*.61,0,0,2*PI);c.fill();
-     Studio.race(c,q.x,q.y,q.k,id,isMe?w.paint:u.paint||0x152237,isMe?Math.round(angle*10)/10:Math.round(angle*3)/3,isMe&&w.brake,isMe?1:0,'gt',false,0,true);
+     Studio.race(c,q.x,q.y,q.k,id,isMe?w.paint:u.paint||0x152237,isMe?Math.round(angle*10)/10:Math.round(angle*3)/3,isMe&&w.brake,id==='gt'?0:isMe?1:0,id==='gt'?'stock':'gt',false,0,true);
      if(police){
       const red=sin(w.t*22)>0;
       for(const n of [-1,1]){
