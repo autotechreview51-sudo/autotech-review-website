@@ -1,7 +1,7 @@
 {
   "name": "AutoTech Rush",
   "short_name": "ATR Rush",
-  "description": "Race 19 Toronto routes in AutoTech Rush. Inspect 45 vehicles in the 3D showroom, try Quick Drive, escape police or build a racing career.",
+  "description": "Explore 21 towns and cities around Lake Ontario and race 19 Toronto routes. Inspect 45 vehicles in the 3D showroom, try Quick Drive, escape police or build a racing career.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

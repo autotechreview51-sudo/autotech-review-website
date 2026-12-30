@@ -1,0 +1,61 @@
+#gt-launch .gt-stage{background:none;overflow:hidden;mask-image:none}
+#gt-launch .gt-stage:before,.lg-portrait{content:"";position:absolute;background-image:url(assets/chapters.webp);background-size:201% 201%;background-position:right bottom;pointer-events:none}
+#gt-launch .gt-stage:before{width:86vw;aspect-ratio:16/9;right:-5vw;top:50%;transform:translateY(-50%);mask-image:linear-gradient(transparent,#000 12%,#000 83%,transparent)}
+#gt-launch #harbor-go{position:absolute;right:5vw;top:3.3vh;min-height:7vh;border-radius:4px;cursor:pointer;border:none;background:#ff9146;color:#131825;font:900 clamp(12px,1.35vw,23px) Arial;letter-spacing:.055em;padding:0 1.2em;text-transform:uppercase}
+#harbor-go:after{content:' ↗';padding-left:1em}
+#lg .lg-portrait{height:99%;aspect-ratio:16/9;top:0;right:-2vh;mask-image:linear-gradient(90deg,transparent 14%,#000 50%);transition:opacity .6s}
+#lg .lg-portrait.Nadia{background-position:left top}
+#lg .lg-portrait.Mina{background-position:right top}
+#lg .lg-portrait.Cole{background-position:left bottom}
+#lg .lg-portrait.cut{opacity:0}
+#lg .lg-portrait.poster{position:fixed;z-index:-1;mask-image:linear-gradient(90deg,transparent 36%,#000 92%);opacity:.68}
+#lg.lg-film .lg-title{padding:9vh 6vw 24vh;background:linear-gradient(135deg,#030710ec,transparent 65%)}
+#lg.lg-film .lg-title h2{max-width:51vw;text-shadow:0 2px 24px #061020}
+#lg.lg-film .lg-dialogue{padding-top:17vh;background:linear-gradient(transparent,#040a13e0 52%,#040811)}
+#lg.lg-film .lg-dialogue p{max-width:49ch}
+#harbour{position:fixed;inset:0;color:white;background:#080f1b;width:100vw;height:100dvh;max-height:none;max-width:none;margin:0;padding:0;border:none;overflow:hidden;isolation:isolate;font:600 clamp(12px,1.18vw,20px)/1.35 Arial;touch-action:none}
+#harbour *{box-sizing:border-box;user-select:none}
+#harbour [hidden]{display:none!important}
+#harbour button,#harbour select{border:1px solid #718ca96b;border-radius:5px;background:#111e31db;color:#fff;font:700 1em Arial;cursor:pointer;min-height:max(31px,6.4vh);padding:.5em 1em;width:auto;touch-action:manipulation}
+#harbour button:hover,#harbour button:focus-visible{border-color:#ffc18b}
+#harbour button:active{filter:brightness(1.5)}
+#harbour button.hs-go,#harbour [data-k=w]{background:#ff934b;color:#101521;border-color:#ffa05e}
+#harbour #air-unit,#hs-road,#hs-game,#hs-plan,#hs-screen{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#harbour #air-unit{pointer-events:none}
+#hs-road{background:radial-gradient(ellipse at 67% 22%,#ffe7ab 0%,#ff995f9e 7%,transparent 27%),linear-gradient(#263654,#95758c 13%,#ffac6e 24%,#65758a 36%)}
+#hs-game{background:linear-gradient(180deg,#060b1659,transparent 28%,transparent 72%,#020714ab);text-shadow:0 2px 5px #030711}
+#hs-game header,#hs-speed,#hs-police,#hs-tip,#hs-map{position:absolute}
+#hs-game header{top:3vh;left:2.3vw;display:grid;gap:.6vh;justify-items:start;max-width:35vw}
+#hs-town{margin-top:.7vh;text-transform:uppercase;font:italic 900 1.23em Arial;letter-spacing:.01em}
+#hs-dir{background:#0d1b2bcc;color:#ffc385;padding:.38em .65em;border-radius:3px}
+#hs-dir:empty{display:none}
+#harbour #hs-map{right:2vw;top:3vh;padding:0;width:min(18vw,32vh);min-width:106px;aspect-ratio:1;border-radius:8px;overflow:hidden;box-shadow:0 5px 30px #03081180}
+#hs-radar,#hs-atlas{width:100%;height:100%;display:block}
+#hs-map span{position:absolute;bottom:0;right:0;background:#040c17c9;font-size:.78em;padding:4px 8px}
+#hs-speed,#hs-police,#hs-tip{left:50%;transform:translateX(-50%);text-align:center}
+#hs-speed{bottom:3vh;white-space:nowrap;letter-spacing:.07em;font:800 .88em Arial}
+#hs-speed b{font:italic 900 3.1em Arial;letter-spacing:-.05em}
+#hs-police{top:2vh;background:#071224d9;padding:.5em 1.4em;border-top:3px solid #ff5355;font-size:.9em}
+#hs-police b{font:900 1.2em Arial;letter-spacing:.07em}
+#hs-tip{bottom:15vh;background:#060e1be0;padding:.68em 1.5em;border-radius:6px;max-width:52vw;width:max-content}
+#hs-plan{display:grid;grid-template-columns:1fr 30%;background:#0d1826}
+#hs-plot{position:relative;min-width:0;min-height:0;background:#111c29}
+#hs-atlas{cursor:crosshair;position:absolute;inset:0}
+#hs-plot span{position:absolute;bottom:1.7vh;right:2vw;background:#08111ccc;padding:.36em .78em;border-radius:3px;font-size:.88em}
+#hs-plot b{color:#ffa158}
+#hs-plot em{font-style:normal;color:#59ebe0}
+#hs-plan aside{height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:3vh 2.45vw;gap:1.5vh;background:linear-gradient(140deg,#162539,#050916);overflow:auto;touch-action:pan-y}
+#harbour small,#harbour label{font:800 .85em Arial;letter-spacing:.14em;color:#ffb67e}
+#harbour h2{font:italic 950 min(4.05vw,7.3vh)/.93 Arial;letter-spacing:-.045em;text-transform:uppercase;margin:.25em 0}
+#harbour p{font:500 1.02em/1.44 Arial;color:#bdcfe0;margin:0 0 .55em}
+#harbour select{width:100%;appearance:auto;background:#213349}
+#hs-screen{display:grid;place-items:center;background:#030914b8}
+#hs-screen article{background:#0b1626f5;padding:6vh 5vw;border-top:3px solid #fa9548;max-width:79vw}
+#hs-screen button{margin:.5em .65em 0 0}
+#harbour .hs-touch{display:none;position:absolute;bottom:5vh;left:2.5vw;right:2.5vw;gap:1.2vw;align-items:end}
+#harbour .hs-touch i{flex:1}
+#harbour .hs-touch button{width:9vw;height:15vh;min-width:49px;min-height:40px;padding:0;touch-action:none;background:#0d192dc7}
+#harbour .hs-touch [data-k=w]{background:#ff9a51e6;height:19vh}
+@media(pointer:coarse),(hover:none){#harbour .hs-touch{display:flex}#hs-tip{bottom:24vh}#hs-speed b{font-size:2em}}
+@media(max-height:510px){#hs-plan h2 br{display:none}#hs-plan h2{font-size:0!important}#hs-plan h2:before{content:"GOLDEN HORSESHOE";font-size:min(3vw,4.3vh)}#hs-plan p#hs-blurb{display:none}#hs-plan aside{padding:2vh 2vw;gap:1vh}#harbour p{font-size:11px;margin-bottom:0}#hs-plan small{display:none}#hs-plan h2{font-size:6.4vh}#harbour label{margin-top:1vh}#harbour #hs-plan button,#harbour select{min-height:28px;padding:.38em .55em}#hs-game header{font-size:10px}}
+@media(orientation:portrait){#harbour[open]>*{display:none!important}#harbour[open]:after{content:'Rotate to landscape to play AutoTech Rush';display:grid;height:100%;place-content:center;font-size:4vw}}

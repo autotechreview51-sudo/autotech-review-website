@@ -1,441 +1,597 @@
-/* ===========================================================================
-   AutoTech Garage — CAR DATABASE
-   ---------------------------------------------------------------------------
-   THIS IS THE FILE YOU EDIT. You never need to touch game.js.
-
-   To add a car, copy any block below and change the values.
-   Clues are revealed TOP TO BOTTOM, so order them vague -> obvious.
-   Six clues per car works best. Five or seven is fine too.
-
-   price band options: "under30" "30to40" "40to55" "55to75" "75to100" "over100"
-   body options:       "sedan" "hatch" "coupe" "suv" "truck" "van" "wagon"
-
-   Prices are approximate 2026 Canadian MSRP bands before freight, HST and
-   dealer fees. VERIFY THESE AGAINST CURRENT WINDOW STICKERS BEFORE YOU
-   PUBLISH — they move every model year and you are the one with the data.
-   =========================================================================== */
-
-const CARS = [
-
-/* ---------- TOYOTA ---------- */
-{ id:"toyota-corolla", make:"Toyota", model:"Corolla", body:"sedan", price:"under30",
-  clues:[
-    "A compact sedan that has been on sale somewhere in the world since 1966.",
-    "Japanese badge, though the ones sold here are largely built in North America.",
-    "Front-wheel drive, four-cylinder, with a hybrid offered across most of the range.",
-    "Starts in the mid-twenties in Canada — one of the cheapest new cars you can still buy.",
-    "Nobody buys it to be thrilled. They buy it because it will start in February.",
-    "It is the best-selling nameplate in automotive history."
-  ]},
-
-{ id:"toyota-rav4", make:"Toyota", model:"RAV4", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover and, by volume, the default family vehicle in this country.",
-    "Japanese badge, assembled in Ontario and Kentucky among other places.",
-    "Four-cylinder, available all-wheel drive, with hybrid and plug-in hybrid versions.",
-    "Lands in the mid-thirties to mid-forties depending on trim.",
-    "The plug-in version is quicker to 100 km/h than several sports cars from the 1990s.",
-    "It outsells every passenger car in Canada and has done for years."
-  ]},
-
-{ id:"toyota-gr86", make:"Toyota", model:"GR86", body:"coupe", price:"30to40",
-  clues:[
-    "A small two-door coupe with 2+2 seating and a very low driving position.",
-    "A Japanese co-development — two badges, one car, built in the same plant.",
-    "Naturally aspirated flat-four, front engine, rear-wheel drive, manual available.",
-    "Mid-thirties — about the cheapest rear-drive manual coupe on the market.",
-    "Roughly 230 horsepower. The point was never the number.",
-    "Its twin wears a Subaru badge and is called the BRZ."
-  ]},
-
-{ id:"toyota-tacoma", make:"Toyota", model:"Tacoma", body:"truck", price:"40to55",
-  clues:[
-    "A mid-size pickup with a near-religious following and brutal resale value.",
-    "Japanese badge, built in Mexico, sold almost entirely in North America.",
-    "Turbo four-cylinder now, with a hybrid option, body-on-frame, four-wheel drive.",
-    "Forties into the sixties once you start climbing the off-road trims.",
-    "Owners keep them for fifteen years and still get real money back.",
-    "Its off-road trims are called TRD Pro and Trailhunter."
-  ]},
-
-{ id:"toyota-sienna", make:"Toyota", model:"Sienna", body:"van", price:"55to75",
-  clues:[
-    "A three-row people mover with sliding doors and no non-hybrid option at all.",
-    "Japanese badge, built in Indiana.",
-    "Hybrid-only four-cylinder, with available all-wheel drive.",
-    "Mid-fifties and up — vans are not cheap any more.",
-    "It returns fuel economy a compact sedan would have been proud of ten years ago.",
-    "Toyota's minivan, and the only hybrid-only one in its class."
-  ]},
-
-/* ---------- HONDA ---------- */
-{ id:"honda-civic", make:"Honda", model:"Civic", body:"sedan", price:"under30",
-  clues:[
-    "A compact that has been the best-selling car in Canada more years than not.",
-    "Japanese badge with deep Ontario roots.",
-    "Front-wheel drive four-cylinder, hybrid across much of the range, manual in the hot ones.",
-    "High twenties to start, well past forty for the quickest version.",
-    "Generations of Canadian teenagers learned to drive in one.",
-    "Its hottest version wears a Type R badge and front-drive lap records."
-  ]},
-
-{ id:"honda-cr-v", make:"Honda", model:"CR-V", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover that spends its life trading the sales crown with one Toyota rival.",
-    "Japanese badge, built in Ontario among other plants.",
-    "Four-cylinder, available all-wheel drive, hybrid on the upper trims.",
-    "Mid-thirties to high forties.",
-    "Famous for a cavernous rear seat and a cargo floor you can actually use.",
-    "Honda's compact SUV — the RAV4's oldest enemy."
-  ]},
-
-{ id:"honda-accord", make:"Honda", model:"Accord", body:"sedan", price:"40to55",
-  clues:[
-    "A mid-size sedan in a segment that has mostly been abandoned by everyone else.",
-    "Japanese badge, built in Ohio.",
-    "Front-wheel drive, with the volume trims running a two-motor hybrid system.",
-    "Low forties.",
-    "Road testers keep handing it awards while buyers keep buying crossovers instead.",
-    "Honda's mid-size sedan, sold alongside the Civic for nearly fifty years."
-  ]},
-
-{ id:"honda-pilot", make:"Honda", model:"Pilot", body:"suv", price:"55to75",
-  clues:[
-    "A three-row SUV squarely aimed at families who refuse to drive a van.",
-    "Japanese badge, built in Alabama.",
-    "V6, available all-wheel drive, eight seats in some configurations.",
-    "Mid-fifties to seventies.",
-    "There is a genuinely capable off-road trim that most buyers will never use.",
-    "Honda's largest SUV — the off-road version is called TrailSport."
-  ]},
-
-/* ---------- HYUNDAI ---------- */
-{ id:"hyundai-elantra", make:"Hyundai", model:"Elantra", body:"sedan", price:"under30",
-  clues:[
-    "A compact sedan with sharply creased sheet metal that divides opinion.",
-    "Korean badge, built in Alabama and Korea.",
-    "Front-wheel drive four-cylinder, hybrid available, and a genuinely hot N version.",
-    "Low twenties to start; the N version is a different conversation.",
-    "The warranty is one of the main reasons people cross-shop it.",
-    "Hyundai's compact sedan, the Civic and Corolla's direct rival."
-  ]},
-
-{ id:"hyundai-tucson", make:"Hyundai", model:"Tucson", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover with daytime running lights hidden in the grille.",
-    "Korean badge, with North American assembly.",
-    "Four-cylinder, available all-wheel drive, hybrid and plug-in hybrid offered.",
-    "Low thirties to high forties.",
-    "Interior space embarrasses several vehicles a size class above it.",
-    "Hyundai's compact SUV — the one with the disappearing grille lights."
-  ]},
-
-{ id:"hyundai-ioniq5", make:"Hyundai", model:"IONIQ 5", body:"hatch", price:"55to75",
-  clues:[
-    "A battery-electric crossover styled like an eighties hatchback scaled up.",
-    "Korean badge, now also assembled in Georgia.",
-    "Electric only, rear or all-wheel drive, on an 800-volt architecture.",
-    "Mid-fifties to seventies before any rebate.",
-    "That 800-volt system means genuinely fast DC charging when you find a good charger.",
-    "Hyundai's retro-futurist EV with the pixel lights — the N version is a monster."
-  ]},
-
-{ id:"hyundai-santa-fe", make:"Hyundai", model:"Santa Fe", body:"suv", price:"40to55",
-  clues:[
-    "A mid-size three-row SUV that recently went full boxy Land-Rover-adjacent.",
-    "Korean badge.",
-    "Four-cylinder turbo or hybrid, available all-wheel drive, six or seven seats.",
-    "Low forties to high fifties.",
-    "The H-shaped lights front and rear are the giveaway.",
-    "Hyundai's three-row SUV — the one that reinvented itself as a box."
-  ]},
-
-/* ---------- KIA ---------- */
-{ id:"kia-telluride", make:"Kia", model:"Telluride", body:"suv", price:"55to75",
-  clues:[
-    "A big three-row SUV that sold out for years on reputation alone.",
-    "Korean badge, built in Georgia.",
-    "V6, available all-wheel drive, eight seats.",
-    "Mid-fifties into the seventies.",
-    "It won North American Utility of the Year and dealers added markups for years after.",
-    "Kia's full-size SUV — the boxy one named after a Colorado town."
-  ]},
-
-{ id:"kia-ev6", make:"Kia", model:"EV6", body:"hatch", price:"55to75",
-  clues:[
-    "A low, wide electric crossover with a sharply tapered roof.",
-    "Korean badge, sharing its bones with a Hyundai sibling.",
-    "Electric, rear or all-wheel drive, 800-volt architecture.",
-    "Mid-fifties to eighties depending on how far up you go.",
-    "The hottest version will out-accelerate most supercars from a decade ago.",
-    "Kia's electric crossover — the GT version makes well over 500 horsepower."
-  ]},
-
-{ id:"kia-seltos", make:"Kia", model:"Seltos", body:"suv", price:"under30",
-  clues:[
-    "A subcompact crossover that punches above its footprint on interior room.",
-    "Korean badge.",
-    "Four-cylinder, available all-wheel drive on most trims.",
-    "High twenties to high thirties.",
-    "A popular first new vehicle for buyers who want AWD without a big payment.",
-    "Kia's small SUV, slotted below the Sportage."
-  ]},
-
-{ id:"kia-carnival", make:"Kia", model:"Carnival", body:"van", price:"40to55",
-  clues:[
-    "A three-row box with sliding doors that its maker insists on calling an MPV.",
-    "Korean badge.",
-    "V6 or hybrid, front-wheel drive, seven or eight seats.",
-    "Mid-forties to high sixties.",
-    "The upper trims have reclining second-row thrones with leg rests.",
-    "Kia's minivan — the one styled hard enough that buyers pretend it is an SUV."
-  ]},
-
-/* ---------- MAZDA ---------- */
-{ id:"mazda-cx5", make:"Mazda", model:"CX-5", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover that has outlived three product cycles on looks and steering feel.",
-    "Japanese badge, built in Japan.",
-    "Four-cylinder, turbo optional, standard all-wheel drive in this market.",
-    "Low thirties to high forties.",
-    "It drives like something that costs considerably more than it does.",
-    "Mazda's compact SUV — AWD standard on every Canadian trim."
-  ]},
-
-{ id:"mazda-mx5", make:"Mazda", model:"MX-5", body:"coupe", price:"30to40",
-  clues:[
-    "A two-seat convertible that weighs about as much as a loaded compact sedan.",
-    "Japanese badge, built in Hiroshima.",
-    "Front-engine, rear-wheel drive, four-cylinder, six-speed manual the obvious choice.",
-    "Mid-thirties to mid-forties.",
-    "Around 180 horsepower, under 1,100 kg, and that is the entire point.",
-    "The best-selling two-seat roadster ever made — also known as the Miata."
-  ]},
-
-{ id:"mazda-cx90", make:"Mazda", model:"CX-90", body:"suv", price:"55to75",
-  clues:[
-    "A three-row SUV built on a rear-biased platform while its rivals went front-drive.",
-    "Japanese badge.",
-    "Inline-six with a mild hybrid, or a plug-in four, standard all-wheel drive.",
-    "Mid-fifties into the seventies.",
-    "An inline-six, longitudinally mounted — the layout is a BMW move, not a Mazda one.",
-    "Mazda's largest SUV and its push into near-luxury."
-  ]},
-
-/* ---------- NISSAN ---------- */
-{ id:"nissan-rogue", make:"Nissan", model:"Rogue", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover and comfortably its maker's volume vehicle in Canada.",
-    "Japanese badge, built in Tennessee.",
-    "Three-cylinder variable-compression turbo, available all-wheel drive.",
-    "Low thirties to high forties.",
-    "The engine can physically change its own compression ratio on the fly.",
-    "Nissan's compact SUV — the RAV4 and CR-V's third rival."
-  ]},
-
-{ id:"nissan-z", make:"Nissan", model:"Z", body:"coupe", price:"55to75",
-  clues:[
-    "A two-door sports coupe whose styling deliberately quotes its own ancestors.",
-    "Japanese badge.",
-    "Twin-turbo V6, rear-wheel drive, six-speed manual available.",
-    "Mid-fifties to seventies.",
-    "Roughly 400 horsepower, and the rear lights are a direct nod to the 300ZX.",
-    "Nissan's sports car — the nameplate that started with the 240Z in 1969."
-  ]},
-
-{ id:"nissan-kicks", make:"Nissan", model:"Kicks", body:"suv", price:"under30",
-  clues:[
-    "A subcompact crossover aimed squarely at the cheapest end of the new market.",
-    "Japanese badge, built in Mexico.",
-    "Four-cylinder, with all-wheel drive now available.",
-    "Low to high twenties.",
-    "For a long time it was front-drive only, which hurt it badly in this market.",
-    "Nissan's smallest crossover, below the Rogue."
-  ]},
-
-/* ---------- FORD ---------- */
-{ id:"ford-f150", make:"Ford", model:"F-150", body:"truck", price:"55to75",
-  clues:[
-    "A full-size pickup, and the best-selling vehicle in Canada for decades running.",
-    "American badge, built in Michigan and Missouri.",
-    "V6, V8, hybrid or fully electric depending on which one you order.",
-    "Forties to well past a hundred thousand once you reach the halo trims.",
-    "The body is aluminum, which was a genuine scandal when they switched.",
-    "Ford's full-size truck — the Raptor and Lightning are both members of the family."
-  ]},
-
-{ id:"ford-bronco", make:"Ford", model:"Bronco", body:"suv", price:"55to75",
-  clues:[
-    "A body-on-frame SUV with removable doors and roof panels.",
-    "American badge, built in Michigan.",
-    "Turbo four or twin-turbo V6, four-wheel drive, seven-speed manual on some trims.",
-    "Fifties into the nineties.",
-    "It was revived in 2021 after a twenty-five-year absence to fight the Wrangler.",
-    "Ford's off-roader — not to be confused with the smaller Sport version."
-  ]},
-
-{ id:"ford-mustang", make:"Ford", model:"Mustang", body:"coupe", price:"40to55",
-  clues:[
-    "A two-door coupe or convertible, continuously in production since 1964.",
-    "American badge, built in Michigan.",
-    "Turbo four or a 5.0-litre V8, rear-wheel drive, manual still available.",
-    "Forties for the four-cylinder, seventies and up for the serious V8s.",
-    "It is the last traditional pony car still standing with a V8 and a stick.",
-    "Ford's pony car — the Dark Horse is its hardest road-going version."
-  ]},
-
-{ id:"ford-maverick", make:"Ford", model:"Maverick", body:"truck", price:"30to40",
-  clues:[
-    "A compact pickup built on a car platform rather than a ladder frame.",
-    "American badge, built in Mexico.",
-    "Hybrid or turbo four, front-wheel drive standard, all-wheel drive optional.",
-    "Low thirties to high forties.",
-    "The hybrid version returns fuel economy a truck has no business returning.",
-    "Ford's small unibody pickup — the one that sold out instantly."
-  ]},
-
-/* ---------- CHEVROLET ---------- */
-{ id:"chevrolet-silverado", make:"Chevrolet", model:"Silverado", body:"truck", price:"55to75",
-  clues:[
-    "A full-size pickup locked in a decades-long fight with one Ford rival.",
-    "American badge, built in Indiana, Michigan and Mexico.",
-    "V6, V8, diesel or fully electric, four-wheel drive widely available.",
-    "Forties to past a hundred for the high trims.",
-    "Its diesel inline-six is the quiet favourite among people who tow.",
-    "Chevrolet's full-size truck — the GMC Sierra is its corporate twin."
-  ]},
-
-{ id:"chevrolet-corvette", make:"Chevrolet", model:"Corvette", body:"coupe", price:"over100",
-  clues:[
-    "A two-seat sports car that moved its engine behind the driver in 2020.",
-    "American badge, built in Kentucky.",
-    "Mid-mounted V8, rear or all-wheel drive, no manual transmission offered at all.",
-    "Low hundreds, climbing hard from there.",
-    "Moving to mid-engine after sixty-seven years as a front-engine car was the whole story.",
-    "America's sports car — the hybrid version is called E-Ray."
-  ]},
-
-{ id:"chevrolet-equinox", make:"Chevrolet", model:"Equinox", body:"suv", price:"30to40",
-  clues:[
-    "A compact crossover that is this brand's volume seller in Canada.",
-    "American badge, built in Mexico.",
-    "Turbo four, available all-wheel drive, with a separate EV version on its own platform.",
-    "High twenties to low forties.",
-    "The electric version is one of the cheapest ways into a long-range EV here.",
-    "Chevrolet's compact SUV — the EV version shares nothing with the gas one."
-  ]},
-
-/* ---------- MERCEDES-BENZ ---------- */
-{ id:"mercedes-c-class", make:"Mercedes-Benz", model:"C-Class", body:"sedan", price:"55to75",
-  clues:[
-    "A compact executive sedan and the entry point to a very old German brand.",
-    "German badge, built in Germany and elsewhere.",
-    "Turbo four with a mild hybrid, rear or all-wheel drive.",
-    "Mid-fifties to seventies.",
-    "The interior went to a huge portrait screen and almost no physical buttons.",
-    "Mercedes' compact sedan — the AMG versions wear 43 and 63 badges."
-  ]},
-
-{ id:"mercedes-glc", make:"Mercedes-Benz", model:"GLC", body:"suv", price:"55to75",
-  clues:[
-    "A compact luxury crossover that is this brand's global best-seller.",
-    "German badge.",
-    "Turbo four with mild hybrid assistance, all-wheel drive standard here.",
-    "High fifties to eighties.",
-    "Mechanically it is the C-Class sedan wearing taller boots.",
-    "Mercedes' compact SUV — the X3 and Q5's direct rival."
-  ]},
-
-{ id:"mercedes-g-wagen", make:"Mercedes-Benz", model:"G-Class", body:"suv", price:"over100",
-  clues:[
-    "A body-on-frame box that has barely changed shape since 1979.",
-    "German badge, hand-assembled in Graz, Austria.",
-    "Twin-turbo V8 or straight-six, three locking differentials, permanent four-wheel drive.",
-    "Well past two hundred thousand in AMG form.",
-    "The door handles still close with a sound engineers were told not to change.",
-    "The G-Wagen — and yes, the electric one can turn on the spot."
-  ]},
-
-/* ---------- BMW ---------- */
-{ id:"bmw-3-series", make:"BMW", model:"3 Series", body:"sedan", price:"55to75",
-  clues:[
-    "A compact sports sedan that for decades was the benchmark every rival named.",
-    "German badge, built in Germany and Mexico.",
-    "Turbo four or straight-six, rear or all-wheel drive.",
-    "Mid-fifties to eighties.",
-    "Its chassis codes — E30, E46, E90 — are shorthand among enthusiasts.",
-    "BMW's compact sedan, the car the C-Class and A4 were built to beat."
-  ]},
-
-{ id:"bmw-x5", make:"BMW", model:"X5", body:"suv", price:"75to100",
-  clues:[
-    "A mid-size luxury SUV that largely invented the performance-SUV category in 1999.",
-    "German badge, built in South Carolina.",
-    "Straight-six or V8, all-wheel drive, plug-in hybrid available.",
-    "Eighties into the hundreds.",
-    "BMW called it a Sports Activity Vehicle because it refused to say SUV.",
-    "BMW's mid-size SUV — the M version is a 600-plus horsepower family car."
-  ]},
-
-{ id:"bmw-m3", make:"BMW", model:"M3", body:"sedan", price:"100to150",
-  clues:[
-    "A compact sedan with fender flares and a motorsport division's badge on the boot.",
-    "German badge.",
-    "Twin-turbo straight-six, rear or all-wheel drive, manual still offered on one trim.",
-    "Well over a hundred thousand.",
-    "Over 500 horsepower in the Competition versions, and a grille people still argue about.",
-    "BMW's hottest 3 Series — it shares its engine with the two-door M4."
-  ]},
-
-/* ---------- AUDI ---------- */
-{ id:"audi-q5", make:"Audi", model:"Q5", body:"suv", price:"55to75",
-  clues:[
-    "A compact luxury crossover and this brand's volume vehicle in most markets.",
-    "German badge, built in Mexico.",
-    "Turbo four with mild hybrid, all-wheel drive standard.",
-    "High fifties to seventies.",
-    "The all-wheel drive system has a name older than most of its buyers.",
-    "Audi's compact SUV — quattro is standard, as it is on nearly everything they sell."
-  ]},
-
-{ id:"audi-rs3", make:"Audi", model:"RS 3", body:"sedan", price:"75to100",
-  clues:[
-    "A compact sedan with an engine configuration almost nobody else builds any more.",
-    "German badge, built in Hungary and Germany.",
-    "Turbocharged five-cylinder, all-wheel drive, with a torque-splitting rear differential.",
-    "Eighties to nineties.",
-    "Five cylinders, 400 horsepower, and an exhaust note that is its entire personality.",
-    "Audi's hottest compact — the five-pot is a direct descendant of the Quattro rally car."
-  ]},
-
-{ id:"audi-etron-gt", make:"Audi", model:"e-tron GT", body:"sedan", price:"over100",
-  clues:[
-    "A low four-door electric grand tourer with a very long bonnet for a car with no engine.",
-    "German badge, hand-built in Germany.",
-    "Dual-motor electric, all-wheel drive, 800-volt architecture, two-speed rear gearbox.",
-    "Well past a hundred and thirty thousand.",
-    "Underneath, it shares its platform with the Porsche Taycan.",
-    "Audi's electric flagship four-door."
-  ]},
-
+// Original fictional lineup for Five Lug Motors.
+const CARS=[
+ {
+  "id": "fl-01",
+  "make": "Fenwick",
+  "model": "Lark",
+  "body": "sedan",
+  "price": "under30",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Port Works.",
+   "Its fictional manufacturer starts with F.",
+   "Garage valuation • Under $30,000.",
+   "The model name has 4 letters and starts with L.",
+   "Fenwick  /  La__"
+  ]
+ },
+ {
+  "id": "fl-02",
+  "make": "Fenwick",
+  "model": "Tern",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Port Works.",
+   "Its fictional manufacturer starts with F.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with T.",
+   "Fenwick  /  Te__"
+  ]
+ },
+ {
+  "id": "fl-03",
+  "make": "Fenwick",
+  "model": "Kestrel",
+  "body": "coupe",
+  "price": "30to40",
+  "clues": [
+   "Look for a COUPE in the garage.",
+   "The build sheet comes from Port Works.",
+   "Its fictional manufacturer starts with F.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 7 letters and starts with K.",
+   "Fenwick  /  Kestr__"
+  ]
+ },
+ {
+  "id": "fl-04",
+  "make": "Fenwick",
+  "model": "Flint",
+  "body": "truck",
+  "price": "40to55",
+  "clues": [
+   "Look for a TRUCK in the garage.",
+   "The build sheet comes from Port Works.",
+   "Its fictional manufacturer starts with F.",
+   "Garage valuation • $40,000 – $55,000.",
+   "The model name has 5 letters and starts with F.",
+   "Fenwick  /  Fli__"
+  ]
+ },
+ {
+  "id": "fl-05",
+  "make": "Fenwick",
+  "model": "Quay",
+  "body": "van",
+  "price": "55to75",
+  "clues": [
+   "Look for a VAN in the garage.",
+   "The build sheet comes from King Street.",
+   "Its fictional manufacturer starts with F.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with Q.",
+   "Fenwick  /  Qu__"
+  ]
+ },
+ {
+  "id": "fl-06",
+  "make": "Ormont",
+  "model": "Clove",
+  "body": "sedan",
+  "price": "under30",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from King Street.",
+   "Its fictional manufacturer starts with O.",
+   "Garage valuation • Under $30,000.",
+   "The model name has 5 letters and starts with C.",
+   "Ormont  /  Clo__"
+  ]
+ },
+ {
+  "id": "fl-07",
+  "make": "Ormont",
+  "model": "Skye",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from King Street.",
+   "Its fictional manufacturer starts with O.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with S.",
+   "Ormont  /  Sk__"
+  ]
+ },
+ {
+  "id": "fl-08",
+  "make": "Ormont",
+  "model": "Reed",
+  "body": "sedan",
+  "price": "40to55",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from King Street.",
+   "Its fictional manufacturer starts with O.",
+   "Garage valuation • $40,000 – $55,000.",
+   "The model name has 4 letters and starts with R.",
+   "Ormont  /  Re__"
+  ]
+ },
+ {
+  "id": "fl-09",
+  "make": "Ormont",
+  "model": "Truss",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from North Bay.",
+   "Its fictional manufacturer starts with O.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with T.",
+   "Ormont  /  Tru__"
+  ]
+ },
+ {
+  "id": "fl-10",
+  "make": "Lunara",
+  "model": "Tide",
+  "body": "sedan",
+  "price": "under30",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from North Bay.",
+   "Its fictional manufacturer starts with L.",
+   "Garage valuation • Under $30,000.",
+   "The model name has 4 letters and starts with T.",
+   "Lunara  /  Ti__"
+  ]
+ },
+ {
+  "id": "fl-11",
+  "make": "Lunara",
+  "model": "Vale",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from North Bay.",
+   "Its fictional manufacturer starts with L.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with V.",
+   "Lunara  /  Va__"
+  ]
+ },
+ {
+  "id": "fl-12",
+  "make": "Lunara",
+  "model": "Flux",
+  "body": "hatch",
+  "price": "55to75",
+  "clues": [
+   "Look for a HATCH in the garage.",
+   "The build sheet comes from Hamilton Steel.",
+   "Its fictional manufacturer starts with L.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with F.",
+   "Lunara  /  Fl__"
+  ]
+ },
+ {
+  "id": "fl-13",
+  "make": "Lunara",
+  "model": "Fjord",
+  "body": "suv",
+  "price": "40to55",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Hamilton Steel.",
+   "Its fictional manufacturer starts with L.",
+   "Garage valuation • $40,000 – $55,000.",
+   "The model name has 5 letters and starts with F.",
+   "Lunara  /  Fjo__"
+  ]
+ },
+ {
+  "id": "fl-14",
+  "make": "Virell",
+  "model": "Cairn",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Hamilton Steel.",
+   "Its fictional manufacturer starts with V.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with C.",
+   "Virell  /  Cai__"
+  ]
+ },
+ {
+  "id": "fl-15",
+  "make": "Virell",
+  "model": "Phase",
+  "body": "hatch",
+  "price": "55to75",
+  "clues": [
+   "Look for a HATCH in the garage.",
+   "The build sheet comes from Hamilton Steel.",
+   "Its fictional manufacturer starts with V.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with P.",
+   "Virell  /  Pha__"
+  ]
+ },
+ {
+  "id": "fl-16",
+  "make": "Virell",
+  "model": "Kite",
+  "body": "suv",
+  "price": "under30",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from West Pier.",
+   "Its fictional manufacturer starts with V.",
+   "Garage valuation • Under $30,000.",
+   "The model name has 4 letters and starts with K.",
+   "Virell  /  Ki__"
+  ]
+ },
+ {
+  "id": "fl-17",
+  "make": "Virell",
+  "model": "Bay",
+  "body": "van",
+  "price": "40to55",
+  "clues": [
+   "Look for a VAN in the garage.",
+   "The build sheet comes from West Pier.",
+   "Its fictional manufacturer starts with V.",
+   "Garage valuation • $40,000 – $55,000.",
+   "The model name has 3 letters and starts with B.",
+   "Virell  /  B__"
+  ]
+ },
+ {
+  "id": "fl-18",
+  "make": "Kairoth",
+  "model": "Fern",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from West Pier.",
+   "Its fictional manufacturer starts with K.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with F.",
+   "Kairoth  /  Fe__"
+  ]
+ },
+ {
+  "id": "fl-19",
+  "make": "Kairoth",
+  "model": "Wisp",
+  "body": "coupe",
+  "price": "30to40",
+  "clues": [
+   "Look for a COUPE in the garage.",
+   "The build sheet comes from Dover Hill.",
+   "Its fictional manufacturer starts with K.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with W.",
+   "Kairoth  /  Wi__"
+  ]
+ },
+ {
+  "id": "fl-20",
+  "make": "Kairoth",
+  "model": "Crest",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Dover Hill.",
+   "Its fictional manufacturer starts with K.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with C.",
+   "Kairoth  /  Cre__"
+  ]
+ },
+ {
+  "id": "fl-21",
+  "make": "Tavren",
+  "model": "Grove",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Dover Hill.",
+   "Its fictional manufacturer starts with T.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 5 letters and starts with G.",
+   "Tavren  /  Gro__"
+  ]
+ },
+ {
+  "id": "fl-22",
+  "make": "Tavren",
+  "model": "Ember",
+  "body": "coupe",
+  "price": "55to75",
+  "clues": [
+   "Look for a COUPE in the garage.",
+   "The build sheet comes from Dover Hill.",
+   "Its fictional manufacturer starts with T.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with E.",
+   "Tavren  /  Emb__"
+  ]
+ },
+ {
+  "id": "fl-23",
+  "make": "Tavren",
+  "model": "Peak",
+  "body": "suv",
+  "price": "under30",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Ironbridge.",
+   "Its fictional manufacturer starts with T.",
+   "Garage valuation • Under $30,000.",
+   "The model name has 4 letters and starts with P.",
+   "Tavren  /  Pe__"
+  ]
+ },
+ {
+  "id": "fl-24",
+  "make": "Ridgefall",
+  "model": "Forge",
+  "body": "truck",
+  "price": "55to75",
+  "clues": [
+   "Look for a TRUCK in the garage.",
+   "The build sheet comes from Ironbridge.",
+   "Its fictional manufacturer starts with R.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with F.",
+   "Ridgefall  /  For__"
+  ]
+ },
+ {
+  "id": "fl-25",
+  "make": "Ridgefall",
+  "model": "Rock",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Ironbridge.",
+   "Its fictional manufacturer starts with R.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with R.",
+   "Ridgefall  /  Ro__"
+  ]
+ },
+ {
+  "id": "fl-26",
+  "make": "Ridgefall",
+  "model": "Riptide",
+  "body": "coupe",
+  "price": "40to55",
+  "clues": [
+   "Look for a COUPE in the garage.",
+   "The build sheet comes from Rail Yard.",
+   "Its fictional manufacturer starts with R.",
+   "Garage valuation • $40,000 – $55,000.",
+   "The model name has 7 letters and starts with R.",
+   "Ridgefall  /  Ripti__"
+  ]
+ },
+ {
+  "id": "fl-27",
+  "make": "Ridgefall",
+  "model": "Scoutlet",
+  "body": "truck",
+  "price": "30to40",
+  "clues": [
+   "Look for a TRUCK in the garage.",
+   "The build sheet comes from Rail Yard.",
+   "Its fictional manufacturer starts with R.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 8 letters and starts with S.",
+   "Ridgefall  /  Scoutl__"
+  ]
+ },
+ {
+  "id": "fl-28",
+  "make": "Wexford",
+  "model": "Iron",
+  "body": "truck",
+  "price": "55to75",
+  "clues": [
+   "Look for a TRUCK in the garage.",
+   "The build sheet comes from Rail Yard.",
+   "Its fictional manufacturer starts with W.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with I.",
+   "Wexford  /  Ir__"
+  ]
+ },
+ {
+  "id": "fl-29",
+  "make": "Wexford",
+  "model": "Flare",
+  "body": "coupe",
+  "price": "over100",
+  "clues": [
+   "Look for a COUPE in the garage.",
+   "The build sheet comes from Rail Yard.",
+   "Its fictional manufacturer starts with W.",
+   "Garage valuation • Over $100,000.",
+   "The model name has 5 letters and starts with F.",
+   "Wexford  /  Fla__"
+  ]
+ },
+ {
+  "id": "fl-30",
+  "make": "Wexford",
+  "model": "Mesa",
+  "body": "suv",
+  "price": "30to40",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Glass House.",
+   "Its fictional manufacturer starts with W.",
+   "Garage valuation • $30,000 – $40,000.",
+   "The model name has 4 letters and starts with M.",
+   "Wexford  /  Me__"
+  ]
+ },
+ {
+  "id": "fl-31",
+  "make": "Elvarin",
+  "model": "Noir",
+  "body": "sedan",
+  "price": "55to75",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Glass House.",
+   "Its fictional manufacturer starts with E.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with N.",
+   "Elvarin  /  No__"
+  ]
+ },
+ {
+  "id": "fl-32",
+  "make": "Elvarin",
+  "model": "Vane",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Glass House.",
+   "Its fictional manufacturer starts with E.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 4 letters and starts with V.",
+   "Elvarin  /  Va__"
+  ]
+ },
+ {
+  "id": "fl-33",
+  "make": "Elvarin",
+  "model": "Bastion",
+  "body": "suv",
+  "price": "over100",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Canal Works.",
+   "Its fictional manufacturer starts with E.",
+   "Garage valuation • Over $100,000.",
+   "The model name has 7 letters and starts with B.",
+   "Elvarin  /  Basti__"
+  ]
+ },
+ {
+  "id": "fl-34",
+  "make": "Auren",
+  "model": "Slate",
+  "body": "sedan",
+  "price": "55to75",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Canal Works.",
+   "Its fictional manufacturer starts with A.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 5 letters and starts with S.",
+   "Auren  /  Sla__"
+  ]
+ },
+ {
+  "id": "fl-35",
+  "make": "Auren",
+  "model": "Strata",
+  "body": "suv",
+  "price": "75to100",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Canal Works.",
+   "Its fictional manufacturer starts with A.",
+   "Garage valuation • $75,000 – $100,000.",
+   "The model name has 6 letters and starts with S.",
+   "Auren  /  Stra__"
+  ]
+ },
+ {
+  "id": "fl-36",
+  "make": "Auren",
+  "model": "Sable",
+  "body": "sedan",
+  "price": "100to150",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Canal Works.",
+   "Its fictional manufacturer starts with A.",
+   "Garage valuation • $100,000 – $150,000.",
+   "The model name has 5 letters and starts with S.",
+   "Auren  /  Sab__"
+  ]
+ },
+ {
+  "id": "fl-37",
+  "make": "Nivora",
+  "model": "Summit",
+  "body": "suv",
+  "price": "55to75",
+  "clues": [
+   "Look for a SUV in the garage.",
+   "The build sheet comes from Lake House.",
+   "Its fictional manufacturer starts with N.",
+   "Garage valuation • $55,000 – $75,000.",
+   "The model name has 6 letters and starts with S.",
+   "Nivora  /  Summ__"
+  ]
+ },
+ {
+  "id": "fl-38",
+  "make": "Nivora",
+  "model": "Pulse",
+  "body": "sedan",
+  "price": "75to100",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Lake House.",
+   "Its fictional manufacturer starts with N.",
+   "Garage valuation • $75,000 – $100,000.",
+   "The model name has 5 letters and starts with P.",
+   "Nivora  /  Pul__"
+  ]
+ },
+ {
+  "id": "fl-39",
+  "make": "Nivora",
+  "model": "Arc",
+  "body": "sedan",
+  "price": "over100",
+  "clues": [
+   "Look for a SEDAN in the garage.",
+   "The build sheet comes from Lake House.",
+   "Its fictional manufacturer starts with N.",
+   "Garage valuation • Over $100,000.",
+   "The model name has 3 letters and starts with A.",
+   "Nivora  /  A__"
+  ]
+ }
 ];
-
-/* ---------------------------------------------------------------------------
-   PRICE BAND LABELS — used in clue 4 and in the Garage. Edit freely.
-   --------------------------------------------------------------------------- */
-const PRICE_BANDS = {
-  under30:  "Under $30,000",
-  "30to40": "$30,000 – $40,000",
-  "40to55": "$40,000 – $55,000",
-  "55to75": "$55,000 – $75,000",
-  "75to100":"$75,000 – $100,000",
-  "100to150":"$100,000 – $150,000",
-  over100:  "Over $100,000"
-};
-
-/* ---------------------------------------------------------------------------
-   CLUE HEADINGS — the little label above each revealed clue.
-   --------------------------------------------------------------------------- */
-const CLUE_LABELS = ["SEGMENT","ORIGIN","DRIVETRAIN","PRICE","CHARACTER","GIVEAWAY"];
-
-if (typeof module !== "undefined") module.exports = { CARS, PRICE_BANDS, CLUE_LABELS };
+const PRICE_BANDS={"under30":"Under $30,000","30to40":"$30,000 – $40,000","40to55":"$40,000 – $55,000","55to75":"$55,000 – $75,000","75to100":"$75,000 – $100,000","100to150":"$100,000 – $150,000","over100":"Over $100,000"};
+const CLUE_LABELS=['BODY','WORKSHOP','BUILDER','VALUE','NAME','FINAL CLUE'];
+// Migrate the exact prior vehicle keys and display names in saves and imports.
+const previousCars={"195665725":"fl-16","243972028":"fl-36","253226874":"fl-09","254522059":"Kairoth Wisp","314840058":"fl-22","328872632":"fl-31","345928262":"Fenwick Tern","408349719":"fl-35","478152360":"Auren Strata","544707885":"fl-13","557418131":"Fenwick Lark","571803539":"Ormont Clove","617946974":"Nivora Pulse","666301195":"Tavren Ember","756526235":"fl-30","776720418":"fl-33","783900657":"Elvarin Vane","835945769":"fl-34","861382814":"fl-26","888600604":"fl-32","1151958826":"Wexford Mesa","1243742135":"Ormont Truss","1260076862":"Virell Kite","1304960125":"Ridgefall Forge","1366829462":"Tavren Peak","1423292322":"Virell Bay","1443808388":"fl-05","1482082397":"Ormont Skye","1674578280":"Nivora Arc","1700733326":"fl-21","1798201978":"Fenwick Flint","1893750663":"Lunara Vale","1900807176":"Ridgefall Scoutlet","1920695583":"fl-12","2020531368":"Virell Cairn","2029270177":"Elvarin Noir","2134379421":"Wexford Flare","2185691279":"Virell Phase","2241736686":"Nivora Summit","2342302133":"fl-03","2369792438":"fl-29","2415353573":"fl-02","2450748998":"Fenwick Kestrel","2516106434":"fl-07","2538559053":"fl-04","2588057341":"fl-17","2658515443":"Ridgefall Rock","2722851639":"Auren Sable","2852471016":"fl-25","2888119832":"fl-08","3020466990":"fl-01","3048034334":"Wexford Iron","3105900499":"fl-23","3151175843":"Fenwick Quay","3159723737":"fl-19","3182298669":"Elvarin Bastion","3238950825":"fl-38","3286926618":"fl-15","3395439504":"fl-11","3515049887":"fl-10","3523318098":"fl-06","3526880509":"Lunara Fjord","3554649671":"fl-18","3614383199":"Kairoth Crest","3694301703":"fl-24","3756498015":"Ormont Reed","3789410499":"fl-28","3840046481":"Auren Slate","3918136361":"fl-37","3969778945":"fl-14","3971182593":"Kairoth Fern","3989200402":"Lunara Flux","4017253771":"Ridgefall Riptide","4065320835":"Tavren Grove","4131087859":"fl-27","4160023465":"fl-20","4173168783":"fl-39","4213159262":"Lunara Tide"};
+function updateCarSave(k,v){
+ if(typeof v!=='string'||v.length>60||k==='alias'||k==='pid')return v;
+ return previousCars[hash32(v)]||v
+}
+if(typeof module!=='undefined')module.exports={CARS,PRICE_BANDS,CLUE_LABELS};

@@ -85,6 +85,6 @@ const Board = {
 /* ---- save code: move progress to another phone without an account ---- */
 const SaveCode = {
   make:()=>'ATG1.'+btoa(unescape(encodeURIComponent(JSON.stringify(S)))),
-  load(code){ try{ if(!code.trim().startsWith('ATG1.')) return false; const o=JSON.parse(decodeURIComponent(escape(atob(code.trim().slice(5))))); if(typeof o.credits!=='number'||!Array.isArray(o.owned)) return false; for(const k in blank) if(k in o && typeof o[k]===typeof blank[k] || blank[k]===null) S[k]=k in o?o[k]:blank[k]; if(!carById(S.equipped)) S.equipped='toyota-corolla'; save(); return true; }catch(e){ return false; } }
+  load(code){ try{ if(!code.trim().startsWith('ATG1.')) return false; const o=JSON.parse(decodeURIComponent(escape(atob(code.trim().slice(5)))),updateCarSave); if(typeof o.credits!=='number'||!Array.isArray(o.owned)) return false; for(const k in blank) if(k in o && typeof o[k]===typeof blank[k] || blank[k]===null) S[k]=k in o?o[k]:blank[k]; if(!carById(S.equipped)) S.equipped='fl-01'; save(); return true; }catch(e){ return false; } }
 };
-const watchLink = c => c.video || `https://www.youtube.com/@autotechreview51/search?query=${encodeURIComponent(c.make+' '+c.model)}`;
+const watchLink = () =>'https://www.youtube.com/@autotechreview51';

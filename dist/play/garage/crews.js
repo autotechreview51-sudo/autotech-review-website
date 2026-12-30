@@ -3,7 +3,7 @@
 'use strict';
 const Crews = (() => {
   const OPEN_DAY=3, SECURITY=[['Better locks',900],['Cameras',2500],['Night guard',5000]], TURF_PAY=140;
-  const CREW={ night:{ name:'Night Shift', boss:'Rook', hex:0x23143f, car:'nissan-z' }, harbour:{ name:'Harbour Kings', boss:'Sol', hex:0x0c3b3a, car:'ford-mustang' }, redline:{ name:'Redline 905', boss:'Vee', hex:0x8c1218, car:'bmw-m3' } };
+  const CREW={ night:{ name:'Night Shift', boss:'Rook', hex:0x23143f, car:'fl-22' }, harbour:{ name:'Harbour Kings', boss:'Sol', hex:0x0c3b3a, car:'fl-26' }, redline:{ name:'Redline 905', boss:'Vee', hex:0x8c1218, car:'fl-36' } };
   const IDS=Object.keys(CREW), RANKS=[[0,'Nobody'],[3,'Known'],[8,'Respected'],[16,'Feared'],[30,'Runs the city'],[60,'Legend']];
   const routes=()=>Object.keys(ROUTE_LIST), title=r=>ROUTE_LIST[r].name.toLowerCase().replace(/(^|\s)\w/g,q=>q.toUpperCase());
   const fast=()=>CARS.filter(c=>c.body!=='van'&&['40to55','55to75','75to100'].includes(c.price));

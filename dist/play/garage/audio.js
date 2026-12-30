@@ -43,6 +43,7 @@ const Sound = (() => {
     to(engF.frequency,(700+x*.62*(.45+.55*thr)+(nitro?1500:0)+(tuning?.eng||0)*160)*(.55+.45*slow),.05); to(engG.gain,vol*(.34+.34*Math.min(1,r/kit.red))*(.62+.38*thr)*kit.lvl*(nitro?1.12:1)*(1+.055*(tuning?.eng||0)),.05); }
   const G=[0,42,74,110,148,188,260];
   return {
+    quietAir(){if(blades)to(blades.gain,0,.1)},
     rotor(t,seen){
       if(!live||!ac)return;
       if(!blades){

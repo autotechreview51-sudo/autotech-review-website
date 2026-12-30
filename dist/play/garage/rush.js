@@ -10,7 +10,7 @@ const Rush = (() => {
   const GFX=['auto','high','medium','low','classic'], GFX_N={auto:'Auto',high:'High',medium:'Medium',low:'Low',classic:'Classic 2D'};
   const WX=['auto','day','dusk','storm','snow','fog','sunrise','night'], WX_N={auto:'Surprise me',day:'Clear afternoon',dusk:'Blue hour',storm:'Thunderstorm',snow:'Snowfall',fog:'Lake fog',sunrise:'Sunrise',night:'Clear night'};
   let wxPick=pref('wx','auto'), wxNow='day'; if(!WX.includes(wxPick)) wxPick='auto'; if(!GFX.includes(quality)) quality='auto';
-  function load3D(){ return loading || (loading=(window.R3D ? Promise.resolve() : new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='rush3d.js?v=08'; t.onload=ok; t.onerror=no; document.head.appendChild(t); })).then(()=>{
+  function load3D(){ return loading || (loading=(window.R3D ? Promise.resolve() : new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='rush3d.js?v=09'; t.onload=ok; t.onerror=no; document.head.appendChild(t); })).then(()=>{
       g3=window.R3D.create(gl); g3.onThunder=d=>{ if(st==='run') Sound.thunder(d); }; g3.quality(quality==='classic'?'auto':quality);
       /* a phone can take the graphics context away (a call, another app): hold the game and carry on when it comes back */
       gl.addEventListener('webglcontextlost',e=>{ e.preventDefault(); if(typeof Drive!=='undefined'&&Drive.on&&!gfxLost) Drive.pause(); else if(st==='run') pause(); gfxLost=true; });

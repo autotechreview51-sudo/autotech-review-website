@@ -30,7 +30,7 @@ window.Legacy=(()=>{
  }
  dialog.addEventListener('cancel',e=>{e.preventDefault();back?.()});
  function top(root,label,fn=close){
-   const h=elem('header','lg-head');h.append(btn('←  Back',fn),elem('b','',label),elem('span','','TORONTO   /   08'));root.append(h)
+   const h=elem('header','lg-head');h.append(btn('←  Back',fn),elem('b','',label),elem('span','','TORONTO   /   09'));root.append(h)
  }
  const themes=[['Night shift','blue','five','blue','night'],['Redline','red','gt','red','dusk'],['Founders’ gold','black','mesh','orange','sunrise'],['Aurora','violet','mesh','mint','storm']];
  function cosmetics(){
@@ -78,6 +78,7 @@ window.Legacy=(()=>{
    const j=i??(k==='story'?Math.min(7,a.chapter):Math.min(2,m.stage));
    const r=k==='week'?weekly():k==='cup'?cup(j):story(j);
    const root=page('pit');top(root,'THE LAST GARAGE');
+   if(k==='story')root.append(elem('div','lg-portrait poster '+ch[j][3]));
    const body=elem('div','lg-layout'),rail=elem('nav','lg-tabs'),box=elem('article','lg-main');
    for(const [id,title] of [['story','Story races'],['week','Time trial'],['cup','Monthly cup']])rail.append(btn(title,()=>hub(id),id===k?'picked':''));
    rail.append(btn('Club pass',cosmetics),btn('Manage shop',()=>{close();$('go-career').click()}),btn('60s sprint',()=>{close();navStack=['s-home'];show('s-home',false);refreshHome();document.querySelector('.playnow').click()}));
@@ -123,10 +124,10 @@ window.Legacy=(()=>{
    const title=elem('div','lg-title'),sub=elem('h2','',row[0]);title.append(elem('small','','FIVE LUG MOTORS   /   '+num(r.i+1)),sub);
    const lower=elem('div','lg-dialogue'),line=elem('p','',row[4]),next=btn('Continue  →',advance,'orange');
    const voice=btn(a.voice?'Voice on':'Voice off',()=>{a.voice=!a.voice;U.saveState();voice.textContent=a.voice?'Voice on':'Voice off';if(a.voice){speak(line.textContent);if(!window.speechSynthesis?.getVoices().some(x=>x.localService&&/^en/i.test(x.lang)))voice.textContent='No local voice'}else window.speechSynthesis?.cancel()});
-   lower.append(elem('small','',row[3]),line,next,voice);root.append(v,title,lower,btn('Skip  ›',()=>run(r),'lg-skip'));
+   lower.append(elem('small','',row[3]),line,next,voice);const shot=elem('div','lg-portrait '+row[3]);root.append(v,shot,title,lower,btn('Skip  ›',()=>run(r),'lg-skip'));
    v.play().catch(()=>{});let scene=0;
    function advance(){
-    if(scene++)return run(r);line.textContent=row[5];next.textContent='Race  →';speak(row[5]);title.classList.add('fade')
+    if(scene++)return run(r);line.textContent=row[5];next.textContent='Race  →';speak(row[5]);title.classList.add('fade');if(v.readyState>1)shot.classList.add('cut');else shot.className='lg-portrait'
    }
    speak(row[4]);clean=()=>{v.pause();v.removeAttribute('src');v.load();if(a.voice)window.speechSynthesis?.cancel()}
  }

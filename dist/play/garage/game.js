@@ -33,7 +33,7 @@ const SAVE_KEY = 'atg.v1';
 const blank = {
   streak:0, bestStreak:0, lastPlayed:null,
   xp:0, credits:0,
-  owned:['toyota-corolla'], equipped:'toyota-corolla',
+  owned:['fl-01'], equipped:'fl-01',
   paints:['copper'], paint:'copper',
   rushBest:0, rushRuns:0, totalDistance:0, modeBest:{}, dailyRush:null, tut:false,
   up:{engine:0,tires:0,brakes:0,nitro:0}, rims:'stock', wing:0, glow:'off', parts:[],
@@ -49,7 +49,7 @@ function load(){
   try{
     const raw = localStorage.getItem(SAVE_KEY);
     if(!raw) return structuredClone(blank);
-    const o=JSON.parse(raw), s=structuredClone(blank); if(o&&typeof o==='object') for(const k in o){ const d=blank[k]; /* a damaged field falls back to its default instead of breaking the game */
+    const o=JSON.parse(raw,updateCarSave), s=structuredClone(blank); if(o&&typeof o==='object') for(const k in o){ const d=blank[k]; /* a damaged field falls back to its default instead of breaking the game */
       if(d===undefined||d===null||(Array.isArray(d)?Array.isArray(o[k]):typeof o[k]===typeof d&&o[k]!==null&&!(typeof d==='number'&&!Number.isFinite(o[k])))) s[k]=o[k]; }
     return s;
   }catch(e){ return structuredClone(blank); }
@@ -98,7 +98,7 @@ const BODY3D = { coupe:'gt', sedan:'sedan', hatch:'hatch', wagon:'hatch', suv:'s
 /* half length (cm) and half width (m) of every vehicle, shared by collisions and the 3D models */
 const SIZE = { gt:[234,1.03], sedan:[239,.965], hatch:[209,.975], suv:[231,.985], van:[254,1.0], pickup:[270,1.02], truck:[270,1.02], taxi:[236,.95], police:[236,.95], bus:[558,1.27], semi:[600,1.27] };
 /* Engine sound per car. Add engine:"v8" (i4 i5 i6 v6 v8 ev) to a car in content.js to set it yourself. */
-const ENGINE_OF = { 'hyundai-ioniq5':'ev','kia-ev6':'ev','audi-etron-gt':'ev','ford-mustang':'v8','ford-f150':'v8','chevrolet-silverado':'v8','chevrolet-corvette':'v8','mercedes-g-wagen':'v8','honda-pilot':'v6','kia-telluride':'v6','kia-carnival':'v6','nissan-z':'v6','ford-bronco':'v6','bmw-3-series':'i6','bmw-m3':'i6','bmw-x5':'i6','mazda-cx90':'i6','audi-rs3':'i5' };
+const ENGINE_OF = { 'fl-12':'ev','fl-15':'ev','fl-39':'ev','fl-26':'v8','fl-24':'v8','fl-28':'v8','fl-29':'v8','fl-33':'v8','fl-09':'v6','fl-14':'v6','fl-17':'v6','fl-22':'v6','fl-25':'v6','fl-34':'i6','fl-36':'i6','fl-35':'i6','fl-20':'i6','fl-38':'i5' };
 const ENGINE_NAME = { i4:'Four-cylinder', i5:'Five-cylinder', i6:'Straight-six', v6:'V6', v8:'V8', ev:'Electric' };
 const engineOf = car => ENGINE_KIT[car.engine] ? car.engine : ENGINE_OF[car.id] || 'i4';
 const carById = id => CARS.find(c=>c.id===id);
@@ -365,7 +365,7 @@ function showResult(rec){
     const sc = el('span','sc', rec.solved[i] ? `${rec.results[i]} clue${rec.results[i]>1?'s':''}` : 'missed');
     sc.style.color = rec.solved[i] ? 'var(--mint)' : 'var(--dim)';
     row.appendChild(sc);
-    const full=carById(c.id); if(full){ const w=el('a','watch','WATCH'); w.href=watchLink(full); w.target='_blank'; w.rel='noopener'; w.setAttribute('aria-label','Find '+c.name+' on AutoTech Review'); row.appendChild(w); }
+    const full=carById(c.id); if(full){ const w=el('a','watch','CHANNEL'); w.href=watchLink(full); w.target='_blank'; w.rel='noopener'; w.setAttribute('aria-label','Find '+c.name+' on AutoTech Review'); row.appendChild(w); }
     $('r-cars').appendChild(row);
   });
 
