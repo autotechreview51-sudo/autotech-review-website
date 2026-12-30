@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {weeklyDigest,newsroom,freshNews,relatedNewsFor,newsPhotoEntries} from './newsroom.mjs';
+import {buyerPicks,weeklyDigest,newsroom,freshNews,relatedNewsFor,newsPhotoEntries} from './newsroom.mjs';
 import os from 'node:os';
 import path from 'node:path';
 const out=fs.mkdtempSync(path.join(os.tmpdir(),'autotech-news-'));
@@ -13,6 +13,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const pages=new Map();
 const opts={out,origin,org:{},routes,esc,page:(route,title,desc,body,options)=>{assert(!pages.has(route),'duplicate route: '+route);pages.set(route,{body,title,desc,options});}};
 const now=Date.now();
+const sample=(market,days)=>({market,published:new Date(now-days*86400000).toISOString()});
+const us=sample('US',0),ca=sample('Canada',1),both=sample('Canada & US',2),old=sample('Canada',7);
+assert.deepEqual(buyerPicks([sample('Canada',-1),us,ca,both,old],now),[ca,both,us]);
+assert.deepEqual(buyerPicks([us,old],now),[us,old]);
+assert.deepEqual(buyerPicks([],now),[]);
 try{
  fs.mkdirSync(path.join(out,'news'));
  newsroom({...opts,privateSite:false,now});

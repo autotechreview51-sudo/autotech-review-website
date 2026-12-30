@@ -1,8 +1,8 @@
 {
   "slug": "us-december-2026-new-car-payments-60-vs-84-months",
   "category": "Prices",
-  "title": "U.S. new-car payments forecast to hit US$855 a month. What does a longer loan cost?",
-  "summary": "A seven-year loan can cut the monthly bill by US$189 and still cost nearly US$3,000 more. Here’s how to check a dealer’s offer before signing.",
+  "title": "How a US$189 lower monthly car payment can cost US$2,986 more",
+  "summary": "On a US$40,000 loan at 6.60%, stretching repayment from five years to seven cuts the monthly bill by about US$189. The extra US$2,986 goes to interest.",
   "market": "US",
   "published": "2026-12-23T21:05:33Z",
   "announced": "2026-12-22",
@@ -36,5 +36,6 @@
   "photoSource": "https://www.autotechreview.ca/vehicles/2026-toyota-corolla-cross-hybrid/",
   "photoRights": "AutoTech Review original coverage; editorial illustration credited to AutoTech Review.",
   "photoKind": "context",
-  "photoSocial": true
+  "photoSocial": true,
+  "takeaway": "Multiply each quoted payment by the number of months. Check that both quotes use the same amount borrowed before comparing totals."
 }

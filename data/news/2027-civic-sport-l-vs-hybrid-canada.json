@@ -1,8 +1,8 @@
 {
   "slug": "2027-civic-sport-l-vs-hybrid-canada",
   "category": "Prices",
-  "title": "2027 Honda Civic Sport-L or Hybrid? The $1,300 question",
-  "summary": "At 18,000 km a year, Honda’s combined fuel figures suggest the sedan hybrid could recover the MSRP gap in a little over two years.",
+  "title": "2027 Honda Civic Hybrid vs Sport-L: When does C$1,300 pay off?",
+  "summary": "At C$1.60 a litre, fuel savings cover the Sport Hybrid sedan’s extra C$1,300 in about 2.3 years at 18,000 km a year. At 9,000 km, it takes about 4.5 years.",
   "market": "Canada",
   "published": "2026-12-23T00:42:00-05:00",
   "announced": "2026-11-19",
@@ -17,11 +17,12 @@
     ],
     [
       "How the fuel calculation works",
-      "Honda lists combined consumption of 6.9 L/100 km for the Sport-L sedan and 4.9 for the Sport Hybrid. At 18,000 km, that two-litre gap works out to 360 litres per year. At a hypothetical $1.60 per litre, the saving is $576. Divide the $1,300 MSRP difference by $576 and the result is about 2.3 years."
+      "Honda lists combined consumption of 6.9 L/100 km for the Sport-L sedan and 4.9 for the Sport Hybrid. At 18,000 km, that two-litre gap works out to 360 litres per year. At a hypothetical $1.60 per litre, the saving is $576. That puts the break-even point near 40,625 km, before taxes, fees or financing."
     ],
     [
       "When the choice flips",
       "Drive 9,000 km a year and the same calculation stretches to roughly 4.5 years. If you expect to sell in three years, fuel alone would not close that gap. Use your actual mileage, insurance quotes and total borrowing costs before choosing. These are estimates for the sedan, not a road test."
     ]
-  ]
+  ],
+  "takeaway": "Check the kilometres between your last two annual service records. Multiply by 0.02 to estimate litres saved per year, then multiply by your local fuel price."
 }
