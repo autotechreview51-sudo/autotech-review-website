@@ -1,6 +1,6 @@
 /* AutoTech Garage — missions, upgrades, achievements, routes, modes, challenge links, leaderboard */
 'use strict';
-const SITE = 'https://autotechreview.ca/play/garage/';
+const SITE = 'https://www.autotechreview.ca/play/garage/';
 const num = n => Math.round(n).toLocaleString('en-CA');
 
 /* ---- modes and routes: lvl = player level that unlocks them ---- */

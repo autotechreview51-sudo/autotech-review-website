@@ -35,7 +35,7 @@ const Drive = (() => {
     const demand=u.steer;
     const back=Math.abs(demand)<Math.abs(p.st)||p.st*demand<0;
     p.st+=(demand-p.st)*(1-Math.exp(-dt*(back?35:21)*sense*(1+.04*(setup.suspension||0))));
-    const transfer=clamp(-ax/9.81*.17,-.12,.16);
+    const transfer=clamp(-ax/9.81*(hatch?.176:coupe?.143:.16),-.12,.16);
     p.load=((p.load||0)-transfer)*Math.exp(-dt*10)+transfer;
     const front=clamp((hatch?.6:coupe?.46:.53)+p.load,.34,.73);
     const rear=1-front,braking=Math.max(0,-ax),thrust=Math.max(0,ax);
@@ -45,8 +45,15 @@ const Drive = (() => {
     const steerMax=Math.min(.55,Math.atan(length*mu*1.28/Math.max(v*v,18)));
     p.wheel=steerMax*p.st;
     const lateral=Math.tan(p.wheel)*v*v/length;
+    // Load on the outside tire reduces combined grip. Suspension upgrades
+    // shorten the transient without rotating the car toward the road.
+    const lateralLoad=clamp((p.lat||0)/mu,-1,1);
+    const rollGoal=lateralLoad*(hatch?.066:coupe?.046:.057)/(1+.1*(setup.suspension||0));
+    const hz=12+1.25*(setup.suspension||0);
+    p.rollV=(p.rollV||0)+(hz*hz*(rollGoal-(p.roll||0))-1.58*hz*(p.rollV||0))*dt;
+    p.roll=(p.roll||0)+p.rollV*dt;
     const rearLoss=hb?.73:Math.min(.24,(p.load>0?p.load*.58:0)+Math.abs(p.drift||0)*.47);
-    const goal=clamp(lateral*front,-frontCap,frontCap)+clamp(lateral*rear,-rearCap*(1-rearLoss),rearCap*(1-rearLoss));
+    const goal=(1-Math.abs(p.roll)*.55)*(clamp(lateral*front,-frontCap,frontCap)+clamp(lateral*rear,-rearCap*(1-rearLoss),rearCap*(1-rearLoss)));
     const surplus=Math.max(0,Math.abs(lateral)-Math.abs(goal))/mu;
     const slide=clamp((hb?.62:0)+surplus*1.9+Math.abs(p.drift||0)*1.2,0,1);
     p.slide+=(slide-p.slide)*(1-Math.exp(-dt*12));
@@ -60,7 +67,7 @@ const Drive = (() => {
     p.lat=p.r*v;
     p.v=Math.max(0,p.v-dt*(Math.abs(p.drift)*3.1+surplus*1.3));
     // Chassis pitch and camera inertia are presentation only.
-    p.cameraH=(p.cameraH||0)+(p.h+.18*p.drift-(p.cameraH||0))*(1-Math.exp(-dt*11));
+    p.cameraH=(p.cameraH||0)+(p.h+.26*p.drift+clamp(p.r*.10,-.045,.045)-(p.cameraH||0))*(1-Math.exp(-dt*11));
     p.cameraY=(p.cameraY||0)+(clamp(p.ax,-11,7)*.0016-(p.cameraY||0))*(1-Math.exp(-dt*7));
     const k=curv(p.s),ds=p.v*Math.cos(p.h)*dt/(1-k*p.x);
     p.h=clamp(p.h+(p.r+sp.pull*clamp(p.v/14,0,1)*.35)*dt-curv(p.s+ds*.5)*ds,-1.15,1.15);
@@ -147,7 +154,7 @@ const Drive = (() => {
   function mission(dt){ const r=rivals[0]; if(!r) return; const gap=r.s-P.s;
     if(ev.kind==='chase'){ const near=gap>-8&&gap<38; job.meter=clamp(job.meter+dt*(near?.045+.05*(1-clamp(gap/38,0,1)):gap>75||gap<-30?-.05:0),0,1); if(job.meter>=1) finish('caught'); else if(gap>260||gap<-160) finish('lost'); else if(P.s>=ev.D) finish('lost'); }
     else { const near=Math.abs(gap)<16; job.meter=clamp(job.meter+dt*(near?.085:-.055),0,1); if(job.meter>=1) finish('busted'); } }
-  function boost(){ if(st!=='run'||job.n2o<1||job.boost>0) return; job.n2o--; job.boost=2.6+(ev.tune?.nitro||0)*.35; say('NITROUS','good',.8); Sound.shift(); }
+  function boost(){ if(st!=='run'||job.n2o<1||job.boost>0) return; job.n2o--; job.boost=2.6+(ev.tune?.nitro||0)*.35;Sound.nitro(); say('NITROUS','good',.8); Sound.shift(); }
   function tick(k){ checks[k]=true; const h=ev.cond[k]; const w={ eng:['Engine pulls clean','Engine is a little flat','Engine misfires under load'], brk:['Brakes bite hard','Brakes are worn','Brakes fade. They need work'], sus:['Tracks straight','Pulls slightly','Wanders and pulls to one side'], tir:['Plenty of grip','Tires are half gone','Tires let go early'] }[k]; Sound.tick(h>.8?784:h>.45?587:392); say(w[h>.8?0:h>.45?1:2],h>.8?'good':h>.45?'':'bad',2.6); marks(); }
 
   /* --------------------------------------------------------- loop */
@@ -176,25 +183,40 @@ const Drive = (() => {
   function sim(dt){ if(!Number.isFinite(P.v+P.s+P.x+P.h+P.r)){ P.v=0; P.h=0; P.r=0; P.x=0; if(!Number.isFinite(P.s)) P.s=2; }
     if(st==='count'){ const a=Math.ceil(cd); cd-=dt; if(Math.ceil(cd)!==a&&cd>0) { Sound.tick(520); say(String(Math.ceil(cd)),'',1); } if(cd<=0){ st='run'; say('GO','good',.8); Sound.tick(880); } }
     keys(dt); const live=st==='run'; if(live) T+=dt; const u=st==='run'?{ steer:inp.steer, gas:inp.gas, brake:inp.brake, hb:!!(held[' ']||held._x||pad.hb), auto:ctl().gear!=='manual' }:st==='end'?{ steer:0, gas:0, brake:ev.kind==='race'?.35:.55, auto:true }:{ steer:0, gas:0, brake:1, auto:true };
-    if(step(P,sp,u,dt,surfaceGrip(P.s),!ev.underground&&ctl().assist!==false)) Sound.shift(); if(ctl().gear==='auto'&&P.v<.2) P.g=1; feed(); flow(dt); if(st!=='count') race(dt); if(st!=='count') touch_(); if(live&&ev.kind==='test') testing(dt); if(live&&street) streets(dt); if(live&&pc) chase(dt); if(st!=='count') for(const o of [...traffic,...rivals]){ const ah=o.s>P.s; if(o.wasAhead&&!ah&&P.v>12){ const dx=o.x-P.x; if(ev.underground&&live&&!o.pass&&(o.sp||ev.tour)&&T>3&&Math.abs(dx)<4.3&&Math.abs(dx)>1.9&&!(o.cool>T-1)){
+    const gearWas=P.g;
+    if(step(P,sp,u,dt,surfaceGrip(P.s),!ev.underground&&ctl().assist!==false)) Sound.shift(P.g<gearWas);
+    if(live&&P.v>10&&ev.underground){
+      const kerb=Math.abs(P.x)>5.1,mark=Math.floor(P.s/(kerb?4:42));
+      if(rec.joint!==mark&&rec.joint!==undefined&&(kerb||inTunnel(ev.route,P.s)))Sound.joint(P.v*3.6);
+      rec.joint=mark;
+    } if(ctl().gear==='auto'&&P.v<.2) P.g=1; feed(); flow(dt); if(st!=='count') race(dt); if(st!=='count') touch_(); if(live&&ev.kind==='test') testing(dt); if(live&&street) streets(dt); if(live&&pc) chase(dt); if(st!=='count') for(const o of [...traffic,...rivals]){ const ah=o.s>P.s; if(o.wasAhead&&!ah&&P.v>12){ const dx=o.x-P.x; if(ev.underground&&live&&!o.pass&&(o.sp||ev.tour)&&T>3&&Math.abs(dx)<4.3&&Math.abs(dx)>1.9&&!(o.cool>T-1)){
         o.pass=true;rec.passes=(rec.passes||0)+1;
         if(rec.passes%2===0){job.n2o++;say('CLEAN PASS  +1 NITRO','good',1);}
         else say('CLEAN PASS  1 / 2','good',.7);
       } if(Math.abs(dx)<8) Sound.whoosh(clamp(dx/6,-.9,.9),Math.abs(dx)<3,o.body==='truck'||o.body==='bus'||o.body==='semi',P.v*3.6); } o.wasAhead=ah; } if(live&&(ev.kind==='chase'||ev.kind==='escape')) mission(dt); if(job.boost>0&&live){ job.boost-=dt; P.v=Math.min(sp.v*1.14,P.v+sp.a*.75*dt*(1-u.brake)); }
     if(live){ if((P.drift||0)*(P.drift||0)>.02&&P.v>10){ if(!job.drift)job.base=rec.drift||0;job.drift=(job.drift||0)+dt; if(ev.underground) rec.drift=(rec.drift||0)+dt*P.v*Math.abs(P.drift)*9; } else { if((job.drift||0)>.9) say('DRIFT '+Math.round(ev.underground?rec.drift-job.base:job.drift*P.v*4),'good',1.1); job.drift=0; } }
     shake=Math.max(0,shake-dt*13); if(msgT>0){ msgT-=dt; if(msgT<=0) $('d-msg').className=''; }
-    if(live&&ev.solo){
+    if(live&&ev.keyRun){
+      rec.splits??=[];
+      if(rec.splits.length<2 && P.s>=ev.D*(rec.splits.length+1)/3){
+        const j=rec.splits.length;rec.splits.push(T);const gap=Number.isFinite(ev.benchmark?.[j])?T-ev.benchmark[j]:null;
+        rec.splitText='S'+(j+1)+'   '+(gap===null?T.toFixed(2)+' s':(gap<0?'−':'+')+Math.abs(gap).toFixed(2)+' s');
+        rec.splitUntil=T+2.6;rec.ahead=gap===null||gap<0;
+        Sound.tick(rec.ahead?890:490)
+      }
+    }
+    if(live&&(ev.solo||ev.keyRun)){
       rec.samples??=[];
       if(rec.samples.length<=Math.floor(T*8)*2)rec.samples.push(Math.round(P.s*10),Math.round(P.x*100));
     }
     if(live){ rec.top=Math.max(rec.top||0,P.v); if(ev.D&&P.s>=ev.D&&ev.kind!=='chase') finish('done'); else if(ev.limit&&T>ev.limit) finish('late'); }
     if(st==='end'){ shot-=dt; if(shot<=0) close_(); }
-    Sound.update(P.v*3.6,job.boost>0,({day:.2,dusk:.9,storm:1.3,snow:.35,fog:.7,sunrise:.3,night:.2})[wx]||.6,({dusk:.4,storm:1.6})[wx]||0,1,{ rpm:sp.ev?P.rpm*12000:clamp(P.rpm*(1-(P.sh>0?.12:0)),.12,1.02)*Sound.redline()+(st==='count'?inp.gas*2600:0), thr:P.sh>0?.1:u.gas, slide:Math.max(P.slide,u.brake>.85&&P.v>14?.35:0), brake:false, tun:inTunnel(ev.route,P.s), pop:u.gas<.05&&P.rpm>.72 }); }
+    Sound.update(P.v*3.6,job.boost>0,({day:.2,dusk:.9,storm:1.3,snow:.35,fog:.7,sunrise:.3,night:.2})[wx]||.6,({dusk:.4,storm:1.6})[wx]||0,1,{ rpm:sp.ev?P.rpm*12000:clamp(P.rpm*(1-(P.sh>0?.12:0)),.12,1.02)*Sound.redline()+(st==='count'?inp.gas*2600:0), thr:P.sh>0?.1:u.gas, slide:Math.max(P.slide,u.brake>.85&&P.v>14?.35:0), brake:u.brake>.2, tun:inTunnel(ev.route,P.s), pop:u.gas<.05&&P.rpm>.72 }); }
   const pool=[], tr=[]; let used=0;
   function put(s_,x,body,col,yaw,v,brake,blink){ const o=pool[used]||(pool[used]={}); used++; o.modelId=null;o.patrol=false;o.slot=null;o.z=s_*100; o.x=x/5.8; o.body=body; o.col=col; o.yaw=yaw; o.sp=v*100; o.brake=brake; o.blink=blink; tr.push(o); }
   function shadowAt(t){
     const a=ev.ghostRun,u=t*8,i=Math.floor(u);
-    if(!ev.solo||!a||i*2+3>=a.length)return null;
+    if(!(ev.solo||ev.keyRun)||!a||i*2+3>=a.length)return null;
     const f=u-i,j=i*2;
     return {d:(a[j]*(1-f)+a[j+2]*f)/10,x:(a[j+1]*(1-f)+a[j+3]*f)/580};
   }
@@ -202,7 +224,7 @@ const Drive = (() => {
     for(const t of traffic) put(mix(t._s,t.s,alpha),mix(t._x,t.x,alpha),t.body,t.col,t.yaw,t.v,t.brake,t.blink);
     for(const r of rivals) if(!ev.underground||r.s-P.s>=-2.5||r.s-P.s < -12||Math.abs(r.x-P.x)>2) {put(mix(r._s,r.s,alpha),mix(r._x,r.x,alpha),r.sp.body,r.hex,r.yaw,r.v,r.brake);Object.assign(tr[tr.length-1],{modelId:r.car.id,slot:rivals.indexOf(r)});}
     if(pc){ for(const c of pc.cops){ const gap=c.s-P.s; if(!pc.wide&&gap<-2.5&&gap>-13&&Math.abs(c.x-P.x)<2) continue; put(mix(c._s,c.s,alpha),mix(c._x,c.x,alpha),c.body,c.col,c.yaw,c.v,c.brake);Object.assign(tr[tr.length-1],{patrol:true,slot:8+pc.cops.indexOf(c),modelId:c.heavy?'patrol-u':'patrol-s'}); } for(const c of pc.blocks) put(c.s,c.x,'police',c.col,c.yaw,0,1); chaseHud(); } ;
-    const turnY=pc&&pc.turn?pc.turn.d*1.15*Math.sin(Math.PI*Math.min(1,pc.turn.t/.9)):0; const gates=pc&&pc.exitAt?[{s:pc.exitAt,label:'EXIT',color:'#55ffcb'}]:ev.D?[{ s:ev.D, label:'FINISH', color:'#f4f1ea' }]:[]; g.frame({modelId:ev.car.id, travel:P.cameraH,pitch:P.cameraY,ghost:shadowAt(T),pos:Ps*100, speed:P.v*100, playerX:Px/5.8, targetX:Px/5.8, nitro:job.boost>0?1:0, inv:0, shake, traffic:tr, pickups:[], events:[], gates, body:sp.body, ugClass:ev.ugClass||(pc?"patrol":"career"), pursuit:pc?.wide, time:T, paint:ev.paint??0xc4651c, rims:ev.rims||'stock', wing:ev.wing||0, glow:ev.glow||0, dist:ev.dirt?1800:200, dmg:Math.min(2.4,dmg/34), yaw:Ph+turnY, slide:Math.max(P.slide,inp.brake>.85&&P.v>14?.4:0)*(P.v>7?1:0), lat:P.lat, steer:(P.wheel??P.st*.42), braking:inp.brake>.05||st==='end', cam:pc?pc.cam:ctl().cam|0, gas:inp.gas, wear:ev.cond?Look.wearOf(ev.cond,ev.wid||ev.car):null, gauge:{ kmh:P.v*3.6, rpm:clamp(sp.ev?P.rpm:P.rpm+(st==='count'?inp.gas*.35:0),0,1), gear:sp.ev?'D':P.v<.3&&st!=='run'?'N':P.g, warn:!!ev.cond&&ev.cond.eng<.52 } },dt); if(pc&&window.AirUnit){AirUnit.draw(pc,P,T,g);Sound.rotor(T,pc.seen)} }
+    const turnY=pc&&pc.turn?pc.turn.d*1.15*Math.sin(Math.PI*Math.min(1,pc.turn.t/.9)):0; const gates=pc&&pc.exitAt?[{s:pc.exitAt,label:'EXIT',color:'#55ffcb'}]:ev.D?[{ s:ev.D, label:'FINISH', color:'#f4f1ea' }]:[]; g.frame({modelId:ev.car.id, roll:P.roll||0,load:P.load||0, travel:P.cameraH,pitch:P.cameraY,ghost:shadowAt(T),pos:Ps*100, speed:P.v*100, playerX:Px/5.8, targetX:Px/5.8, nitro:job.boost>0?1:0, inv:0, shake, traffic:tr, pickups:[], events:[], gates, body:sp.body, ugClass:ev.ugClass||(pc?"patrol":"career"), pursuit:pc?.wide, time:T, paint:ev.paint??0xc4651c, rims:ev.rims||'stock', wing:ev.wing||0, glow:ev.glow||0, dist:ev.dirt?1800:200, dmg:Math.min(2.4,dmg/34), yaw:Ph+turnY, slide:Math.max(P.slide,inp.brake>.85&&P.v>14?.4:0)*(P.v>7?1:0), lat:P.lat, steer:(P.wheel??P.st*.42), braking:inp.brake>.05||st==='end', cam:pc?pc.cam:ctl().cam|0, gas:inp.gas, wear:ev.cond?Look.wearOf(ev.cond,ev.wid||ev.car):null, gauge:{ kmh:P.v*3.6, rpm:clamp(sp.ev?P.rpm:P.rpm+(st==='count'?inp.gas*.35:0),0,1), gear:sp.ev?'D':P.v<.3&&st!=='run'?'N':P.g, warn:!!ev.cond&&ev.cond.eng<.52 } },dt); if(pc&&window.AirUnit){AirUnit.draw(pc,P,T,g);Sound.rotor(T,pc.seen)} }
 
   // Render the same road-space transform as the camera and race cars.
   let mapStamp=-1;
@@ -263,7 +285,12 @@ const Drive = (() => {
       $('d-msg').classList.toggle('start-light',st==='count'||st==='run'&&T<.75);wheel.style.transform='rotate('+(inp.raw*96).toFixed(1)+'deg)';
       $('d-l').classList.toggle('pressed',inp.steer<-.05);$('d-r').classList.toggle('pressed',inp.steer>.05);
       txt('ug-time',Math.floor(T/60)+':'+(Math.floor(T*100)%6000/100).toFixed(2).padStart(5,'0'));
-    } const drift=$('ug-drift'); drift.hidden=!ev.underground;if(ev.underground)drift.textContent='DRIFT '+Math.floor(rec.drift||0)+' pts'+(ev.driftTarget?' / '+ev.driftTarget:''); const kmh=Math.round(P.v*3.6); txt('d-kmh',kmh); txt('d-gear',sp.ev?'D':P.v<.3&&st!=='run'?'N':P.g); css('d-tach','--p',clamp(sp.ev?P.rpm:P.rpm+(st==='count'?inp.gas*.35:0),0,1)); $('d-tach').classList.toggle('red',!sp.ev&&P.rpm>.93); txt('d-dmg',dmg<1?'NO DAMAGE':`DAMAGE ${Math.round(dmg)}%`); $('d-dmg').classList.toggle('bad',dmg>24);
+    } const drift=$('ug-drift'); drift.hidden=!ev.underground;if(ev.underground)drift.textContent='DRIFT '+Math.floor(rec.drift||0)+' pts'+(ev.driftTarget?' / '+ev.driftTarget:''); if(ev.keyRun){
+     const ghost=shadowAt(T),section=T<rec.splitUntil,lead=ghost&&P.s>=ghost.d;
+     drift.textContent=section?rec.splitText:ghost?(lead?'+':'−')+Math.abs(P.s-ghost.d).toFixed(1)+' m vs best':ev.series?ev.goal:ev.solo?(ev.claimed===2?'DAILY REPLAY':'CLEAN BONUS   /   <20% DMG'):ev.pb?'BEAT   '+ev.pb.toFixed(2)+' s':'FIRST FINISH   /   1,500 CR';
+     drift.style.borderLeftColor=section?rec.ahead?'#4effd9':'#ffa668':lead?'#4effd9':'#ffa668';
+   }else drift.style.borderLeftColor='';
+   const kmh=Math.round(P.v*3.6); txt('d-kmh',kmh); txt('d-gear',sp.ev?'D':P.v<.3&&st!=='run'?'N':P.g); css('d-tach','--p',clamp(sp.ev?P.rpm:P.rpm+(st==='count'?inp.gas*.35:0),0,1)); $('d-tach').classList.toggle('red',!sp.ev&&P.rpm>.93); txt('d-dmg',dmg<1?'NO DAMAGE':`DAMAGE ${Math.round(dmg)}%`); $('d-dmg').classList.toggle('bad',dmg>24);
     const f=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`; $('d-n2o').hidden=!(job.n2o||job.boost>0); txt('d-n2o-n',job.n2o); if(ev.kind==='chase'||ev.kind==='escape'){ const r=rivals[0], g_=r.s-P.s; css('d-meter','--p',job.meter); txt('d-main',`${Math.round(Math.abs(g_))} m`); txt('d-sub',`${r.name} ${g_>0?'ahead':'behind'} · ${Math.max(0,(ev.D-P.s)/1000).toFixed(1)} km ${ev.kind==='chase'?'left':'to safety'}`); } else if(ev.kind==='race'){ txt('d-main',`${place()} / ${rivals.length+1}`); const near=[...rivals].sort((a,b)=>Math.abs(a.s-P.s)-Math.abs(b.s-P.s))[0]; if(near){ const d=near.s-P.s; txt('d-sub',`${near.name} ${Math.abs(d)<400?Math.round(Math.abs(d))+' m ':''}${d>0?'ahead':'behind'}`); } } else if(ev.limit){ const l=ev.limit-T; txt('d-main',f(Math.max(0,l))); $('d-main').classList.toggle('bad',l<8); txt('d-sub',`${Math.max(0,(ev.D-P.s)/1000).toFixed(1)} km to go`); } else { txt('d-main','TEST DRIVE'); txt('d-sub',`${(P.s/1000).toFixed(1)} km`); }
     $('d-prog').hidden=!ev.D; if(ev.D){ css('d-prog','--p',clamp(P.s/ev.D,0,1)); const ds=$('d-prog').children; rivals.forEach((r,i)=>{ if(ds[i+1]) ds[i+1].style.left=clamp(r.s/ev.D,0,1)*100+'%'; }); ds[0].style.left=clamp(P.s/ev.D,0,1)*100+'%'; }
     const c=$('d-bend');
@@ -277,7 +304,7 @@ const Drive = (() => {
         txt('d-bend-a',turn.k>0?'↱':'↰');txt('d-bend-n',Math.floor(speed*3.6/5)*5);
         txt('ug-approach',brake?'BRAKE':dist<=0?'TURN':Math.ceil(dist/5)*5+' m');c.classList.toggle('bad',brake);
       }
-      if(ev.tour){txt('d-main',Math.round(P.s/ev.D*100)+'%');txt('d-sub',Math.ceil(Math.max(0,ev.D-P.s))+' m');}else if(!rivals.length){txt('d-main','SOLO');const ghost=shadowAt(T);
+      if(ev.series&&ev.solo){txt('d-main',Math.floor(100*P.s/ev.D)+'%');txt('d-sub',ev.pb?'Target '+ev.pb.toFixed(2)+' s':'Set your time')}else if(ev.keyRun&&ev.solo&&!ev.series){txt('d-main',Math.round(100*P.s/ev.D)+'%');txt('d-sub',ev.claimed===2?'Rewards collected':dmg<20?'Clean bonus  +500 CR':ev.claimed?'Finish reward collected':'Daily finish  500 CR')}else if(ev.tour){txt('d-main',Math.round(P.s/ev.D*100)+'%');txt('d-sub',Math.ceil(Math.max(0,ev.D-P.s))+' m');}else if(!rivals.length){txt('d-main','SOLO');const ghost=shadowAt(T);
         txt('d-sub',ghost?(P.s>=ghost.d?'+':'−')+Math.abs(P.s-ghost.d).toFixed(1)+' m vs best':ev.pb?'Best '+ev.pb.toFixed(2)+' s':'Time trial');}
     }else{const vs=safe(sp,P.s,P.v,grip,.97); let k=0; for(let d=0;d<150;d+=15){ const q=curv(P.s+d); if(Math.abs(q)>Math.abs(k)) k=q; } const vc=Math.sqrt(sp.mu*9.81*grip*.90/Math.max(1e-5,Math.abs(k)))*3.6; const show_=vc<P.v*3.6*1.12&&P.v>12; c.hidden=!show_; if(show_){ txt('d-bend-n',Math.floor(vc/10)*10); txt('d-bend-a',k>0?'↱':'↰'); c.classList.toggle('bad',P.v>vs); }} css('d-gasb','--v',inp.gas); css('d-brkb','--v',inp.brake); css('d-knob','transform',`translateX(${(inp.steer*34).toFixed(1)}px)`); }
   const place=()=>1+rivals.filter(r=>r.fin||r.s>P.s).length;
@@ -363,7 +390,7 @@ const Drive = (() => {
         r.sp={...r.sp,body:model,len:SIZE[model][0]/100,wide:SIZE[model][1]};r.body=model;
       } r.x=r.tx=i===6?0:i%2?LANE:-LANE; r.s=i===6?34:4+Math.floor(i/2)*9+(i%2)*1.05; }); } else { rivals.forEach((r,i)=>{ r.s=2+Math.floor((i+1)/2)*9; r.x=r.tx=i%2?LANE:-LANE*0; }); if(rivals[0]){ rivals[0].x=rivals[0].tx=0; rivals[0].s=2; }} st='count'; cd=3.2; } else { st='run'; P.v=14; P.g=2; if(e.kind==='chase'||e.kind==='escape'){ const r=rivals[0]; r.role=e.kind==='chase'?'target':'hunter'; { const f_=r.role==='target'?[.90,.92]:[.965,.96]; r.sp={ ...r.sp, v:sp.v*f_[0], a:sp.a*f_[1], mu:sp.mu*.98, br:sp.br, ev:sp.ev }; r.skill=Math.max(r.skill,.93); r.bold=.9; if(r.role==='hunter'){ r.skill=.97; r.bold=.84; } } r.x=r.tx=0; r.s=e.kind==='chase'?P.s+48:P.s-34; r.v=17; r.g=2; } } pc=null; if(e.kind==='police') chaseStart(); for(const id of ['d-turnl','d-turnr']) $(id).hidden=true; $('d-fade').style.opacity=0; for(const id of ['d-copl','d-copr','d-copb']) $(id).classList.remove('on'); job.meter=e.kind==='chase'?.08:0; job.boost=0;job.base=0;job.drift=0; mapStamp=-1; job.n2o=e.n2o||0; $('d-meter').hidden=!(e.kind==='chase'||e.kind==='escape'); $('d-meter').className=e.kind; $('d-meter-t').textContent=e.kind==='chase'?'STAY ON THEM':'THEY ARE ON YOU'; $('d-n2o').hidden=!job.n2o;
     $('d-prog').innerHTML=''; $('d-prog').appendChild(el('i','me')); rivals.forEach(()=>$('d-prog').appendChild(el('i'))); $('d-title').textContent=e.title; $('d-main').classList.remove('bad'); $('d-msg').className=''; msgT=0; $('d-endtest').hidden=e.kind!=='test'; $('d-pause').hidden=true; marks(); layout(); Sound.configure(e.underground?e.tune:null); Sound.start(sp.engine); if(e.underground){say('3','',1.16);}else if(e.tip) say(e.tip,'',3.2); }
-  function finish(how){ if(st==='end') return; const p=place(); st='end'; shot=how==='test'?.6:ev.underground?1.05:1.9; done.res={ samples:rec.samples,passes:rec.passes||0,stars:pc?pc.stars:0, turns:pc?pc.turns:0, how, time:T, drift:Math.floor(rec.drift||0), dmg, place:p, fine:street?street.fine:0, bonus:street?street.bonus:0, checks:{ eng:!!checks.eng, brk:!!checks.brk, sus:!!checks.sus, tir:!!checks.tir }, top:Math.round((rec.top||0)*3.6), field:rivals.length+1 }; if(pc){ say(how==='quit'?'CHASE ENDED':how==='done'?'YOU LOST THEM':how==='busted'?'BUSTED':'CAR IS DONE',how==='done'?'good':'bad',3); Sound.sirens(0,0); } else if(how==='wreck') say('CAR IS DONE','bad',3); else if(how==='late') say('OUT OF TIME','bad',3); else if(how==='caught') say('THEY PULLED OVER','good',3); else if(how==='lost') say('THEY GOT AWAY','bad',3); else if(how==='busted') say('THEY BOXED YOU IN','bad',3); else if(ev.kind==='escape'&&how==='done') say('YOU LOST THEM','good',3); else if(ev.solo)say(!ev.pb||T<ev.pb?'PERSONAL BEST':'TIME TRIAL COMPLETE','good',2);else if(ev.underground&&ev.driftTarget) say(done.res.drift>=ev.driftTarget?'DRIFT TARGET MET':'DRIFT TARGET MISSED',done.res.drift>=ev.driftTarget?'good':'bad',3); else if(ev.kind==='race') say(p===1?'YOU WIN':`FINISHED ${p}${['','st','nd','rd'][p]||'th'}`,p===1?'good':'',3); else if(how==='done') say('ARRIVED','good',3); $('d-ui').classList.add('ended'); }
+  function finish(how){ if(st==='end') return; const p=place(); st='end'; shot=how==='test'?.6:ev.underground?1.05:1.9; done.res={ splits:rec.splits||[],samples:rec.samples,passes:rec.passes||0,stars:pc?pc.stars:0, turns:pc?pc.turns:0, how, time:T, drift:Math.floor(rec.drift||0), dmg, place:p, fine:street?street.fine:0, bonus:street?street.bonus:0, checks:{ eng:!!checks.eng, brk:!!checks.brk, sus:!!checks.sus, tir:!!checks.tir }, top:Math.round((rec.top||0)*3.6), field:rivals.length+1 }; if(pc){ say(how==='quit'?'CHASE ENDED':how==='done'?'YOU LOST THEM':how==='busted'?'BUSTED':'CAR IS DONE',how==='done'?'good':'bad',3); Sound.sirens(0,0); } else if(how==='wreck') say('CAR IS DONE','bad',3); else if(how==='late') say('OUT OF TIME','bad',3); else if(how==='caught') say('THEY PULLED OVER','good',3); else if(how==='lost') say('THEY GOT AWAY','bad',3); else if(how==='busted') say('THEY BOXED YOU IN','bad',3); else if(ev.kind==='escape'&&how==='done') say('YOU LOST THEM','good',3); else if(ev.solo)say(!ev.pb||T<ev.pb?'PERSONAL BEST':'TIME TRIAL COMPLETE','good',2);else if(ev.underground&&ev.driftTarget) say(done.res.drift>=ev.driftTarget?'DRIFT TARGET MET':'DRIFT TARGET MISSED',done.res.drift>=ev.driftTarget?'good':'bad',3); else if(ev.kind==='race') say(p===1?'YOU WIN':`FINISHED ${p}${['','st','nd','rd'][p]||'th'}`,p===1?'good':'',3); else if(how==='done') say('ARRIVED','good',3); $('d-ui').classList.add('ended'); }
   function close_(){ const cb=done, r=cb.res; close(); $('d-ui').classList.remove('ended'); navStack=navStack.filter(x=>x!=='s-drive'); cb(r); }
   function close(){ if(window.AirUnit)AirUnit.hide();$('searchlight').hidden=true;if(!on) return; on=false; stopFrame(); Sound.stop(); const gl=Rush.glc(); $('s-rush').insertBefore(gl,$('road').nextSibling); gl.hidden=true; }
   function resize(){ const g=Rush.gfx(), b=$('d-stage').getBoundingClientRect(); if(g&&b.width) g.resize(Math.round(b.width),Math.round(b.height)); }
@@ -388,7 +415,7 @@ const Drive = (() => {
     const mode=ctl().steer,ug=ev.underground;
     if(k||mode==='buttons'||held._k){
       const speed=clamp(P.v/52,0,1),gain=[.73,1,1.35][ctl().response??1]||1;
-      const rate=ug?(!k?17:k*inp.raw<0?13:(6.7-speed*3.7)*gain):(k?2.9-Math.min(1.5,P.v*.025):5.2);
+      const rate=ug?(!k?17:k*inp.raw<0?13:(6.35-speed*3.43+Math.abs(inp.raw)*.74)*gain):(k?2.9-Math.min(1.5,P.v*.025):5.2);
       inp.raw+=clamp(k-inp.raw,-rate*dt,rate*dt);
       if(!k&&Math.abs(inp.raw)<.01){inp.raw=0;held._k=false;}
       if(k&&mode!=='buttons')held._k=true;
@@ -400,9 +427,9 @@ const Drive = (() => {
     const br=held.ArrowDown||held.s||held._b?1:q?.brake||0;
     const gas=held.ArrowUp||held.w||held._g||ctl().gear==='autogas'?1:q?.gas||0;
     inp.gas+=clamp((ug?gas*(1-br):gas)-inp.gas,-dt*(ug?15:6),dt*(ug?8:4.5));
-    inp.brake+=clamp(br-inp.brake,-dt*13,dt*(ug?9:4.2));
+    inp.brake+=clamp(br-inp.brake,-dt*13,dt*(ug?(inp.brake<.34?12:7.8):4.2));
   }
-  const shiftG=d=>{ if(ctl().gear!=='manual'||sp.ev) return; const g=clamp(P.g+d,1,6); if(d<0&&P.v>TOP[g]*sp.v*1.04){ say('TOO FAST FOR THAT GEAR','bad',.8); return; } if(g!==P.g){ P.g=g; P.sh=.16; Sound.shift(); } };
+  const shiftG=d=>{ if(ctl().gear!=='manual'||sp.ev) return; const g=clamp(P.g+d,1,6); if(d<0&&P.v>TOP[g]*sp.v*1.04){ say('TOO FAST FOR THAT GEAR','bad',.8); return; } if(g!==P.g){ P.g=g; P.sh=.16; Sound.shift(d<0); } };
   document.addEventListener('keydown',e=>{ if(!on) return; const k=e.key.length===1?e.key.toLowerCase():e.key; if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' ','a','d','w','s'].includes(k)){ e.preventDefault(); inputDisplay(true); held[k]=true; } if(e.repeat) return; if(k==='e') shiftG(1); if(k==='q') shiftG(-1); if(k==='c') camera();if(k==='m'&&ev.underground)toggleMap(); if(k==='Escape'||k==='p') pause(); });
   document.addEventListener('keyup',e=>{ const k=e.key.length===1?e.key.toLowerCase():e.key; held[k]=false; });
   const hold=(id,k)=>{ const b=$(id); b.addEventListener('pointerdown',e=>{ e.preventDefault(); inputDisplay(true); held[k]=true; try{ b.setPointerCapture(e.pointerId); }catch(_){} }); const u=()=>{ held[k]=false; }; b.addEventListener('pointerup',u); b.addEventListener('pointercancel',u); b.addEventListener('lostpointercapture',u); };

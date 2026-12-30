@@ -2,7 +2,7 @@
    location is sampled on the same world spline as the asphalt. */
 window.ATRScene=function({Box,Mesh,Group,Instances,Standard,Basic,Color,texture,plane,merge,point}){
   const world=new Group(), dummy=new Group(), color=new Color(), box=new Box(1,1,1);
-  const solids=new Instances(box,new Standard({roughness:.68,metalness:.22}),2300);
+  const solids=new Instances(box,new Standard({roughness:.68,metalness:.22}),3400);
   const lights=new Instances(box,new Basic({toneMapped:false}),1600);
   for(const mesh of [solids,lights]){
     mesh.count=0;mesh.frustumCulled=false;world.add(mesh);
@@ -114,7 +114,7 @@ window.ATRScene=function({Box,Mesh,Group,Instances,Standard,Basic,Color,texture,
   const labels=new Map();
   let last='',board;
   function block(mesh,s,x,y,w,h,d,hex,power=1,tilt=0){
-    const q=point(s,x);
+    if(mesh.count>=mesh.instanceMatrix.count)return;const q=point(s,x);
     dummy.position.set(q.x,y,q.z);
     dummy.rotation.set(0,-q.h,tilt,'YXZ');
     dummy.scale.set(w,h,d);dummy.updateMatrix();
@@ -169,11 +169,36 @@ window.ATRScene=function({Box,Mesh,Group,Instances,Standard,Basic,Color,texture,
           block(solids,z,dir*5.81,.014,.34,.022,.86,0x191f27);
           for(let j=0;j<6;j++)block(solids,z-.35+j*.14,dir*5.81,.029,.32,.017,.038,0x566274);
         }
+        if(!inside&&city&&z%40===0){
+          // Service covers, curb faces and painted road joints.
+          block(solids,z+2,dir*4.7,.016,.5,.026,.66,0x313543);
+          for(let j=0;j<5;j++)block(solids,z+1.8+j*.104,dir*4.7,.032,.44,.01,.018,0x141923);
+          block(solids,z+5,dir*6.57,.11,.25,.22,10,0x949298)
+        }
         if(inside||!city||dir>0&&t.lake&&!t.street)continue;
         if(t.street||id==='metro'||id==='downtown'){
           block(solids,z+5,dir*8.81,.035,4.16,.15,10.2,0x576172);
           if((z+(dir>0?10:0))%40!==0){
             tower(t,z,dir,((z/10)+(dir>0?2:0))%4);
+            // Projecting awnings, recessed doors and individually lit bays.
+            block(solids,z+5,dir*8.96,3.185,.82,.125,8.52,z%30?0x232b39:0x864125);
+            for(let j=0;j<4;j++){
+              block(solids,z+.71+j*2.86,dir*9.18,1.66,.28,3.19,.13,0x19202c);
+              block(lights,z+1.51+j*1.94,dir*8.88,3.111,.13,.03,1.31,0xffd4a6,1.53)
+            }
+            if(z%30===0){
+              // A crew on the protected sidewalk beyond the barriers.
+              for(let j=0;j<3;j++){
+                const h=1.65+(z+j*7)%17*.01,x=dir*(7.83+.41*(j%2)),s=z+1+j*1.15;
+                for(const k of [-1,1]){
+                  block(solids,s+k*.108,x,h*.245,.17,h*.5,.148,0x172636);
+                  block(solids,s+k*.247,x-dir*.085,h*.682,.22,h*.30,.105,0x364254);
+                }
+                block(solids,s,x,h*.663,.24,h*.337,.432,[0x816b57,0x364254,0x923621][j]);
+                block(solids,s,x,h*.91,.204,.263,.203,[0xbb8868,0x965735,0xd4ac88][j]);
+                block(solids,s,x,h*.985,.228,.10,.229,0x241c17)
+              }
+            }
             placeShop(z+5,dir,(Math.floor(z/30)+(dir>0?1:3))%4);
             block(solids,z+5,dir*9.94,2.48,1.05,4.96,9.2,0x1d2836);
             block(solids,z+5,dir*8.96,4.52,1.74,.18,9.3,0x232d3c);

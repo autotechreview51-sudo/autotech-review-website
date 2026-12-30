@@ -149,6 +149,13 @@ for(const s of [-1,1]){
  function windowP(u,v,delta=.009){let f=.038+.021*v+.016*pow(v,6),k=truck?.04:tall?.066:.074;
  let p=canopy(s,lerp(f,1-k-.032*v-.028*pow(v,4),u),lerp(.089+.034*u,.925,v));p[0]+=s*delta;return p}
  sheet('glass',24,9,windowP,out(s));
+ if(!lod){
+  // Reflector strip and rubber channels around the side glass.
+  for(let edge of [0,1])sheet('black',1,10,(u,v)=>windowP(edge+(edge?-1:1)*u*.012,v,.017),out(s));
+  sheet('steel',25,1,(u,v)=>windowP(u,.92+.008*v,.013),out(s));
+  // Small etched quarter light vents on the sports coupe.
+  if(sport)for(let j=0;j<3;j++)sheet('carbon',2,5,(u,v)=>windowP(.812+.048*j+.012*u+.034*v,.15+.32*v,.021),out(s));
+ }
  for(let j of [0,1])sheet(j?'black':'steel',26,1,(u,v)=>windowP(u,abs(j-.022*v),.014),out(s));
  for(let j of sport?[.745]:tall&&!truck?[.437,.815]:[.483,.87])sheet('black',1,8,(u,v)=>windowP(j+(u-.5)*(sport?.028:.04)+.12*(j-.43)*v,.015+.985*v,.018),out(s));
  const z=Z(a)+.22,y=shoulder(z)+.073;
@@ -164,6 +171,14 @@ for(const s of [-1,1]){
  return [x*(lerp(span(z)*.911,roofW,v)+.028*sin(PI*v)),lerp(deck(x*.91,z0)-.011,roof(x,z1),v)+.007*sin(v*PI)+off,z+s*off]};
  sheet('paint',22,10,surf,[0,.5,s]);
  sheet('glass',22,10,(u,v)=>surf(.036+.928*u,.065+.87*v,.011),[0,.5,s]);
+ if(!lod&&s<0){
+  for(let j of [0,1]){
+   const start=.085+j*.423;
+   sheet('black',12,1,(u,v)=>surf(start+.385*u,.132+.057*u+.011*v,.021),[0,1,s]);
+   sheet('carbon',4,1,(u,v)=>surf(start+.08+.15*u,.068+.098*u+.014*v,.022),[0,1,s])
+  }
+  sheet('black',4,3,(u,v)=>surf(.464+.072*u,.82+.115*v,.021),[0,1,s])
+ }
  if(!lod&&s===1&&!truck)for(let j=1;j<9;j++)sheet('carbon',16,1,(u,v)=>surf(.055+.89*u,.061+.092*j+.004*v,.016),back);
  if(s===1)sheet('red',10,1,(u,v)=>surf(.382+.236*u,.891+v*.027,.016),back)
 }
@@ -193,6 +208,15 @@ for(const s of [-1,1]){
  if(!box){
  patch('black',-.222,.222,.317,.555,.011);
  patch('ivory',-.189,.189,.346,.523,.016);
+ if(!lod){
+  for(const sign of [-1,1]){
+    patch('steel',sign*.164-.007,sign*.164+.007,.487,.502,.019,2);
+    patch('white',sign*.139-.027,sign*.139+.027,.556,.568,.018,4)
+  }
+  patch('black',-.028,.028,.569,.60,.021,4);
+  patch('glass',-.011,.011,.575,.596,.025,4);
+  patch('carbon',-.181,.181,.349,.359,.021,6);
+ }
  // ATR plate
  const glyphs=['010101111101101','111010010010010','110101110101101'];
  glyphs.forEach((g,j)=>{for(let i=0;i<15;i++)if(g[i]==='1'){let x=(j-1)*.083+(i%3-1)*.021,y=.491-Math.floor(i/3)*.025;patch('black',x-.0105,x+.0105,y-.0126,y+.0126,.021,1)}})
@@ -274,6 +298,12 @@ for(const s of [-1,1])for(const z of [-xf,xr]){
  for(const edge of [.472,.563,.749])axle('steel',q*.939,q*.94,rr*edge,rr*(edge+.007),false);
  for(let j=0;j<18;j++)for(let i=0;i<3;i++)sheet('carbon',1,1,(u,v)=>local((j+(u*.029+i*.051))*PI/9,lerp(rr+.018,R*.916,v),q*1.013),out(s))
 }
+ if(!lod){
+  for(const n of [0,1])axle('steel',q*1.04,q*1.042,rr-.007*n,rr-.007*n-.002,false);
+  // Cast valve stem and scalloped hub perimeter.
+  tube('black',local(.32,rr-.022,q*1.015),local(.32,rr-.035,q*1.078),.0048,.0045,7);
+  for(let j=0;j<10;j++)sheet('steel',2,1,(u,v)=>local((j+.42*u)*PI/5,rr*(.36+.012*v),q*.951),out(s))
+ }
  const mesh=rims==='mesh',n=mesh?12:rims==='truck'?6:rims==='gt'?6:rims==='five'?5:m.n;
  for(let j=0;j<n;j++)for(let split of (mesh||rims==="gt"||n===5&&!box?[-1,1]:[0])){
  const alpha=2*PI*j/n;

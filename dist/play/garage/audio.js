@@ -77,7 +77,14 @@ const Sound = (() => {
     hit(){ tone(92,34,.42,.85); burst({f0:3200,f1:140,q:.5,g:1.2,d:.34,a:.002,type:'lowpass'}); [312,487,711,1043,1519,2210,3170].forEach((f,i)=>tone(f*(.94+Math.random()*.12),f*.97,.16+Math.random()*.42-i*.02,.11-.010*i,'triangle',Math.random()*.02)); for(let i=0;i<5;i++) burst({f0:1500+Math.random()*1800,f1:700,q:3.2,g:.26,d:.05+Math.random()*.07,a:.002,at:.03+Math.random()*.20,p:Math.random()-.5}); for(let i=0;i<16;i++){ const f=3600+Math.random()*5200; tone(f,f*.99,.05+Math.random()*.16,.030,'sine',.07+Math.pow(Math.random(),.7)*.65,Math.random()*1.4-.7); } burst({f0:950,f1:640,q:6,g:.22,d:.75,a:.05,at:.10}); },
     coin(n){ const s=[0,2,4,7,9][n%5]; tone(988*Math.pow(2,s/12),988*Math.pow(2,s/12),.05,.07,'triangle'); tone(1319*Math.pow(2,s/12),1319*Math.pow(2,s/12),.22,.08,'triangle',.05); },
     siren(d){ if(!ac||!on)return; const t=ac.currentTime,o=ac.createOscillator(),v=ac.createGain(),l=ac.createBiquadFilter(); o.type='square'; l.type='bandpass'; l.frequency.value=1100; l.Q.value=1.2; for(let i=0;i<=d/.36;i++){ o.frequency.setValueAtTime(620,t+i*.36); o.frequency.linearRampToValueAtTime(1180,t+i*.36+.18); o.frequency.linearRampToValueAtTime(620,t+i*.36+.359); } v.gain.setValueAtTime(.0001,t); v.gain.linearRampToValueAtTime(.09,t+.12); v.gain.setValueAtTime(.09,t+d*.7); v.gain.exponentialRampToValueAtTime(.0001,t+d); o.connect(l); l.connect(v); v.connect(dry); o.start(t); o.stop(t+d+.05); },
-    shift(){ if(turboLevel()) burst({f0:4100,f1:950,q:1.8,g:.18+.06*turboLevel(),d:.25,a:.006}); burst({f0:350,f1:110,q:.8,g:.27,d:.09,a:.002}); if(tuning&&kit&&!kit.ev) pops(1); },
+    shift(down=false){
+    if(down&&kit&&!kit.ev){
+      const fundamental=kitName==='v8'?86:kitName==='i4'?156:119;
+      tone(fundamental,fundamental*1.84,.17,.126,'triangle');
+      tone(fundamental*2,fundamental*3.6,.13,.051,'sine');
+      burst({f0:450,f1:1290,q:.92,g:.16,d:.145,a:.025});return
+    }
+    if(turboLevel()) burst({f0:4100,f1:950,q:1.8,g:.18+.06*turboLevel(),d:.25,a:.006}); burst({f0:350,f1:110,q:.8,g:.27,d:.09,a:.002}); if(tuning&&kit&&!kit.ev) pops(1); },
     scrape(){ burst({f0:2600,f1:1500,q:1.6,g:.30,d:.20,a:.01}); burst({f0:700,f1:420,q:3,g:.22,d:.24,a:.01}); },
     redline:()=>kit?kit.red:7000, tick(f=660){ tone(f,f,.12,.14,'triangle'); },
     ramp(){ tone(120,320,.22,.22,'sawtooth'); burst({f0:600,f1:2400,q:1.2,g:.25,d:.2}); for(let i=0;i<4;i++) tone(210,150,.04,.22,'square',i*.035); },

@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#0b0d16">
-<meta name="description" content="Race 19 Toronto routes in AutoTech Rush. Inspect 45 vehicles in the 3D showroom, try Quick Drive, escape police or build a racing career.">
+<meta name="description" content="Save Five Lug Motors in eight story races. Explore 19 Toronto routes, view 45 models in 3D and race your friends in a weekly time trial.">
 <link rel="canonical" href="https://www.autotechreview.ca/play/garage/">
-<title>AutoTech Rush — Underground 06</title>
+<title>AutoTech Rush — The Last Garage</title>
+<meta property="og:title" content="Can you beat my time? Play AutoTech Rush">
+<meta property="og:description" content="Drive the Copper GT through Toronto. Race your friends or rebuild the family garage.">
+<meta property="og:image" content="https://www.autotechreview.ca/play/garage/showroom.webp">
+<meta property="og:url" content="https://www.autotechreview.ca/play/garage/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest?v=06">
+<link rel="manifest" href="manifest.webmanifest?v=08">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ATR Rush">
-<link rel="stylesheet" href="styles.css?v=06">
-<link rel="stylesheet" href="underground.css?v=06">
-<link rel="stylesheet" href="night.css?v=06">
+<link rel="stylesheet" href="styles.css?v=08">
+<link rel="stylesheet" href="underground.css?v=08">
+<link rel="stylesheet" href="night.css?v=08">
 </head>
 <body>
 
@@ -43,12 +48,12 @@
       <div class="cred"><b id="credits-n">0</b><small>CREDITS</small></div>
     </div>
 
-    <button id="ug-open" class="ug-hero"><small>UNDERGROUND 06</small><b>AUTOTECH RUSH</b><span>Underground · 18 tracks · Up to 8 cars · Manual steering</span><strong>ENTER GARAGE</strong></button>
+    <button id="ug-open" class="ug-hero"><small>THE LAST GARAGE</small><b>AUTOTECH RUSH</b><span>Underground · 18 tracks · Up to 8 cars · Manual steering</span><strong>ENTER GARAGE</strong></button>
     <button class="chalcard home" id="chal" hidden><b></b><span>A friend set this distance. Race the same road.</span></button>
     <p class="note saver" id="saver" hidden></p>
 
     <div id="sprint-cover"><small id="stage-sub"></small><div><b id="stage-title"></b><span id="stage-where"></span></div></div>
-    <div id="race-actions"><span id="stage-detail"></span><button class="ghost" id="leave-race" hidden>Weekly sprint</button><button class="ghost" id="ghost-copy" hidden>Share best</button><span id="share-note" role="status"></span></div>
+    <div id="race-actions"><span id="stage-detail"></span><button class="ghost" id="leave-race" hidden>Time trials</button><button class="ghost" id="ghost-copy" hidden>Share best</button><span id="share-note" role="status"></span></div>
     <details id="how-rush"><summary>How to play</summary>
       <p>Tap either side to change lanes. Brake and steer together to drift. Pass close to traffic to fill Nitro, then tap it for speed.</p>
       <p>Near misses add 10% adrenaline, drifts 15%, clean landings 20%, squeezing between cars 25% and escaping police 30%. Fill it to earn 5× points for eight seconds. A hit uses up the boost to protect one life.</p>
@@ -207,20 +212,20 @@
   </section>
 
   <section class="screen" id="s-underground">
-        <section id="gt-launch" aria-label="Copper GT showcase" hidden>
+        <section id="gt-launch" aria-label="The Last Garage" hidden>
       <div class="gt-stage"></div>
-      <header class="gt-brand"><i></i><strong>AUTOTECH <em>RUSH</em></strong><span>UNDERGROUND &nbsp; 06</span></header>
+      <header class="gt-brand"><i></i><strong>AUTOTECH <em>RUSH</em></strong><span>THE LAST GARAGE &nbsp; / &nbsp; 08</span></header>
       <div class="gt-copy">
-        <div class="gt-eyebrow">TORONTO &nbsp; / &nbsp; GT SHOWCASE</div>
-        <h1>After<br><em>Rain</em></h1>
-        <div class="gt-info">Waterfront sprint &nbsp; • &nbsp; 1.86 km &nbsp; • &nbsp; 8 cars</div>
+        <div class="gt-eyebrow">TORONTO &nbsp; / &nbsp; FIVE LUG MOTORS</div>
+        <h1>Last<br><em>Garage</em></h1>
+        <div class="gt-info" id="key-copy"></div>
         <button id="gt-start">Race now</button>
         <button id="gt-garage">Race garage</button>
       </div>
-      <footer><b>Copper GT</b><small>V6 &nbsp; / &nbsp; REAR-WHEEL DRIVE</small></footer>
-      <nav class="direct" aria-label="Play modes"><button id="start-chase">Police chase</button><button id="start-tour">Quick Drive</button><button id="start-story">Story career</button><button id="open-models">3D Showroom</button><button id="start-home">All modes</button></nav><div class="gt-guide">WASD &nbsp; Drive &nbsp; · &nbsp; Space &nbsp; Drift &nbsp; · &nbsp; C &nbsp; Camera &nbsp; · &nbsp; P &nbsp; Settings</div>
+      <button id="lg-cup">Monthly cup</button><aside class="key-today"><small id="key-progress"></small><button id="key-daily">Daily route</button><small id="key-next"></small></aside>
+      <nav class="direct" aria-label="Play modes"><button id="start-chase">Police chase</button><button id="start-tour">Quick Drive</button><button id="start-story">The Last Garage</button><button id="open-models">3D Showroom</button><button id="key-week">Time trials</button><button id="start-home">All modes</button></nav><div class="gt-guide">WASD &nbsp; Drive &nbsp; · &nbsp; Space &nbsp; Drift &nbsp; · &nbsp; C &nbsp; Camera &nbsp; · &nbsp; P &nbsp; Settings</div>
     </section>
-    <header class="ug-header"><button id="ug-home" aria-label="Back to home">←</button><div><small>AUTOTECH RUSH</small><b>UNDERGROUND 06</b></div><button id="gt-return">GT SHOWCASE</button><span id="ug-credit"></span></header>
+    <header class="ug-header"><button id="ug-home" aria-label="Back to home">←</button><div><small>AUTOTECH RUSH</small><b>THE LAST GARAGE</b></div><button id="gt-return">HOME</button><span id="ug-credit"></span></header>
     <div class="ug-workspace">
       <div class="ug-left"><div id="ug-preview"><p id="ug-load">Loading your car…</p></div><div class="ug-hint">WASD / ↑ ↓ ← → &nbsp; DRIVE &nbsp; · &nbsp; SPACE &nbsp; DRIFT &nbsp; · &nbsp; N &nbsp; BOOST &nbsp; · &nbsp; M &nbsp; MAP &nbsp; · &nbsp; P &nbsp; SETTINGS</div><div class="ug-carbar"><div><b id="ug-car"></b><small id="ug-stats"></small></div><button id="ug-inspect">View 3D</button><button id="ug-rev">REV ENGINE</button></div></div>
       <div class="ug-right"><nav id="ug-tabs"><button data-tab="races">Races</button><button data-tab="practice">Practice</button><button data-tab="dealership">Cars</button><button data-tab="performance">Tune</button><button data-tab="styling">Style</button></nav><p id="ug-notice" role="status"></p><div id="ug-content"></div></div>
@@ -313,32 +318,34 @@
 
 </div>
 
-<script src="visuals.js?v=06"></script>
-<script src="tracks.js?v=06"></script>
-<script src="district.js?v=06"></script>
-<script src="lite.js?v=06"></script>
-<script src="sponsors.js?v=06"></script>
-<script src="content.js?v=06"></script>
-<script src="fleet.js?v=06"></script>
-<script src="studio.js?v=06"></script>
-<script src="audio.js?v=06"></script>
-<script src="game.js?v=06"></script>
-<script src="meta.js?v=06"></script>
-<script src="sprint.js?v=06"></script>
-<script src="rush3d.js?v=06"></script>
-<script src="rush.js?v=06"></script>
-<script src="air.js?v=06"></script>
-<script src="drive.js?v=06"></script>
-<script src="thumbs.js?v=06"></script>
-<script src="look.js?v=06"></script>
-<script src="crews.js?v=06"></script>
-<script src="cinema.js?v=06"></script>
-<script src="career.js?v=06"></script>
-<script src="boot.js?v=06"></script>
-<script src="hooks.js?v=06"></script>
-<script src="underground.js?v=06"></script>
-<script src="tour.js?v=06"></script>
-<script src="viewer.js?v=06"></script>
+<script src="visuals.js?v=08"></script>
+<script src="tracks.js?v=08"></script>
+<script src="district.js?v=08"></script>
+<script src="lite.js?v=08"></script>
+<script src="sponsors.js?v=08"></script>
+<script src="content.js?v=08"></script>
+<script src="fleet.js?v=08"></script>
+<script src="studio.js?v=08"></script>
+<script src="audio.js?v=08"></script>
+<script src="game.js?v=08"></script>
+<script src="meta.js?v=08"></script>
+<script src="sprint.js?v=08"></script>
+<script src="rush3d.js?v=08"></script>
+<script src="rush.js?v=08"></script>
+<script src="air.js?v=08"></script>
+<script src="drive.js?v=08"></script>
+<script src="thumbs.js?v=08"></script>
+<script src="look.js?v=08"></script>
+<script src="crews.js?v=08"></script>
+<script src="cinema.js?v=08"></script>
+<script src="career.js?v=08"></script>
+<script src="boot.js?v=08"></script>
+<script src="hooks.js?v=08"></script>
+<script src="key-logic.js?v=08"></script>
+<script src="underground.js?v=08"></script>
+<script src="tour.js?v=08"></script>
+<script src="viewer.js?v=08"></script>
+<script src="legacy.js?v=08"></script>
 <div id="ug-rotate"><strong>↻</strong><h2>Turn your phone sideways</h2><p>AutoTech Rush is designed for landscape play.</p></div>
 
 </body>

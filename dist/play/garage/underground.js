@@ -51,7 +51,7 @@ const Underground=(()=>{
   function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Number.isFinite(s.cash)&&s.cash>=0&&Number.isInteger(s.rank)&&s.rank>=0&&s.rank<=events.length&&s.cars?.rook&&s.cars[s.selected]&&s.best)return s;}catch{}return fresh();}
   let state=load(),tab='races',notice='',busy=false,raf=0,epoch=0,angle=.62,last=0,previewing=false;
   const money=n=>n.toLocaleString('en-CA')+' CR', selected=()=>cars.find(c=>c.id===state.selected), outfit=()=>state.cars[state.selected];
-  const saveState=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notice='Progress could not be saved on this browser.';}};
+  const saveState=()=>{try{localStorage.setItem(KEY,JSON.stringify(state));}catch{notice='Progress only lasts this session.';$('key-progress').textContent=notice;}};
   const hex=s=>parseInt(s.replace('#',''),16);
   const look=u=>({paint:hex(PAINTS.find(p=>p.id===u.paint)?.hex||'#c4651c'),rims:u.rims,wing:u.wing,glow:GLOWS.find(g=>g.id===u.glow)?.hex?hex(GLOWS.find(g=>g.id===u.glow).hex):0});
   const tune=u=>({eng:u.engine,tir:u.tires,brk:u.brakes,suspension:u.suspension,turbo:u.turbo,nitro:u.nitro});
@@ -81,7 +81,7 @@ const Underground=(()=>{
     panel(h,'18 tracks · practice only');
     const seen=new Set();[17,15,8,16,5,11,7,0,1,2,3,4,6,9,12,14,10,13].forEach(i=>{const r=getRace(i);if(seen.has(r.route))return;seen.add(r.route);h.append(courseRow(r,trackName(r.route),(i>=16?'Expert · ':i===15||i===5?'Hard · ':'')+(r.D/1000).toFixed(2)+' km · '+r.wx+(solo?(state.solo?.[i]?' · Best '+state.solo[i].toFixed(2)+' s':''):' · '+(r.field+1)+' cars')+(window.ATR_TRACKS[r.route]?.hall?' · Indoor':r.route==='metro'?' · Tunnels':''),action('Drive',()=>start(i,true),busy)));});
   }
-  function dealership(h){panel(h,'Car collection');cars.forEach(c=>{const owned=!!state.cars[c.id],locked=state.rank<c.rank;h.append(row(c.name,c.tag+' · '+ENGINE_NAME[c.engine]+(locked?' · Win '+c.rank+' events to unlock':''),action(owned?(state.selected===c.id?'Equipped':'Select'):locked?'Locked':money(c.cost),()=>{if(owned){state.selected=c.id;saveState();notice=c.name+' selected';render();}else buy(c.cost,()=>{state.cars[c.id]=defaultCar(c.id);state.selected=c.id;},c.name+' purchased');},locked||(!owned&&state.cash<c.cost)||state.selected===c.id)));});}
+  function dealership(h){panel(h,'Car collection');cars.forEach(c=>{const owned=!!state.cars[c.id],locked=!owned&&state.rank<c.rank;h.append(row(c.name,c.tag+' · '+ENGINE_NAME[c.engine]+(locked?' · Win '+c.rank+' events to unlock':''),action(owned?(state.selected===c.id?'Equipped':'Select'):locked?'Locked':money(c.cost),()=>{if(owned){state.selected=c.id;saveState();notice=c.name+' selected';render();}else buy(c.cost,()=>{state.cars[c.id]=defaultCar(c.id);state.selected=c.id;},c.name+' purchased');},locked||(!owned&&state.cash<c.cost)||state.selected===c.id)));});}
   function performance(h){panel(h,'Performance shop');const u=outfit();Object.entries(stages).forEach(([k,[label,costs,desc]])=>{const lvl=u[k],price=costs[lvl];h.append(row(label+' · Stage '+lvl,desc,action(price===undefined?'MAX':money(price),()=>buy(price,()=>u[k]++ ,label+' upgraded'),price===undefined||state.cash<price)));});}
   function styling(h){
     panel(h,'Exterior workshop');const u=outfit();
@@ -90,16 +90,119 @@ const Underground=(()=>{
     h.append(node('h3','','Complete design packages'));
     patterns.forEach(p=>{const owned=u.owned.design.includes(p.id);h.append(row(p.name,'Coordinated paint, wheels, aero and lighting',action(owned?'Fit':money(p.cost),()=>{const fit=()=>{for(const k of ['paint','rims','wing','glow']){u[k]=p[k];if(!u.owned[k].includes(p[k]))u.owned[k].push(p[k]);}if(!owned)u.owned.design.push(p.id);};if(owned){fit();saveState();render();}else buy(p.cost,fit,p.name+' installed');},!owned&&state.cash<p.cost)));});
   }
-  function render(){if(!$('s-underground').classList.contains('active'))return;const c=selected(),u=outfit();$('ug-credit').textContent=money(state.cash);$('ug-car').textContent=c.name;$('ug-stats').textContent=c.tag+' · Engine '+u.engine+' · Grip '+u.tires+' · Turbo '+u.turbo;$('ug-notice').textContent=notice;$('ug-tabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});const h=$('ug-content');h.replaceChildren();({races,practice,dealership,performance,styling})[tab](h);if(tab==='races'&&h.querySelector('.next'))h.scrollTop=Math.max(0,h.querySelector('.next').offsetTop-h.offsetTop-40);}
+  function render(){if(!$('s-underground').classList.contains('active'))return;const c=selected(),u=outfit();const tier=Math.floor((state.series?.chapter||0)/2);
+$('ug-preview').dataset.sign=state.series?.legacy||['Five Lug • Bay 01','Five Lug • Service','Five Lug • Race prep','Five Lug • Works team','Five Lug • Champions'][tier];$('ug-credit').textContent=money(state.cash);$('ug-car').textContent=c.name;$('ug-stats').textContent=c.tag+' · Engine '+u.engine+' · Grip '+u.tires+' · Turbo '+u.turbo;$('ug-notice').textContent=notice;$('ug-tabs').querySelectorAll('button').forEach(b=>{b.classList.toggle('selected',b.dataset.tab===tab);b.setAttribute('aria-pressed',String(b.dataset.tab===tab));});const h=$('ug-content');h.replaceChildren();({races,practice,dealership,performance,styling})[tab](h);if(tab==='races'&&h.querySelector('.next'))h.scrollTop=Math.max(0,h.querySelector('.next').offsetTop-h.offsetTop-40);}
   function stopPreview(){epoch++;cancelAnimationFrame(raf);if(previewing){previewing=false;Sound.stop();const gl=Rush.glc();if(gl.parentElement===$('ug-preview')){$('s-rush').insertBefore(gl,$('road').nextSibling);gl.hidden=true;}}}
   async function preview(){
     const gen=++epoch;await Rush.load3D();const g=Rush.gfx();if(g?.ready)await g.ready;if(gen!==epoch||!$('s-underground').classList.contains('active'))return;
     if(!g){$('ug-load').textContent='3D preview unavailable on this device';return;}
-    $('ug-load').hidden=true;const gl=Rush.glc();$('ug-preview').append(gl);gl.hidden=false;g.route('glass');g.weather('sunrise');g.quality(S.ctl.ugQuality||'auto');g.reset();previewing=true;last=0;
+    $('ug-load').hidden=true;const gl=Rush.glc();$('ug-preview').append(gl);gl.hidden=false;g.route('glass');g.weather(state.finish||'sunrise');g.quality(S.ctl.ugQuality||'auto');g.reset();previewing=true;last=0;
     let renderKey='',lastLite=0;const tick=t=>{if(!previewing||gen!==epoch)return;const dt=last?Math.min(.05,(t-last)/1000):0;last=t;if(document.getElementById('workshop')?.open){raf=requestAnimationFrame(tick);return}if(ptr===null)angle+=dt*.125;const b=$('ug-preview').getBoundingClientRect();if(b.width&&b.height){if(g.lite){const key=selected().id+outfit().paint+outfit().rims+outfit().wing+b.width+'x'+b.height;if(key===renderKey&&t-lastLite<(ptr===null?150:30)){raf=requestAnimationFrame(tick);return;}lastLite=t;renderKey=key;}if(gl.clientWidth!==Math.round(b.width)||gl.clientHeight!==Math.round(b.height))g.resize(Math.round(b.width),Math.round(b.height));g.frame({pos:4350,speed:0,playerX:0,targetX:0,nitro:0,inv:0,shake:0,traffic:[],body:BODY3D[selected().body],ugClass:selected().id,...look(outfit()),orbit:angle,or:5.65,oy:1.36,ly:.68,of:42},dt);}raf=requestAnimationFrame(tick);};const b=$('ug-preview').getBoundingClientRect();g.resize(Math.round(b.width),Math.round(b.height));raf=requestAnimationFrame(tick);
   }
   function open(){busy=false;show('s-underground');render();stopPreview();$('ug-load').hidden=false;$('ug-load').textContent='Loading your car…';preview().catch(()=>{$('ug-load').textContent='3D preview unavailable';});}
+  const log=state.keyRun??=KeyRun.create();
+  function describe(daily,iso=torontoDate()){
+    if(!daily)return {id:'harbourGT',date:iso,daily:false,route:'harbourGT',title:'After Rain',wx:'dusk',D:1860,field:7,car:2,mode:'race',target:0,rival:'Vega',skill:.83};
+    const r=getRace(KeyRun.dayIndex(iso));
+    return {...r,daily:true,date:iso,id:r.route,title:trackName(r.route),mode:'race',target:0,field:0}
+  }
+  const timeTxt=t=>t.toFixed(2)+' s';
+  const countKeys=()=>log.flags.filter(Boolean).length;
+  function intro(){
+    const r=describe(true),pb=log.route.harbourGT?.time;
+    $('key-daily').textContent=(log.daily[r.date]?'Revisit  ·  ':'Daily  ·  ')+r.title;
+    $('key-next').textContent='Tomorrow  /  '+trackName(getRace(KeyRun.dayIndex(r.date,1)).route);
+    $('key-progress').textContent=log.reward?'COPPER GT  /  YOURS':countKeys()+' OF 3  /  EARN THE GT';
+    $('key-copy').textContent=!pb?'Nadia found your uncle’s GT. Finish the waterfront race to earn 1,500 CR.':!log.flags[1]?'Beat '+timeTxt(pb)+' or make two clean passes on a rematch.':!log.flags[2]?'Finish the daily route to keep the Copper GT.':'The Copper GT is yours. Continue The Last Garage or try a daily route.';
+    $('gt-start').textContent=pb?'Beat '+timeTxt(pb)+'   ↗':'Race After Rain   ↗';
+    $('gt-garage').textContent='Garage  ·  '+money(state.cash)
+  }
+  function fanfare(reward){
+    if(!Sound.on)return;
+    const ac=Sound.ctx();if(!ac)return;
+    (reward?[294,440,554,740,880]:[330,494,659]).forEach((hz,i)=>{
+      const o=ac.createOscillator(),gain=ac.createGain(),t=ac.currentTime+i*.087;
+      o.type='triangle';o.frequency.value=hz;gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.094,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+.42);
+      o.connect(gain);gain.connect(ac.destination);o.start(t);o.stop(t+.48)
+    })
+  }
+  function results(r,rr){
+    if(!['done','wreck'].includes(rr.how))return;
+    const win=rr.how==='done';
+    let score=null;
+    if(win){
+      score=KeyRun.score(log,r,rr);window.Legacy?.opening(r,rr);
+      state.cash+=score.prize;
+      if(score.unlocked){state.cars.gt??={...defaultCar('gt'),engine:1,tires:2,brakes:2,suspension:1,turbo:1,nitro:1};state.selected='gt'}
+      saveState();intro();fanfare(score.unlocked)
+    }
+    const panel=node('section','key-result'),l=node('div','kr-left'),rt=node('div','kr-right');
+    $('gt-launch').inert=true;panel.setAttribute('aria-label','Race results');$('s-underground').append(panel);panel.append(l,rt);
+    const fmt=n=>(n>0?'+':'')+n.toFixed(2)+' s';
+    const header=!win?'Bring it home':score.unlocked?'It’s yours.':score.delta<0?'New best':score.delta===0?'Dead heat':score.delta>0?'So close':r.daily?'Route clear':rr.place===1?'Victory':'Time set';
+    l.append(node('small','',r.title.toUpperCase()+'   /   '+(r.daily?'DAILY RUN':rr.place+' OF '+rr.field)),node('h1','',header));
+    const main=node('div','kr-main');
+    main.append(node('strong','',timeTxt(rr.time)),node('b',!win?'':score.delta>0?'behind':'',!win?'DNF':score.delta==null?'First finish':fmt(score.delta)+' vs best'));l.append(main);
+    const splits=node('div','kr-splits');
+    if(win){
+      score.splits.forEach((t,i)=>{
+       let v=node('div'),diff=score.comparison[i];
+       v.append(node('small','','SECTOR 0'+(i+1)),node('b','',timeTxt(t-(score.splits[i-1]||0))),node('em',diff>0?'behind':'',diff==null?'Baseline':fmt(diff)));
+       splits.append(v)
+      });
+      l.append(splits)
+    }
+    let tip='Brake before the red corner signs. Start turning as the sign changes to TURN.';
+    if(win){
+     const worst=Math.max(0,...score.comparison),idx=score.comparison.indexOf(worst);
+     tip=worst>0?'Sector '+(idx+1)+' cost you '+timeTxt(worst)+'. Try braking earlier and getting back on the gas sooner.':r.daily&&rr.dmg>=20&&log.daily[r.date]<2?'Keep damage below 20% for the clean run bonus.':!r.daily&&!log.flags[1]?'Race your ghost. A faster finish or two clean passes on the rematch earns the next mark.':'Best on this route · '+timeTxt(log.route[r.id].time);
+    }
+    l.append(node('p','kr-tip',tip));
+    const payouts=node('div','kr-gain');
+    payouts.append(node('b','',win&&score.prize?'+'+money(score.prize):Math.floor(rr.dmg)+'% damage'),node('span','','Balance  '+money(state.cash)));l.append(payouts);
+    rt.append(node('small','','FIVE LUG MOTORS    /    '+countKeys()+' OF 3'));
+    let quote=!win?'You can fix a dent. Take the same corner a gear lower.':score.unlocked?'The second key was in his coat. He put your name on it.':!log.flags[0]?'Good run. Your uncle left one last job on the waterfront.':!log.flags[1]?'Your uncle kept every split on a receipt. Turn it over. He left you room.':!log.flags[2]?'One road left. Bring the GT back from today’s route and I’ll hand you the keys.':'The bank called. We need to talk about the garage.';
+    rt.append(node('p','kr-quote','“'+quote+'”'),node('small','kr-who','NADIA   /   SHOP MANAGER'));
+    const goals=node('div','kr-goals');
+    ['Finish After Rain','Beat your time or pass two cleanly on a rematch','Finish a daily route'].forEach((txt,i)=>{
+      const b=node('div',log.flags[i]?'hit':'');b.append(node('i','',log.flags[i]?'✓':String(i+1)),node('span','',txt));goals.append(b)
+    });
+    rt.append(goals,node('b','kr-reward',log.reward?'Copper GT   /   In your garage':'Reward   /   Keep the Copper GT'));
+    const buttons=node('div','kr-actions');
+    const go=(text,fn)=>{let b=action(text,()=>{panel.remove();$('gt-launch').inert=false;fn()});buttons.append(b);return b};
+    const restart=()=>keyRace(r.daily);
+    if(!win)go('Retry',restart);
+    else if(score.unlocked)go('Drive my GT',garage);
+    else if(r.daily&&!log.flags[0])go('Race After Rain',()=>keyRace(false));
+    else if(!log.flags[1])go('Beat my ghost',()=>keyRace(false));
+    else if(!log.flags[2])go('Daily route',()=>keyRace(true));
+    else go('Beat my ghost',restart);
+    if(win&&(score.unlocked||r.daily&&!log.flags[1]||!r.daily&&log.flags[1]&&!log.flags[2]))go('Run again',restart);
+    if(win&&log.flags[0])go('Continue story',()=>$('start-story').click());
+    if(win&&rr.samples?.length)buttons.append(action('Replay',()=>Legacy.replay(r,rr,{},panel)));go('Home',spotlight);panel.append(buttons);buttons.firstChild.focus({preventScroll:true})
+  }
+  async function keyRace(daily=false){
+    if(busy)return;busy=true;stopPreview();
+    const r=describe(daily),prev=log.route[r.id];
+    const u={...defaultCar('gt'),engine:1,tires:2,brakes:2,suspension:1,turbo:1,nitro:1};
+    if(!S.ctl.steer)S.ctl.steer='buttons';save();
+    window.Legacy?.record('start',r.daily?'daily':'opening');log.starts++;if(!log.dates.includes(r.date))log.dates.push(r.date);saveState();
+    let handled=false;
+    const end=rr=>{
+      if(handled)return;handled=true;navStack=['s-home'];spotlight();
+      if(rr.how==='unavailable'){$('key-copy').textContent='Could not start the track. Reload the game and try again.';return}
+      results(r,rr)
+    };
+    try{
+      await Drive.start({kind:'race',keyRun:true,claimed:log.daily[r.date]||0,underground:true,closed:true,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:2877,car:cars[2],ugClass:'gt',tune:tune(u),...look(u),n2o:2,solo:daily,ghostRun:prev?.samples,pb:prev?.time,benchmark:prev?.splits,rivals:daily?[]:field(r,7)},end)
+    }catch(err){console.error(err);if(handled)throw err;end({how:'unavailable'})}
+  }
+  $('key-daily').onclick=()=>keyRace(true);
+  $('key-week').onclick=()=>{navStack=['s-home'];show('s-home',false);refreshHome();document.querySelector('.playnow').click()};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)intro()});
+
   function spotlight(){
+    intro();
     busy=false;stopPreview();show('s-underground',false);$('gt-launch').hidden=false;
     $('gt-launch').parentElement.querySelector('.ug-header').inert=true;
     $('gt-launch').parentElement.querySelector('.ug-workspace').inert=true;
@@ -138,7 +241,7 @@ const Underground=(()=>{
       state.cash+=reward;if(finished){state.races++;if(win)state.wins++;if(win&&i===state.rank)state.rank++;const prev=state.best[i];if(!prev||rr.time<prev.time||rr.drift>prev.drift)state.best[i]={time:Math.min(prev?.time??Infinity,rr.time),drift:Math.max(prev?.drift||0,rr.drift||0)};}notice=(win?'VICTORY':finished?'Finished '+rr.place+' / '+rr.field:rr.how==='unavailable'?'3D unavailable':'Race ended')+' · '+money(reward)+' earned'+(win&&i+1===state.rank&&state.rank<events.length?' · Next race unlocked':'')+(finished?' · Drift '+(rr.drift||0)+' pts':'');saveState();tab='races';navStack=['s-home'];open();podium(r,i,false,rr,win&&i+1<events.length);};
     try{await Drive.start({kind:'race',underground:true,closed:true,driftTarget:gt||free&&solo?0:r.target,title:r.title,route:r.route,wx:r.wx,D:r.D,seed:3001+i*124,car:c,ugClass:c.id,tune:tune(u),...look(u),n2o:1+u.nitro,solo:!gt&&free&&solo,ghostRun:!gt&&free&&solo?state.ghosts?.[i]:null,pb:state.solo?.[i],rivals:gt?field(r,7):free&&solo?[]:field(r,i),tip:!gt&&free&&solo?'SOLO TIME TRIAL':r.mode==='drift'?'HOLD DRIFT AND STEER · '+r.target+' POINTS':'MANUAL STEERING · FINISH FIRST IN THE '+(r.field+1)+'-CAR FIELD'},result);}catch(err){console.error(err.stack);result({how:'unavailable',time:0,drift:0});}
   }
-  $('gt-start').onclick=()=>start(-1,true);
+  $('gt-start').onclick=()=>keyRace(false);
   $('gt-garage').onclick=garage;
   $('gt-return').onclick=spotlight;
   $('ug-open').onclick=garage;$('ug-home').onclick=()=>{stopPreview();navStack=['s-home'];show('s-home',false);refreshHome();};
@@ -149,9 +252,24 @@ const Underground=(()=>{
   new MutationObserver(()=>{if(!$('s-underground').classList.contains('active'))stopPreview();}).observe($('s-underground'),{attributes:true,attributeFilter:['class']});
   const portrait=matchMedia('(orientation: portrait)');(portrait.addEventListener?portrait.addEventListener.bind(portrait,'change'):portrait.addListener.bind(portrait))(()=>{if(portrait.matches&&Drive.on&&!['pause','end'].includes(Drive._.state().st))Drive.pause();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&previewing){stopPreview();}else if(!document.hidden&&$('s-underground').classList.contains('active')&&!previewing&&!busy&&$('gt-launch').hidden)preview().catch(()=>{});});
-  return {open,spotlight,get state(){return structuredClone(state);},getRace};
+  function series(){return state.series??={chapter:0,pbs:{},months:{},unlocks:[],scenes:{}}}
+  function victory(prize){state.cash+=prize;saveState();intro();fanfare(true)}
+  function garageLook(){const u=state.cars.gt||defaultCar('gt');return look(u)}
+  function styleReward(p,r,g,finish){
+    for(const u of Object.values(state.cars))for(const [k,v] of Object.entries({paint:p,rims:r,glow:g})){
+      if(!u.owned[k].includes(v))u.owned[k].push(v);
+      if(u===outfit())u[k]=v
+    }
+    state.finish=finish;saveState()
+  }
+  function storyTune(){
+    const spec=tune(state.cars.gt||defaultCar('gt')),base={eng:1,tir:2,brk:2,suspension:1,turbo:1,nitro:1};
+    for(const key in base)base[key]=Math.max(base[key],spec[key]||0);
+    return base
+  }
+  return {series,victory,garageLook,styleReward,garage,saveState,field,gt:cars[2],open,spotlight,get state(){return structuredClone(state);},getRace,storyTune};
 })();
 
-// Shared ghost links bypass the launch screen.
+// Shared links open the corresponding event.
 if(!location.hash.startsWith('#ghost=')&&!Rush.pending()) Underground.spotlight();
 
