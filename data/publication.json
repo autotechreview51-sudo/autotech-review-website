@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-29",
+  "contentChecked": "2026-12-30",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1563,14 +1563,14 @@
     {
       "id": "fOGvSnvcIXU",
       "slug": "channel-fogvsnvcixu",
-      "title": "Can You Still Buy a New Car for $30,000 in Canada?",
-      "originalTitle": "Can You Still Buy a New Car for $30,000 in Canada?",
+      "title": "Which New Car Can You Buy for $30,000 After Tax in Ontario?",
+      "originalTitle": "Which New Car Can You Buy for $30,000 After Tax in Ontario?",
       "published": "2026-12-16T23:00:06+00:00",
       "format": "long",
       "kind": "Channel video",
       "vehicles": [],
       "automatic": true,
-      "description": "Watch the full video from AutoTech Review: Can You Still Buy a New Car for $30,000 in Canada?.",
+      "description": "Watch the full video from AutoTech Review: Which New Car Can You Buy for $30,000 After Tax in Ontario?.",
       "question": "Watch the complete discussion.",
       "topics": [
         "Published channel coverage",
@@ -1739,14 +1739,14 @@
     {
       "id": "sh96_KgbX5c",
       "slug": "channel-sh96_kgbx5c",
-      "title": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
-      "originalTitle": "Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?",
+      "title": "2026 Porsche Macan 4 Electric Review: The One I'd Actually Buy",
+      "originalTitle": "2026 Porsche Macan 4 Electric Review: The One I'd Actually Buy",
       "published": "2026-12-26T23:00:02+00:00",
       "format": "long",
       "kind": "Channel video",
       "vehicles": [],
       "automatic": true,
-      "description": "Watch the full video from AutoTech Review: Porsche Macan 4 Electric vs 4S: Is the Upgrade Worth It?.",
+      "description": "Watch the full video from AutoTech Review: 2026 Porsche Macan 4 Electric Review: The One I'd Actually Buy.",
       "question": "Watch the complete discussion.",
       "topics": [
         "Published channel coverage",
@@ -1760,7 +1760,9 @@
       "makes": [
         "Porsche"
       ],
-      "years": [],
+      "years": [
+        "2026"
+      ],
       "types": []
     },
     {
