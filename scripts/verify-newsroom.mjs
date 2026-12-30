@@ -40,6 +40,13 @@ try{
   if(expected.length)assert.deepEqual(hub.options.schema[0].itemListElement.map(x=>x.url),expected.map(p=>origin+slug(p)));
   for(const p of posts)assert.equal(hub.body.includes('href="'+slug(p)+'"'),expected.includes(p));
  }
+ const guide='/guides/is-a-higher-trim-worth-it/';
+ const story=pages.get(guide);
+ assert(story.body.includes('C$'+3000/(5*50)+' per trip'));
+ assert(story.body.includes('C$'+(3000/(5*50*5)).toFixed(2)+' per trip'));
+ assert.equal((story.body.match(/<img /g)||[]).length,2);
+ assert(!rss.includes(guide)&&!map.includes(guide));
+ assert(pages.get('/news/').body.includes('href="'+guide+'"'));
  const main=pages.get('/news/');
  for(const region of ['canada','us'])assert(main.body.includes('href="/news/'+region+'/"'));
  assert.deepEqual([...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]),freshNews(posts,now).map(p=>origin+slug(p)));
