@@ -59,3 +59,17 @@
 @media(pointer:coarse),(hover:none){#harbour .hs-touch{display:flex}#hs-tip{bottom:24vh}#hs-speed b{font-size:2em}}
 @media(max-height:510px){#hs-plan h2 br{display:none}#hs-plan h2{font-size:0!important}#hs-plan h2:before{content:"GOLDEN HORSESHOE";font-size:min(3vw,4.3vh)}#hs-plan p#hs-blurb{display:none}#hs-plan aside{padding:2vh 2vw;gap:1vh}#harbour p{font-size:11px;margin-bottom:0}#hs-plan small{display:none}#hs-plan h2{font-size:6.4vh}#harbour label{margin-top:1vh}#harbour #hs-plan button,#harbour select{min-height:28px;padding:.38em .55em}#hs-game header{font-size:10px}}
 @media(orientation:portrait){#harbour[open]>*{display:none!important}#harbour[open]:after{content:'Rotate to landscape to play AutoTech Rush';display:grid;height:100%;place-content:center;font-size:4vw}}
+
+#hs-fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#harbour #hs-zoom{position:absolute;top:1.7vh;right:1.2vw;font-size:.91em;background:#10233bf5;border-color:#84afd0}
+#hs-plot span{pointer-events:none}
+#hs-plot #hs-key b{color:#ff9b53}
+#hs-plot #hs-key em{color:#55ddd4}
+#hs-plot #hs-zoom:not(:empty)+span{border-radius:4px}
+#hs-condition{position:absolute;bottom:4.3vh;left:2.5vw;font:800 clamp(10px,1vw,16px) Arial;letter-spacing:.08em;background:#091326c9;padding:.75em .95em;border-radius:4px;min-width:12vw}
+#hs-condition i,#hs-condition b{height:4px;display:block;background:#536880}
+#hs-condition i{margin-top:.52em}
+#hs-condition b{background:#ffab56}
+#hs-condition.critical{color:#ff8b74}#hs-condition.critical b{background:#ff503c}
+@media(pointer:coarse),(hover:none){#hs-condition{bottom:22vh;font-size:10px;padding:.4em .6em}#hs-tip{bottom:28vh;font-size:10px}}
+@media(max-height:520px){#hs-plot span{font-size:10px}#hs-plan aside{overflow-y:auto}}

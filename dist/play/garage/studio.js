@@ -60,13 +60,13 @@ function picture(model,w,h,...params){
  let cv=document.createElement('canvas');cv.width=w;cv.height=h;
  cv.getContext('2d').putImageData(new ImageData(render(model,w,h,...params),w,h),0,0);return cv
 }
-function race(c,x,y,k,id,paint,angle,brake,wing,rims,boost,glow,wide){
+function race(c,x,y,k,id,paint,angle,brake,wing,rims,boost,glow,wide,change,keyDamage){
  const m=Fleet.models[id],q=angle<0?-1:1;
  let a=abs(angle);a=Math.round(a/(a<.26?.033:.085))*(a<.26?.033:.085);
  const small=k<58,tilt=wide?.325:.229,sz=small?50:140,ww=Math.ceil((m.width*abs(cos(a))+m.length*abs(sin(a))+.68)*sz*1.21),hh=Math.ceil((m.h+.55+m.length*sin(tilt))*sz*1.2);
- let key=[id,paint,a,!!brake,wing,rims,wide,small].join('|'),cv=frames.get(key);
+ let key=[id,paint,a,!!brake,wing,rims,wide,small,keyDamage].join('|'),cv=frames.get(key);
  if(!cv){
- cv=picture(Fleet.get(id,rims,wing,1),ww,hh,a,tilt,sz,paint,brake);
+ const mesh=Fleet.get(id,rims,wing,1);cv=picture(change?change(mesh):mesh,ww,hh,a,tilt,sz,paint,brake);
  if(frames.size>34)frames.delete(frames.keys().next().value);
  frames.set(key,cv)}
  c.save();c.translate(x,y);c.scale(q*k,k);
