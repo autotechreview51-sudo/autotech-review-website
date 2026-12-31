@@ -1,5 +1,5 @@
 // Keep only the game shell and artwork offline. Stream the six movies on demand.
-const CACHE='atg-v30-underground11';
+const CACHE='atg-v31-underground11';
 const FILES=[
   "./",
   "./index.html",
@@ -45,7 +45,7 @@ const FILES=[
   "./rush.js?v=11",
   "./rush3d.js?v=11",
   "./showroom.webp",
-  "./skyline.js?v=11b",
+  "./skyline.js?v=11c",
   "./sponsors.js?v=11",
   "./sprint.js?v=11",
   "./studio.js?v=11",

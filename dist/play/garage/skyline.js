@@ -214,6 +214,7 @@ const Skyline=(()=>{
     if(!G.crossing(v)||r.len<42||G.dist(v,p)>153)continue;
     const t=sign>0?r.len-11:11;
     if(G.snap(at(t,1.05)).d<.4)continue;
+    const start=out.length;
     prop(t,1.05,3,.17,.17,6,0x566377);
     prop(t,1.05,.6,.37,.37,1.2,0x28354b);
     prop(t,-2.5,5.95,.12,7.18,.13,0x67717e);
@@ -225,7 +226,8 @@ const Skyline=(()=>{
     }
     prop(t-sign*4.64,-5.28,.023,.31,8,.018,0xe6e1d7);
     const side=v.links.find(l=>abs(l.r.dx*r.dx+l.r.dz*r.dz)<.18);
-    if(side&&streetNames.includes(side.r.name))prop(t,-2.17,5.48,.106,4.48,.78,0xffffff,'sign'+streetNames.indexOf(side.r.name))
+    if(side&&streetNames.includes(side.r.name))prop(t,-2.17,5.48,.106,4.48,.78,0xffffff,'sign'+streetNames.indexOf(side.r.name));
+    for(let i=start;i<out.length;i++)if(out[i].y>4)out[i].overhead=true
    }
   }
   for(const v of G.nodes){
@@ -450,6 +452,7 @@ const Skyline=(()=>{
    const faces=[],ground=[],others=[];
    for(const b of list){
     const pos=rel(b.x,b.z),radius=.72*(b.a+b.b);
+    if(b.overhead&&pos.d<7.2&&cam.y>5.4)continue;
     if(pos.d+radius<1||pos.d-radius>265||abs(pos.l)>max(0,pos.d+radius)*W*.56/f+radius)continue;
     let cs=cos(b.rot),sn=sin(b.rot),x=b.a*.5,z=b.b*.5;
     const corners=[[-x,-z],[x,-z],[x,z],[-x,z]].map(([a,k])=>rel(b.x+a*cs+k*sn,b.z-a*sn+k*cs));
@@ -493,7 +496,7 @@ const Skyline=(()=>{
      const {tree,q}=item;c.drawImage(tx[tree.tex],q.x-q.k*tree.a/2,q.y-q.k*tree.h/2,q.k*tree.a,q.k*tree.h);continue
     }
     if(item.car){
-     const u=item.car,q=item.q,isMe=u===w.p,police=u.patrol&&!isMe,angle=G.angle(cam.h+atan2(q.x-W*.5,f)-u.h);
+     const u=item.car,q=item.q,isMe=u===w.p,police=u.patrol&&!isMe,angle=G.angle(u.h-cam.h-atan2(q.x-W*.5,f));
      const id=isMe?w.car||'gt':u.model||'patrol-s';
      // Reserve full mesh baking for nearby vehicles on software-only devices.
      // Thirteen pre-rendered headings for each actual fleet body, reflected for left turns.
@@ -512,11 +515,11 @@ const Skyline=(()=>{
      }
      c.fillStyle="#030917ac";c.beginPath();c.ellipse(q.x,q.y-q.k*.08,q.k*(1.3+abs(sin(angle))*1.32),q.k*.55,0,0,2*PI);c.fill();
      Studio.race(c,q.x,q.y,q.k,id,isMe?w.paint:u.paint||0x152237,isMe?Math.round(angle*10)/10:Math.round(angle*3)/3,isMe?w.brake:u.brake,id==='gt'?0:isMe?1:0,id==='gt'?'stock':'gt',false,0,true,u.panels?model=>battered(model,u.panels):null,u.panels?Object.values(u.panels).map(Math.round).join(','):'');
-     if(police){
+     if(police&&abs(angle)<.23){
       const red=sin(w.t*22)>0;
       for(const n of [-1,1]){
        c.fillStyle=n>0===red?'#ff133e':'#439fff';c.shadowColor=c.fillStyle;c.shadowBlur=q.k*.59;
-       c.fillRect(q.x+q.k*(.36*n-.28),q.y-q.k*1.61,q.k*.56,q.k*.16);c.shadowBlur=0
+       c.fillRect(q.x+q.k*(.36*n-.28),q.y-q.k*(id==='patrol-u'?1.88:1.61),q.k*.56,q.k*.16);c.shadowBlur=0
       }
      }
      continue
@@ -553,6 +556,7 @@ const Skyline=(()=>{
    const p=point(lamp.x,lamp.z,lamp.y);
    if(!p)continue;
    if(lamp.light){
+    if(c.y>5.4&&(lamp.x-c.x)*a+(lamp.z-c.z)*b<7.2)continue;
     if(lamp.col===0x2d3339)continue;
     glow(p,.55,.55,tint(lamp.col),.65);
     glow(point(lamp.x,lamp.z,.08),.36,1.23,tint(lamp.col),.12)
