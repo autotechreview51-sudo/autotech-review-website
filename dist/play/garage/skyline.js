@@ -2,6 +2,8 @@
 const Skyline=(()=>{
  const G=Golden,{min,max,abs,hypot,sin,cos,atan2,PI}=Math;
  const art=new Image();art.src='assets/windows.webp';
+ const trafficSheet=new Image();trafficSheet.src='assets/traffic.webp';
+ const trafficModels=['street','rook','fl-02','fl-04','fl-01','fl-05','fl-08','fl-09','patrol-s','patrol-u'];
  const shops=new Image(),leaves=new Image();shops.src='assets/shops.webp';leaves.src='assets/maples.webp';
  const streetNames=['Front St','King St','Lake St','Bayview','Market St','Park Rd','Union Ave','Main St','York Rd','East Ave'];
  const tint=n=>'#'+n.toString(16).padStart(6,'0');
@@ -370,7 +372,11 @@ const Skyline=(()=>{
       dummy.rotation.y=-u.h;dummy.scale.set(l,ht,k);dummy.updateMatrix();
       far.setMatrixAt(far.count,dummy.matrix);far.setColorAt(far.count++,white.setHex(col))
      }
-     block(0,0,.14,a*.94,b,.26,0x101523);
+     block(0,0,.24,a*.91,b*.98,.19,0x101523);
+     for(const j of [-1,1]){
+      block(j*model.wb*.5,0,model.R,model.R*1.78,b+.06,model.R*1.9,0x111622);
+      block(j*a*.37,0,h*.56,a*.21,b*.92,h*.14,u.paint||0x172338)
+     }
      block(0,0,h*.37,a,b,h*.43,u.paint||0x172338);
      block(-.18,0,h*.73,a*.57,b*.89,h*.35,0x162237);
      block(-.22,0,h*.93,a*.47,b*.81,.09,u.paint||0x172338);
@@ -471,6 +477,13 @@ const Skyline=(()=>{
    }
    let wet=c.createLinearGradient(0,hz,0,H);wet.addColorStop(0,'#8493ab99');wet.addColorStop(.29,'#12203613');wet.addColorStop(1,'#050b1a91');c.fillStyle=wet;c.fillRect(0,hz,W,H);
    if(window.UG_ART?.tar?.naturalWidth){c.globalAlpha=.11;c.drawImage(UG_ART.tar,0,hz,W,H-hz);c.globalAlpha=1}
+   // Contact shadows tie the foliage and street fixtures to their planting beds.
+   for(const tree of list.trees){
+    const v=rel(tree.x,tree.z);
+    if(v.d<2.5||v.d>70||abs(v.l)>v.d*W*.6/f+4)continue;
+    const q=proj(v,.13);c.globalAlpha=.68;
+    c.drawImage(shade,q.x-3*q.k,q.y-.76*q.k,q.k*5.5,q.k*1.52);c.globalAlpha=1
+   }
    for(const u of actors(w)){
     const p=rel(u.x,u.z);if(p.d>2.7&&abs(p.l)<W*.6*p.d/f+3)faces.push({d:p.d,car:u,q:proj(p)})
    }
@@ -480,20 +493,24 @@ const Skyline=(()=>{
      const {tree,q}=item;c.drawImage(tx[tree.tex],q.x-q.k*tree.a/2,q.y-q.k*tree.h/2,q.k*tree.a,q.k*tree.h);continue
     }
     if(item.car){
-     const u=item.car,q=item.q,isMe=u===w.p,police=u.patrol&&!isMe,angle=G.angle(u.h-cam.h);
+     const u=item.car,q=item.q,isMe=u===w.p,police=u.patrol&&!isMe,angle=G.angle(cam.h+atan2(q.x-W*.5,f)-u.h);
      const id=isMe?w.car||'gt':u.model||'patrol-s';
      // Reserve full mesh baking for nearby vehicles on software-only devices.
-     if(!isMe&&item.d>32){
-      const a=abs(sin(angle)),l=q.k*(1.08+a*1.16),h=q.k*1.48;
-      c.fillStyle='#0b1019';c.fillRect(q.x-l,q.y-h*.23,l*2,h*.25);
-      c.fillStyle=tint(u.paint||0x162540);c.fillRect(q.x-l,q.y-h*.65,l*2,h*.56);
-      c.fillStyle='#182130';c.fillRect(q.x-l*.73,q.y-h,l*1.46,h*.42);
-      c.fillStyle=cos(angle)<0?'#fff1ca':'#f22d46';
-      for(const j of [-1,1])c.fillRect(q.x+j*l*.73-.18*q.k,q.y-h*.58,.4*q.k,.19*q.k);
-      if(police){c.fillStyle=sin(w.t*22)>0?'#fe3355':'#339dff';c.fillRect(q.x-.55*q.k,q.y-h*1.1,1.1*q.k,.2*q.k)}
-      continue
+     // Thirteen pre-rendered headings for each actual fleet body, reflected for left turns.
+     const row=trafficModels.indexOf(id),lod=police?23:u.damage?21:15;
+     if(!isMe&&item.d>lod&&row>=0&&trafficSheet.naturalWidth){
+      const model=Fleet.models[id],col=Math.round(abs(angle)*12/PI);
+      c.save();c.translate(q.x,q.y);c.scale(angle<0?-q.k:q.k,q.k);
+      const half=1.28+abs(sin(angle))*1.35;
+      c.fillStyle='#050a14a0';c.beginPath();c.ellipse(0,0,half,.31,0,0,PI*2);c.fill();
+      c.drawImage(trafficSheet,col*160,row*76,160,76,-80/23,-38/23-model.h*.46,160/23,76/23);
+      if(police)for(const side of [-1,1]){
+       c.fillStyle=side*sin(w.t*30)>0?'#50aaff':'#ff3752';
+       c.fillRect(side*.29-.3,-model.h-.12,.6,.16)
+      }
+      c.restore();continue
      }
-     c.fillStyle="#030917ac";c.beginPath();c.ellipse(q.x,q.y-q.k*.08,q.k*1.42,q.k*.61,0,0,2*PI);c.fill();
+     c.fillStyle="#030917ac";c.beginPath();c.ellipse(q.x,q.y-q.k*.08,q.k*(1.3+abs(sin(angle))*1.32),q.k*.55,0,0,2*PI);c.fill();
      Studio.race(c,q.x,q.y,q.k,id,isMe?w.paint:u.paint||0x152237,isMe?Math.round(angle*10)/10:Math.round(angle*3)/3,isMe?w.brake:u.brake,id==='gt'?0:isMe?1:0,id==='gt'?'stock':'gt',false,0,true,u.panels?model=>battered(model,u.panels):null,u.panels?Object.values(u.panels).map(Math.round).join(','):'');
      if(police){
       const red=sin(w.t*22)>0;
@@ -591,7 +608,7 @@ const Skyline=(()=>{
    if(!draw){if(!cv.getContext('2d'))throw Error('No renderer');lite=true;draw=soft(cv,tx)}
    return {lite,render(w,mode){
      const c=cam(w,mode),factor=min(window.devicePixelRatio||1,(lite?1120:1920)/innerWidth,1.6);
-     if(G.dist(w.p,last)>24||!list.length){list=scene(w.p);list.bulbs=list.filter(b=>b.light);list.lamps=list.filter(b=>b.light||b.col===0xffdfae||b.col===0xf0a16b);last={...w.p}}
+     if(G.dist(w.p,last)>24||!list.length){list=scene(w.p);list.trees=list.filter(b=>b.tex.startsWith("canopy")).filter((b,i)=>i%2===0);list.bulbs=list.filter(b=>b.light);list.lamps=list.filter(b=>b.light||b.col===0xffdfae||b.col===0xf0a16b);last={...w.p}}
      for(const b of list.bulbs){
       const {v,h,k}=b.light;
       b.col=G.signal(v,h,w.t)===k?[0x38ffb0,0xffc42d,0xff3026][k]:0x2d3339
@@ -604,5 +621,5 @@ const Skyline=(()=>{
      effects(layer,w,c,cv.width,cv.height,lite,list)
    }}
  }
- return {make,scene,textures,battered,ready:Promise.all([art,leaves,shops].map(i=>i.decode?.().catch(()=>{})))}
+ return {make,scene,textures,battered,ready:Promise.all([art,leaves,shops,trafficSheet].map(i=>i.decode?.().catch(()=>{})))}
 })();

@@ -153,7 +153,7 @@ const Golden=(()=>{
    const parked=kind==='parked',patrol=kind==='patrol',lane=parked?r.width-1.74:r.wide?5.5:4.65;
    const cruise=parked?0:r.wide?23+idx%5:10+idx%4;
    return {...at(r,t,sign*lane),r,t,sign,lane,parked,patrol,cruise,v:cruise,h:r.h+(sign<0?PI:0),
-     model:patrol?'patrol-s':models[idx%models.length],paint:patrol?0x162540:colours[(idx*3+(idx>>3))%8]}
+     model:patrol?'patrol-s':models[idx%models.length],paint:patrol?0x162540:colours[idx%8]}
  }
  function populate(w){
   const {p}=w;

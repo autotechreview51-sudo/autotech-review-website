@@ -1,5 +1,5 @@
 // Keep only the game shell and artwork offline. Stream the six movies on demand.
-const CACHE='atg-v29-underground11';
+const CACHE='atg-v30-underground11';
 const FILES=[
   "./",
   "./index.html",
@@ -15,6 +15,7 @@ const FILES=[
   "./assets/tower.webp",
   "./assets/windows.webp",
   "./assets/shops.webp",
+  "./assets/traffic.webp",
   "./assets/maples.webp",
   "./audio.js?v=11",
   "./boot.js?v=11",
@@ -27,7 +28,7 @@ const FILES=[
   "./drive.js?v=11",
   "./fleet.js?v=11",
   "./game.js?v=11",
-  "./golden.js?v=11",
+  "./golden.js?v=11b",
   "./harbour.css?v=11",
   "./harbour.js?v=11",
   "./hooks.js?v=11",
@@ -44,7 +45,7 @@ const FILES=[
   "./rush.js?v=11",
   "./rush3d.js?v=11",
   "./showroom.webp",
-  "./skyline.js?v=11",
+  "./skyline.js?v=11b",
   "./sponsors.js?v=11",
   "./sprint.js?v=11",
   "./studio.js?v=11",
