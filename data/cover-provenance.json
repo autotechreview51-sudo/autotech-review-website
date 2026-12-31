@@ -718,5 +718,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "e303e215cc40e8aede9e0785bb121b48c98774692c911af5dcf47ebc372e25a6"
+  },
+  {
+    "id": "SlfM3mq5Ud4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/SlfM3mq5Ud4/maxresdefault.jpg",
+    "title": "Guess which Porsche I am sitting in? #brampton #toronto #oakville",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "6034ba802b40e7be48b8af3de88724af87d581b004d0dcc78df90304432b7952"
   }
 ]

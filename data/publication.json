@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-30",
+  "contentChecked": "2026-12-31",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1795,6 +1795,23 @@
       "description": "Watch this Short from AutoTech Review: That Mitsubishi Outlander PHEV cabin though.",
       "makes": [
         "Mitsubishi"
+      ],
+      "years": [],
+      "types": []
+    },
+    {
+      "id": "SlfM3mq5Ud4",
+      "slug": "channel-slfm3mq5ud4",
+      "title": "Guess which Porsche I am sitting in?",
+      "originalTitle": "Guess which Porsche I am sitting in? #brampton #toronto #oakville",
+      "published": "2026-12-31T04:45:05+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Guess which Porsche I am sitting in?.",
+      "makes": [
+        "Porsche"
       ],
       "years": [],
       "types": []
