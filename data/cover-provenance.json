@@ -728,5 +728,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "6034ba802b40e7be48b8af3de88724af87d581b004d0dcc78df90304432b7952"
+  },
+  {
+    "id": "8fgi53A-iG4",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/8fgi53A-iG4/maxresdefault.jpg",
+    "title": "Baby on the Way? What SUV Would I Buy With $40,000?",
+    "format": "long",
+    "width": 1280,
+    "height": 720,
+    "sha256": "f6bca1e4771e482adb628e6200c6303f367b74c86afdd4d5864be23a33af5a46"
   }
 ]

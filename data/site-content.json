@@ -1,9 +1,20 @@
 {
-  "updatedAt": "2026-12-31T11:07:20.246Z",
+  "updatedAt": "2027-01-01T00:44:59.510Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "8fgi53A-iG4",
+      "title": "Baby on the Way? What SUV Would I Buy With $40,000?",
+      "published": "2026-12-31T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "SlfM3mq5Ud4",
       "title": "Guess which Porsche I am sitting in? #brampton #toronto #oakville",
@@ -171,18 +182,20 @@
         "2027"
       ],
       "types": []
-    },
-    {
-      "id": "fGUy8Rc_-A4",
-      "title": "See how the hood lights up and then turned off #toronto #brampton",
-      "published": "2026-12-14T01:51:34+00:00",
-      "isShort": true,
-      "makes": [],
-      "years": [],
-      "types": []
     }
   ],
   "latestLongVideos": [
+    {
+      "id": "8fgi53A-iG4",
+      "title": "Baby on the Way? What SUV Would I Buy With $40,000?",
+      "published": "2026-12-31T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "sh96_KgbX5c",
       "title": "2026 Porsche Macan 4 Electric Review: The One I'd Actually Buy",
@@ -231,15 +244,6 @@
       "id": "-Ki8OwN9Eb4",
       "title": "Lease vs Buy in Canada: Why a Lower Payment Can Cost You More",
       "published": "2026-12-09T14:00:10+00:00",
-      "isShort": false,
-      "makes": [],
-      "years": [],
-      "types": []
-    },
-    {
-      "id": "C1no0uAZQKw",
-      "title": "Synthetic Oil Says 25,000 km. This Car’s Manual Says 8,000. Why?",
-      "published": "2026-12-06T00:30:39+00:00",
       "isShort": false,
       "makes": [],
       "years": [],
@@ -319,6 +323,17 @@
     }
   ],
   "archive": [
+    {
+      "id": "8fgi53A-iG4",
+      "title": "Baby on the Way? What SUV Would I Buy With $40,000?",
+      "published": "2026-12-31T23:00:02+00:00",
+      "isShort": false,
+      "makes": [],
+      "years": [],
+      "types": [
+        "SUV"
+      ]
+    },
     {
       "id": "SlfM3mq5Ud4",
       "title": "Guess which Porsche I am sitting in? #brampton #toronto #oakville",
