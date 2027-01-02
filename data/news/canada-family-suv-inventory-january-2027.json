@@ -1,0 +1,37 @@
+{
+  "slug": "canada-family-suv-inventory-january-2027",
+  "category": "Prices",
+  "title": "Toyota RAV4 shoppers: Honda CR-V and Nissan Rogue have more listings",
+  "summary": "In DealerProxy’s January 1 Canadian snapshot, the Honda CR-V and Nissan Rogue model groups have about 2.1 and 2.7 times as many listings as the Toyota RAV4 group. If you need a family SUV soon, check equivalent in-stock alternatives before committing to a wait.",
+  "market": "Canada",
+  "published": "2027-01-02T03:02:04Z",
+  "announced": "2027-01-01",
+  "source": "DealerProxy.ca",
+  "url": "https://dealerproxy.ca/insights/snapshots/2027-01",
+  "related": "/rankings/2027/family-suvs/",
+  "cta": "Compare our Canadian family SUV picks",
+  "takeaway": "Ask two dealers for the stock number, model year, trim, whether it is physically on the lot, earliest confirmed delivery and full written selling price before tax. Compare equivalent equipment.",
+  "sections": [
+    [
+      "What changed heading into January",
+      "DealerProxy's January snapshot, captured January 1 at 00:15 UTC, estimates 102 days of inventory across its tracked Canadian dealer listings, up from 90 in its December 17 snapshot. That's 12 additional days at the observed pace. The January report covers 510,614 listings at 3,273 dealerships. Holiday timing and changing dealer coverage can affect the figures, so this is not a forecast of discounts."
+    ],
+    [
+      "Which family SUVs have more choice?",
+      "The snapshot counts 3,598 Toyota RAV4 listings, 7,631 Honda CR-V listings and 9,723 Nissan Rogue listings. Dividing each count by the number of that model's listings that disappeared in the previous 30 days, then multiplying by 30, gives about 44, 79 and 107 days of supply respectively. The inputs are 2,433, 2,881 and 2,728 departures. These are estimates based on listings, not verified sales or delivery wait times. The report lists the CR-V Hybrid separately; these are the named model groups, not combined nameplate totals."
+    ],
+    [
+      "How to use the numbers at a dealership",
+      "If you need a specific RAV4 hybrid trim, call ahead rather than assuming the advertised inventory matches it. If you are flexible about brand and powertrain, price an available CR-V or Rogue alongside it. The dataset mixes new and used vehicles and does not establish equivalent trim prices. More listings can give you alternatives to check, but they do not guarantee a lower price."
+    ]
+  ],
+  "photo": "/assets/cars/honda-cr-v.webp",
+  "caption": "2027 Honda CR-V Hybrid from AutoTech Review’s coverage, shown for illustration — not a vehicle from the inventory dataset. Photo: AutoTech Review.",
+  "photoAlt": "White 2027 Honda CR-V Hybrid, front three-quarter view",
+  "photoWidth": 740,
+  "photoHeight": 412,
+  "photoSource": "https://www.autotechreview.ca/vehicles/2027-honda-cr-v/",
+  "photoRights": "AutoTech Review original photography from its vehicle coverage; reused as a credited editorial illustration.",
+  "photoKind": "illustration",
+  "photoSocial": false
+}
