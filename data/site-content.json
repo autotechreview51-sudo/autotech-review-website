@@ -1,9 +1,22 @@
 {
-  "updatedAt": "2027-01-01T00:44:59.510Z",
+  "updatedAt": "2027-01-02T14:36:16.012Z",
   "metrics": {
     "subscribers": "22.2K"
   },
   "latestVideos": [
+    {
+      "id": "EfZJYVSuDXY",
+      "title": "Inside the 2027 Mitsubishi Outlander in 20 seconds #mitsubishi #shorts #brampton",
+      "published": "2027-01-02T01:57:17+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
     {
       "id": "8fgi53A-iG4",
       "title": "Baby on the Way? What SUV Would I Buy With $40,000?",
@@ -169,19 +182,6 @@
       ],
       "years": [],
       "types": []
-    },
-    {
-      "id": "suGC8NmVMRA",
-      "title": "POV: Driving the 2027 Kia Seltos at night #toronto #kiaseltos #pov",
-      "published": "2026-12-14T20:05:18+00:00",
-      "isShort": true,
-      "makes": [
-        "Kia"
-      ],
-      "years": [
-        "2027"
-      ],
-      "types": []
     }
   ],
   "latestLongVideos": [
@@ -252,6 +252,19 @@
   ],
   "latestShorts": [
     {
+      "id": "EfZJYVSuDXY",
+      "title": "Inside the 2027 Mitsubishi Outlander in 20 seconds #mitsubishi #shorts #brampton",
+      "published": "2027-01-02T01:57:17+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
+    {
       "id": "SlfM3mq5Ud4",
       "title": "Guess which Porsche I am sitting in? #brampton #toronto #oakville",
       "published": "2026-12-31T04:45:05+00:00",
@@ -307,22 +320,22 @@
       ],
       "years": [],
       "types": []
-    },
-    {
-      "id": "iYHfr_kmJgk",
-      "title": "Wait, is this the old Mercedes C300? #Mercedes #CarSpotting #toronto",
-      "published": "2026-12-19T19:57:45+00:00",
-      "isShort": true,
-      "makes": [
-        "Mercedes-Benz"
-      ],
-      "years": [],
-      "types": [
-        "Sedan"
-      ]
     }
   ],
   "archive": [
+    {
+      "id": "EfZJYVSuDXY",
+      "title": "Inside the 2027 Mitsubishi Outlander in 20 seconds #mitsubishi #shorts #brampton",
+      "published": "2027-01-02T01:57:17+00:00",
+      "isShort": true,
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
+    },
     {
       "id": "8fgi53A-iG4",
       "title": "Baby on the Way? What SUV Would I Buy With $40,000?",

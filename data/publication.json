@@ -2,7 +2,7 @@
   "origin": "https://www.autotechreview.ca",
   "private": false,
   "sourceCommit": "b39c3da46433d0d03a4e8a39a439420239e82f18",
-  "contentChecked": "2026-12-31",
+  "contentChecked": "2027-01-02",
   "subscribers": "22.2K",
   "vehicles": [
     {
@@ -1842,6 +1842,25 @@
       "types": [
         "SUV"
       ]
+    },
+    {
+      "id": "EfZJYVSuDXY",
+      "slug": "channel-efzjyvsudxy",
+      "title": "Inside the 2027 Mitsubishi Outlander in 20 seconds",
+      "originalTitle": "Inside the 2027 Mitsubishi Outlander in 20 seconds #mitsubishi #shorts #brampton",
+      "published": "2027-01-02T01:57:17+00:00",
+      "format": "short",
+      "kind": "Quick look",
+      "vehicles": [],
+      "automatic": true,
+      "description": "Watch this Short from AutoTech Review: Inside the 2027 Mitsubishi Outlander in 20 seconds.",
+      "makes": [
+        "Mitsubishi"
+      ],
+      "years": [
+        "2027"
+      ],
+      "types": []
     }
   ]
 }

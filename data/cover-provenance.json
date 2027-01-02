@@ -738,5 +738,15 @@
     "width": 1280,
     "height": 720,
     "sha256": "f6bca1e4771e482adb628e6200c6303f367b74c86afdd4d5864be23a33af5a46"
+  },
+  {
+    "id": "EfZJYVSuDXY",
+    "kind": "YouTube video thumbnail",
+    "source": "https://img.youtube.com/vi/EfZJYVSuDXY/maxresdefault.jpg",
+    "title": "Inside the 2027 Mitsubishi Outlander in 20 seconds #mitsubishi #shorts #brampton",
+    "format": "short",
+    "width": 1280,
+    "height": 720,
+    "sha256": "6d7967c42b82928840ed7135606ab207569d0b35cf53eefcbe5aa894a6d4153d"
   }
 ]
